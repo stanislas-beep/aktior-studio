@@ -10,6 +10,7 @@ RACINE = pathlib.Path(__file__).resolve().parent.parent
 DEPOT = os.environ.get("GITHUB_REPOSITORY", "stanislas-beep/aktior-studio")
 AVANT_V2 = {"bases-s1-e1-action", "bases-s1-e2-bourse", "bases-s1-e3-dividende", "bases-s1-e4-cours", "bases-s1-e5-vente-a-decouvert",
             "bases-s1-e6-capitalisation", "opa-ep1", "gm-pagesjaunes-1", "curio-volkswagen-2008"}      # kit de lancement, déjà produit avec l'ancienne chaîne voix
+DEJA_RENDUE = re.compile(r"recit-(0\d|10)-")
 FILTRE = "AND({Statut}='Vérifiée',{Vérification}='OK',NOT({Suspendre}))"
 
 def gh_release(slug, fichiers):
@@ -33,11 +34,12 @@ def main(argv=None):
     a = argparse.ArgumentParser(); a.add_argument("--video"); a.add_argument("--a-faire", action="store_true"); o = a.parse_args(argv)
     at = Airtable()
     if o.a_faire:        # combien de vidéos attendent un rendu ? (le workflow s'arrête là s'il n'y en a aucune)
-        print(len([v for v in at.lister(T_VIDEOS, FILTRE) if not o.video or v["fields"].get("Slug") == o.video])); return 0
+        print(len([v for v in at.lister(T_VIDEOS, FILTRE) if (o.video and v["fields"].get("Slug") == o.video) or (not o.video and not DEJA_RENDUE.match(v["fields"].get("Slug", "")))])); return 0
     sortie = pathlib.Path(os.environ.get("STUDIO_SORTIE", "/tmp/productions")); sortie.mkdir(parents=True, exist_ok=True)
     os.environ["STUDIO_SORTIE"] = str(sortie); echecs = 0
     attente = sorted(at.lister(T_VIDEOS, FILTRE), key=lambda v: v["fields"].get("Date de publication") or "9")   # la plus proche d'abord
     if o.video: attente = [v for v in attente if v["fields"].get("Slug") == o.video]
+    else: attente = [v for v in attente if not DEJA_RENDUE.match(v["fields"].get("Slug", ""))]      # les 10 récits validés par Stanislas ne sont jamais re-rendus automatiquement
     maxi = int(os.environ.get("STUDIO_MAX_RENDUS", 3))      # au plus 3 vidéos par nuit : les autres passent la nuit suivante
     for v in attente[:maxi]:
         f = v["fields"]; slug = f["Slug"]
