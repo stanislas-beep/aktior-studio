@@ -1,0 +1,329 @@
+{
+ "serie": "COMPRENDRE LES OPA",
+ "episode": 1,
+ "titre": "Comment fonctionne réellement une OPA ?",
+ "voix": {
+  "moteur": "pocket",
+  "locuteur": "estelle",
+  "temperature": 0.7
+ },
+ "sources": [
+  "Règlement général AMF, livre II, titre III « Offres publiques d'acquisition » (offre publique d'achat / d'échange, art. 231-8)",
+  "Règlement général AMF, titre VI « Expertise indépendante », art. 261-1 (cas de désignation de l'expert)",
+  "Code monétaire et financier, art. L. 433-4 II, modifié par la loi Pacte du 22 mai 2019 (retrait obligatoire si les minoritaires ne détiennent pas plus de 10 % du capital et des droits de vote)"
+ ],
+ "plans": [
+  {
+   "id": "p1",
+   "gabarit": "scene",
+   "texte": "Imaginez. Vous avez des actions d'une petite entreprise cotée. L'action vaut 20 euros.",
+   "acheteur": "absent",
+   "camera": [
+    {
+     "au": "debut",
+     "cadrage": "large",
+     "vers": "large_plus",
+     "duree": "plan"
+    }
+   ],
+   "lea": [
+    {
+     "au": "debut",
+     "expr": "neutre"
+    }
+   ],
+   "elements": [
+    {
+     "type": "accroche",
+     "lignes": [
+      "Comment marche",
+      "vraiment une OPA ?"
+     ],
+     "jusqu_a": "20"
+    },
+    {
+     "type": "carte_cours",
+     "au": "20",
+     "valeur": "20 €"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "gabarit": "scene",
+   "enchaine": true,
+   "texte": "Un matin, quelqu'un frappe à la porte. Il veut racheter toutes les actions, à 26 euros.",
+   "acheteur": "entre",
+   "camera": [
+    {
+     "au": "debut",
+     "cadrage": "large_plus",
+     "vers": "large",
+     "duree": 0.8
+    },
+    {
+     "au": "26",
+     "delai": 0.45,
+     "cadrage": "gros_plan_lea",
+     "duree": 0.6
+    }
+   ],
+   "lea": [
+    {
+     "au": "debut",
+     "expr": "neutre"
+    },
+    {
+     "au": "frappe",
+     "delai": 0.25,
+     "expr": "surprise"
+    }
+   ],
+   "elements": [
+    {
+     "type": "carte_cours",
+     "au": "debut",
+     "pop": false,
+     "valeur": "20 €"
+    },
+    {
+     "type": "toc",
+     "au": "frappe"
+    },
+    {
+     "type": "bulle",
+     "au": "racheter",
+     "delai": -0.1,
+     "jusqu_a": "26",
+     "jusqu_delai": 0.45,
+     "lignes": [
+      "Je rachète toutes",
+      "vos actions."
+     ]
+    },
+    {
+     "type": "carte_offre",
+     "au": "26",
+     "valeur": "26 €"
+    },
+    {
+     "type": "prime",
+     "au": "26",
+     "delai": 0.35,
+     "valeur": "+30 %"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "gabarit": "scene",
+   "enchaine": true,
+   "texte": "Ça s'appelle une OPA : une offre publique d'achat.",
+   "acheteur": "present",
+   "camera": [
+    {
+     "au": "debut",
+     "cadrage": "gros_plan_lea",
+     "vers": "large",
+     "duree": 0.6
+    }
+   ],
+   "lea": [
+    {
+     "au": "debut",
+     "expr": "surprise"
+    },
+    {
+     "au": "offre",
+     "expr": "neutre"
+    }
+   ],
+   "elements": [
+    {
+     "type": "carte_cours",
+     "au": "debut",
+     "pop": false,
+     "valeur": "20 €",
+     "sortie": 0.3
+    },
+    {
+     "type": "carte_offre",
+     "au": "debut",
+     "pop": false,
+     "valeur": "26 €",
+     "sortie": 0.3
+    },
+    {
+     "type": "prime",
+     "au": "debut",
+     "pop": false,
+     "valeur": "+30 %",
+     "sortie": 0.3
+    },
+    {
+     "type": "sigle",
+     "au": "OPA",
+     "delai": -0.3,
+     "sigle": "OPA",
+     "definition": "Offre Publique d'Achat"
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "gabarit": "chiffre",
+   "texte": "Pourquoi payer plus que la Bourse ? Pour prendre le contrôle. Ces 6 euros d'écart, c'est la prime : 30 % ici.",
+   "etiquette": "LA PRIME",
+   "titre": "Pourquoi payer plus ?",
+   "lignes": [
+    {
+     "libelle": "Prix de l'offre",
+     "valeur": "26 €",
+     "accent": true,
+     "au": "Pourquoi",
+     "delai": 0.4
+    },
+    {
+     "libelle": "Cours avant l'offre",
+     "valeur": "− 20 €",
+     "au": "Bourse"
+    }
+   ],
+   "total": {
+    "libelle": "Écart",
+    "valeur": "6 €",
+    "au": "6"
+   },
+   "resultat": {
+    "valeur": "+30 %",
+    "legende": [
+     "de prime dans cet exemple"
+    ],
+    "au": "30"
+   }
+  },
+  {
+   "id": "p5",
+   "gabarit": "frise",
+   "texte": "Mais tout est encadré. L'acheteur dépose son projet auprès de l'Autorité des marchés financiers, l'AMF. Souvent, un expert indépendant juge si le prix est équitable. Puis le régulateur donne son feu vert, et l'offre est ouverte quelques semaines.",
+   "etiquette": "LE CALENDRIER",
+   "titre": "Une OPA, étape par étape",
+   "etapes": [
+    {
+     "titre": "Dépôt du projet",
+     "desc": "Auprès de l'AMF",
+     "au": "dépose"
+    },
+    {
+     "titre": "Avis de l'expert",
+     "desc": "Le prix est-il équitable ?",
+     "au": "expert"
+    },
+    {
+     "titre": "Feu vert de l'AMF",
+     "desc": "L'offre est déclarée conforme",
+     "au": "feu"
+    },
+    {
+     "titre": "Offre ouverte",
+     "desc": "Quelques semaines",
+     "au": "ouverte"
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "gabarit": "scene",
+   "texte": "Chaque actionnaire choisit alors : apporter ses actions, ou les garder.",
+   "acheteur": "sort",
+   "camera": [
+    {
+     "au": "debut",
+     "cadrage": "large",
+     "vers": "decision",
+     "duree": 0.8
+    }
+   ],
+   "lea": [
+    {
+     "au": "debut",
+     "expr": "neutre"
+    },
+    {
+     "au": "choisit",
+     "expr": "hesite"
+    }
+   ],
+   "elements": [
+    {
+     "type": "choix",
+     "a": "APPORTER",
+     "b": "GARDER",
+     "au_a": "apporter",
+     "au_b": "garder"
+    },
+    {
+     "type": "question",
+     "au": "choisit"
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "gabarit": "chiffre",
+   "texte": "Mais attention. Si les actionnaires restants ont 10 % ou moins du capital et des droits de vote, l'acheteur peut les obliger à vendre. C'est le retrait obligatoire.",
+   "etiquette": "LE RETRAIT OBLIGATOIRE",
+   "titre": "La sortie forcée",
+   "resultat": {
+    "valeur": "10 %",
+    "prefixe": "≤ ",
+    "legende": [
+     "du capital et des droits de vote",
+     "aux mains des minoritaires"
+    ],
+    "au": "10"
+   },
+   "note": {
+    "texte": "Ils sont obligés de vendre.",
+    "au": "obliger"
+   }
+  },
+  {
+   "id": "p8",
+   "gabarit": "scene",
+   "texte": "Une OPA, c'est une proposition. Pas toujours une obligation.",
+   "acheteur": "present",
+   "camera": [
+    {
+     "au": "debut",
+     "cadrage": "large"
+    }
+   ],
+   "lea": [
+    {
+     "au": "debut",
+     "expr": "neutre"
+    }
+   ],
+   "elements": [
+    {
+     "type": "titre",
+     "lignes": [
+      "Une proposition.",
+      "Pas toujours une obligation."
+     ],
+     "au": "proposition",
+     "accent": 1
+    }
+   ]
+  },
+  {
+   "id": "fin",
+   "gabarit": "fin",
+   "duree": 3.2,
+   "titre": "Les offres en cours, en clair.",
+   "sous_titre": "Prix, calendrier, avis de l'expert.",
+   "cta": "aktior.com"
+  }
+ ]
+}

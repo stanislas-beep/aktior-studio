@@ -1,0 +1,199 @@
+{
+ "serie": "LES BASES",
+ "episode": 6,
+ "etiquette_serie": "LES BASES · S1 ÉP. 6",
+ "collection": "les-bases",
+ "protagoniste": "Léa",
+ "titre": "C'est quoi, la capitalisation boursière ?",
+ "voix": {
+  "moteur": "pocket",
+  "locuteur": "estelle",
+  "temperature": 0.7
+ },
+ "sources": [
+  "Exemple fictif (chiffres ronds choisis pour la démonstration) : aucun chiffre réel. Reprise de la boulangerie de l'épisode 1 (100 actions à 1 000 €).",
+  "AMF, lexique, « Capitalisation boursière » : valeur de marché d'une société, égale au nombre d'actions multiplié par le cours.",
+  "Euronext Paris : les capitalisations des sociétés cotées vont de quelques millions d'euros à plusieurs centaines de milliards (statistiques de marché Euronext)."
+ ],
+ "publication": {
+  "accroche": "« Cette entreprise vaut 2 milliards en Bourse. » Qui a calculé ça ? Personne : c'est une multiplication.",
+  "lien": "https://www.aktior.com/apprendre",
+  "mots_cles": [
+   "capitalisation boursière",
+   "action",
+   "cours",
+   "Bourse",
+   "valorisation",
+   "débuter en Bourse"
+  ],
+  "couverture_t": 1.6
+ },
+ "plans": [
+  {
+   "id": "p1",
+   "gabarit": "personnage",
+   "qui": "lea",
+   "cadrage": "rapproche",
+   "texte": "Léa lit dans le journal : cette entreprise vaut 2 milliards en Bourse. Mais qui a calculé ça ? Personne. C'est une simple multiplication.",
+   "expressions": [
+    {
+     "au": "debut",
+     "valeur": "neutre"
+    },
+    {
+     "au": "Mais",
+     "valeur": "hesite"
+    },
+    {
+     "au": "Personne",
+     "valeur": "sourire"
+    }
+   ],
+   "cartes": [
+    {
+     "texte": "Dans le journal",
+     "au": "journal"
+    }
+   ],
+   "phrase": {
+    "lignes": [
+     "Combien vaut",
+     "une entreprise ?"
+    ],
+    "accent": 1,
+    "au": "debut",
+    "delai": 0.4
+   },
+   "chiffre_cote": {
+    "valeur": "2 Md€",
+    "legende": [
+     "en Bourse"
+    ],
+    "au": "2"
+   }
+  },
+  {
+   "id": "p2",
+   "gabarit": "chiffre",
+   "texte": "On prend le nombre d'actions, et on le multiplie par le cours. La boulangerie compte 100 actions, à 1 000 euros chacune. Elle vaut donc 100 000 euros.",
+   "etiquette": "LE CALCUL",
+   "titre": "Une multiplication",
+   "lignes": [
+    {
+     "libelle": "Nombre d'actions",
+     "valeur": "100",
+     "au": "nombre"
+    },
+    {
+     "libelle": "Cours de l'action",
+     "valeur": "× 1 000 €",
+     "accent": true,
+     "au": "cours"
+    }
+   ],
+   "resultat": {
+    "valeur": "100 000 €",
+    "legende": [
+     "c'est la capitalisation boursière"
+    ],
+    "au": "vaut"
+   }
+  },
+  {
+   "id": "p3",
+   "gabarit": "courbe",
+   "texte": "Si demain l'action passe à 1 100 euros, toute l'entreprise vaut 110 000 euros. Sans avoir vendu un pain de plus.",
+   "etiquette": "ELLE BOUGE",
+   "titre": "Le cours monte, elle aussi",
+   "points": [
+    {
+     "x": "cours 1 000 €",
+     "valeur": 100,
+     "libelle_valeur": "100 000 €",
+     "au": "debut",
+     "delai": 0.3
+    },
+    {
+     "x": "cours 1 100 €",
+     "valeur": 110,
+     "libelle_valeur": "110 000 €",
+     "accent": true,
+     "au": "toute"
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "gabarit": "frise",
+   "texte": "Mais attention à ce chiffre. Ce n'est pas l'argent en caisse. Il ignore les dettes. Et il change à chaque échange.",
+   "etiquette": "SES LIMITES",
+   "titre": "Ce qu'il ne dit pas",
+   "etapes": [
+    {
+     "titre": "Pas l'argent en caisse",
+     "desc": "C'est le prix des actions, pas un compte",
+     "au": "caisse"
+    },
+    {
+     "titre": "Pas les dettes",
+     "desc": "Il ne compte que les actions",
+     "au": "dettes"
+    },
+    {
+     "titre": "Pas un prix fixe",
+     "desc": "Il change à chaque échange",
+     "au": "change"
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "gabarit": "chiffre",
+   "texte": "À quoi ça sert ? À comparer les tailles. À Paris, les plus grandes entreprises pèsent des centaines de milliards. Les plus petites, quelques millions.",
+   "etiquette": "À QUOI ÇA SERT",
+   "titre": "Comparer les tailles",
+   "lignes": [
+    {
+     "libelle": "Les plus grandes",
+     "valeur": "centaines de Md€",
+     "accent": true,
+     "au": "grandes"
+    },
+    {
+     "libelle": "Les plus petites",
+     "valeur": "quelques M€",
+     "au": "petites"
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "gabarit": "titre",
+   "texte": "À retenir : la capitalisation, c'est le prix que la Bourse donne à l'entreprise aujourd'hui. Pas forcément ce qu'elle vaut vraiment. C'est toute la différence entre un prix et une valeur.",
+   "epoque": "À RETENIR",
+   "lignes": [
+    "Le prix du jour,",
+    "pas toujours la valeur."
+   ],
+   "accent": 1,
+   "au": "debut",
+   "delai": 0.3,
+   "encadre": {
+    "etiquette": "CE QU'IL FAUT RETENIR",
+    "lignes": [
+     "Capitalisation = nombre d'actions × cours.",
+     "Un prix qui change tous les jours."
+    ],
+    "au": "forcément"
+   }
+  },
+  {
+   "id": "fin",
+   "gabarit": "fin",
+   "duree": 3.2,
+   "titre": "À suivre : action ou obligation ?",
+   "sous_titre": "Les bases, épisode 7",
+   "cta": "aktior.com"
+  }
+ ]
+}

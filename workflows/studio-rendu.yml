@@ -1,0 +1,36 @@
+name: Studio — rendu des vidéos
+# Rend chaque vidéo « Vérifiée » d'Airtable : voix locale (Kokoro), contrôle par transcription, animation SVG, MP4.
+on:
+  schedule: [{cron: "17 4 * * *"}]          # 05:17 Paris (hiver) chaque nuit
+  workflow_dispatch: {inputs: {video: {description: "slug (vide = toutes)", required: false}}}
+permissions: {contents: write}
+concurrency: {group: studio-rendu, cancel-in-progress: false}
+jobs:
+  rendu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - name: Outils système
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg librsvg2-bin
+      - name: Polices de la charte
+        run: mkdir -p ~/.fonts && cp studio/assets/fonts/*.ttf ~/.fonts/ && fc-cache -f
+      - name: Modèles de voix (cache)
+        uses: actions/cache@v4
+        with: {path: ~/voix, key: voix-kokoro-v1.0-gilles}
+      - name: Télécharger Kokoro si absent
+        run: |
+          mkdir -p ~/voix && cd ~/voix
+          [ -f kokoro-v1.0.onnx ] || curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          [ -f voices-v1.0.bin ] || curl -sL -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+          H=https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR
+          [ -f fr_FR-gilles-low.onnx ] || { curl -sL -o fr_FR-gilles-low.onnx $H/gilles/low/fr_FR-gilles-low.onnx; curl -sL -o fr_FR-gilles-low.onnx.json $H/gilles/low/fr_FR-gilles-low.onnx.json; }
+      - run: pip install -q -r requirements.txt
+      - name: Rendu
+        env:
+          AIRTABLE_API_KEY: ${{ secrets.AIRTABLE_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          STUDIO_VOIX_DIR: /home/runner/voix
+        run: python -m distribution.rendu ${{ inputs.video && format('--video {0}', inputs.video) || '' }}

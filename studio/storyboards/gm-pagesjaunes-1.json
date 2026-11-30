@@ -1,0 +1,212 @@
+{
+ "serie": "LES GRANDES MANŒUVRES",
+ "episode": 1,
+ "etiquette_serie": "LES GRANDES MANŒUVRES · PAGESJAUNES 1/3",
+ "collection": "grandes-manoeuvres",
+ "protagoniste": "aucun",
+ "titre": "Le rachat que l'entreprise a payé elle-même",
+ "voix": {
+  "moteur": "kyutai",
+  "locuteur": "cml-tts/fr/928_486_000075-0001_enhanced.wav",
+  "temperature": 0.75,
+  "cfg": 3.0,
+  "post": "narrative"
+ },
+ "sources": [
+  "Aktior, Les grandes manœuvres — PagesJaunes ép. 1 « Le rachat que l'entreprise a payé elle-même » (faits vérifiés le 11/09/2026) : https://www.aktior.com/decryptages/grandes-manoeuvres-pagesjaunes-1-le-montage",
+  "Cession du 11/10/2006 par France Télécom de 150 546 830 actions PagesJaunes (54 %) à 22 € à Médiannuaire (KKR et Goldman Sachs), environ 3,3 Md€",
+  "Dividende exceptionnel de 9 € par action payé le 24/11/2006, financé par un emprunt de 2,35 Md€ de PagesJaunes",
+  "Modèle économique de PagesJaunes en 2006 (annuaires imprimés et en ligne financés par les annonceurs professionnels) : document de référence 2006 de PagesJaunes Groupe — À VÉRIFIER par le Contrôle sur le document (description générale, aucun chiffre)."
+ ],
+ "publication": {
+  "accroche": "En 2006, deux acheteurs rachètent PagesJaunes. Et c'est PagesJaunes qui paie une partie de la note.",
+  "lien": "https://www.aktior.com/decryptages/grandes-manoeuvres-pagesjaunes-1-le-montage",
+  "mots_cles": [
+   "PagesJaunes",
+   "LBO",
+   "KKR",
+   "dividende",
+   "Bourse",
+   "histoire de la Bourse"
+  ],
+  "couverture_t": 2.2
+ },
+ "plans": [
+  {
+   "id": "p1",
+   "gabarit": "titre",
+   "texte": "Octobre 2006. Deux acheteurs, le fonds KKR et la banque Goldman Sachs, prennent le contrôle de PagesJaunes. Et c'est PagesJaunes qui va payer une partie de la note.",
+   "epoque": "PARIS · OCTOBRE 2006",
+   "lignes": [
+    "Racheter une entreprise",
+    "avec son propre argent ?"
+   ],
+   "accent": 1,
+   "au": "debut",
+   "delai": 0.2,
+   "encadre": {
+    "etiquette": "LES ACHETEURS",
+    "lignes": [
+     "Le fonds KKR",
+     "et la banque Goldman Sachs."
+    ],
+    "au": "KKR"
+   }
+  },
+  {
+   "id": "p1b",
+   "gabarit": "frise",
+   "texte": "PagesJaunes, c'est l'annuaire jaune déposé chaque année dans les foyers français. Les artisans et les commerçants paient pour y figurer. Des recettes régulières, peu d'investissements : exactement ce que cherchent ces acheteurs.",
+   "etiquette": "LE MÉTIER",
+   "titre": "PagesJaunes, c'est quoi ?",
+   "etapes": [
+    {
+     "titre": "Un annuaire gratuit",
+     "desc": "Déposé chaque année dans les foyers",
+     "au": "jaune"
+    },
+    {
+     "titre": "Des annonceurs",
+     "desc": "Artisans et commerçants paient pour y figurer",
+     "au": "artisans"
+    },
+    {
+     "titre": "Des recettes régulières",
+     "desc": "Et peu d'investissements à financer",
+     "au": "recettes"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "gabarit": "repartition",
+   "texte": "France Télécom leur vend 54 % du capital, à 22 euros l'action. Environ 3,3 milliards d'euros.",
+   "etiquette": "LA VENTE",
+   "titre": "Qui détient PagesJaunes ?",
+   "segments": [
+    {
+     "part": 54,
+     "libelle": "Vendu à KKR et Goldman Sachs",
+     "valeur": "54 %",
+     "teinte": "bleu",
+     "au": "vend"
+    },
+    {
+     "part": 46,
+     "libelle": "Reste en Bourse",
+     "valeur": "46 %",
+     "teinte": "clair",
+     "au": "capital"
+    }
+   ],
+   "note": {
+    "texte": "22 € par action · 3,3 Md€ environ",
+    "au": "22"
+   }
+  },
+  {
+   "id": "p3",
+   "gabarit": "chiffre",
+   "texte": "Un mois plus tard, PagesJaunes distribue à ses actionnaires un dividende exceptionnel : 9 euros par action. Pour le payer, l'entreprise emprunte 2,35 milliards d'euros.",
+   "etiquette": "LE DIVIDENDE",
+   "titre": "L'entreprise s'endette",
+   "lignes": [
+    {
+     "libelle": "Dividende exceptionnel",
+     "valeur": "9 € / action",
+     "accent": true,
+     "au": "debut",
+     "delai": 0.6
+    },
+    {
+     "libelle": "Versé le",
+     "valeur": "24/11/2006",
+     "au": "exceptionnel"
+    }
+   ],
+   "resultat": {
+    "valeur": "2,35 Md€",
+    "legende": [
+     "empruntés par PagesJaunes",
+     "pour payer ce dividende"
+    ],
+    "au": "emprunte"
+   }
+  },
+  {
+   "id": "p4",
+   "gabarit": "chiffre",
+   "texte": "Pour les acheteurs, l'addition fond. 22 euros payés, 9 euros récupérés aussitôt. Reste 13 euros par action.",
+   "etiquette": "LE CALCUL",
+   "titre": "Ce que l'action leur coûte",
+   "lignes": [
+    {
+     "libelle": "Prix payé",
+     "valeur": "22 €",
+     "au": "acheteurs"
+    },
+    {
+     "libelle": "Dividende récupéré",
+     "valeur": "− 9 €",
+     "accent": true,
+     "au": "récupérés"
+    }
+   ],
+   "total": {
+    "libelle": "Coût net",
+    "valeur": "13 €",
+    "au": "Reste"
+   },
+   "resultat": {
+    "valeur": "13 €",
+    "legende": [
+     "par action, une fois le dividende encaissé"
+    ],
+    "au": "13"
+   }
+  },
+  {
+   "id": "p5",
+   "gabarit": "titre",
+   "texte": "Ce montage a un nom : un rachat avec effet de levier, un LBO. Et ici, la dette finit dans les comptes de l'entreprise rachetée.",
+   "epoque": "LE MÉCANISME",
+   "lignes": [
+    "LBO :",
+    "la dette passe",
+    "dans l'entreprise."
+   ],
+   "accent": 0,
+   "au": "nom",
+   "encadre": {
+    "etiquette": "CE QUE LE MINORITAIRE DOIT RETENIR",
+    "lignes": [
+     "Un dividende payé à crédit",
+     "n'est pas un cadeau : la dette reste."
+    ],
+    "au": "dette",
+    "delai": 0.6
+   }
+  },
+  {
+   "id": "p6",
+   "gabarit": "titre",
+   "texte": "Reste à rembourser 2,35 milliards. Avec un annuaire papier qui entre dans une décennie difficile. La suite au prochain épisode.",
+   "epoque": "À SUIVRE",
+   "lignes": [
+    "2,35 Md€",
+    "à rembourser."
+   ],
+   "accent": 0,
+   "au": "rembourser",
+   "taille": 110
+  },
+  {
+   "id": "fin",
+   "gabarit": "fin",
+   "duree": 3.2,
+   "titre": "Épisode 2 : la décennie de la dette.",
+   "sous_titre": "L'histoire complète sur aktior.com",
+   "cta": "aktior.com"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+"""Rendu dans le cloud : prend les vidéos « Vérifiée » dans Airtable, produit le MP4, le publie en
+asset de release GitHub (URL publique stable), extrait 4 images clés pour la revue DA, met à jour Airtable.
+
+Usage (GitHub Actions) : python -m distribution.rendu [--video SLUG]
+"""
+import argparse, json, os, pathlib, subprocess, sys
+from .etat import Airtable, T_VIDEOS
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+DEPOT = os.environ.get("GITHUB_REPOSITORY", "stanislas-beep/aktior-studio")
+
+def gh_release(slug, fichiers):
+    tag = f"video-{slug}"
+    subprocess.run(["gh", "release", "create", tag, "--title", f"Vidéo {slug}", "--notes", "Rendu automatique Aktior Studio"], capture_output=True)
+    subprocess.run(["gh", "release", "upload", tag, *map(str, fichiers), "--clobber"], check=True)
+    return {f.name: f"https://github.com/{DEPOT}/releases/download/{tag}/{f.name}" for f in fichiers}
+
+def alternance_ok(at, f):
+    """Parité : le protagoniste doit alterner au sein d'une collection (« Aucun » n'interrompt pas l'alternance)."""
+    p = f.get("Protagoniste")
+    if p not in ("Léa", "Hugo"): return True, ""
+    col = f.get("Collection")
+    prec = [v["fields"] for v in at.lister(T_VIDEOS, f"AND({{Collection}}='{col}',{{Date de publication}}!='',OR({{Protagoniste}}='Léa',{{Protagoniste}}='Hugo'))")
+            if v["fields"].get("Slug") != f.get("Slug") and v["fields"].get("Date de publication", "") < f.get("Date de publication", "9")]
+    if not prec: return True, ""
+    dernier = max(prec, key=lambda x: x["Date de publication"])["Protagoniste"]
+    return (dernier != p), f"alternance rompue : l'épisode précédent de « {col} » a déjà {p} comme protagoniste"
+
+def main(argv=None):
+    a = argparse.ArgumentParser(); a.add_argument("--video"); o = a.parse_args(argv)
+    at = Airtable(); sortie = pathlib.Path(os.environ.get("STUDIO_SORTIE", "/tmp/productions")); sortie.mkdir(parents=True, exist_ok=True)
+    os.environ["STUDIO_SORTIE"] = str(sortie); echecs = 0
+    for v in at.lister(T_VIDEOS, "AND({Statut}='Vérifiée',{Vérification}='OK',NOT({Suspendre}))"):
+        f = v["fields"]; slug = f["Slug"]
+        if o.video and slug != o.video: continue
+        ok, motif = alternance_ok(at, f)
+        if not ok: at.maj(T_VIDEOS, v["id"], {"Statut": "Bloquée QC", "Erreurs": motif}); echecs += 1; continue
+        at.maj(T_VIDEOS, v["id"], {"Statut": "En production"})
+        sbf = RACINE / "studio" / "storyboards" / f"{slug}.json"
+        if f.get("Storyboard JSON"): sbf.write_text(f["Storyboard JSON"])
+        elif not sbf.exists():
+            at.maj(T_VIDEOS, v["id"], {"Statut": "Bloquée QC", "Erreurs": "storyboard introuvable (ni dans Airtable ni dans le dépôt)"}); echecs += 1; continue
+        r = subprocess.run([sys.executable, "studio.py", str(sbf)], cwd=RACINE / "studio", capture_output=True, text=True)
+        dossier = sortie / slug; mp4 = dossier / f"aktior-{slug}.mp4"
+        if r.returncode or not mp4.exists():
+            at.maj(T_VIDEOS, v["id"], {"Statut": "Bloquée QC", "Erreurs": (r.stderr or r.stdout)[-5000:]}); echecs += 1; continue
+        rapport = json.loads((dossier / "rapport.json").read_text())
+        dur = rapport["duree_s"]; images = []
+        for i, t in enumerate([1.5, dur * .3, dur * .6, dur - 1.5]):
+            im = dossier / f"{slug}-cle-{i + 1}.jpg"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(mp4), "-frames:v", "1", "-q:v", "3", str(im)], check=True)
+            images.append(im)
+        urls = gh_release(slug, [mp4, *images])
+        bon = all(rapport.get(k) for k in ("duree_ok", "format_ok", "lufs_ok", "crete_ok"))
+        at.maj(T_VIDEOS, v["id"], {"Statut": "Finalisée" if bon else "Bloquée QC", "Fichier vidéo": urls[mp4.name],
+                                   "Images clés": [{"url": urls[i.name]} for i in images], "DA": "À faire",
+                                   "Storyboard JSON": sbf.read_text(), "Rapport technique": json.dumps(rapport, ensure_ascii=False, indent=1)[:90000], "Durée (s)": dur,
+                                   "Coût (€)": 0, "Erreurs": "" if bon else "contrôle technique du rendu en échec (voir rapport)"})
+        print(f"✓ {slug} : {urls[mp4.name]}"); echecs += 0 if bon else 1
+    return 1 if echecs else 0
+
+if __name__ == "__main__": sys.exit(main())

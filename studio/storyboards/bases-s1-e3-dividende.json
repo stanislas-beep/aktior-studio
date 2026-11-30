@@ -1,0 +1,219 @@
+{
+ "serie": "LES BASES",
+ "episode": 3,
+ "etiquette_serie": "LES BASES · S1 ÉP. 3",
+ "collection": "les-bases",
+ "protagoniste": "Hugo",
+ "titre": "C'est quoi, un dividende ?",
+ "voix": {
+  "moteur": "kyutai",
+  "locuteur": "cml-tts/fr/928_486_000075-0001_enhanced.wav",
+  "temperature": 0.75,
+  "cfg": 1.5,
+  "post": "chaleureuse"
+ },
+ "sources": [
+  "Exemple fictif (chiffres ronds choisis pour la démonstration) : aucun chiffre réel. Suite de l'épisode 1 (boulangerie de 100 actions, 5 000 € distribués, 50 € par action).",
+  "AMF, Épargne info service, « Les actions » : le dividende est la part du bénéfice distribuée aux actionnaires ; il n'est pas garanti.",
+  "Code de commerce, art. L. 232-12 : l'assemblée générale détermine la part des bénéfices attribuée aux associés sous forme de dividendes, après approbation des comptes.",
+  "Détachement du dividende : le cours est ajusté du montant du dividende le jour du détachement (Euronext, règles de marché ; AMF, lexique)."
+ ],
+ "publication": {
+  "accroche": "Un dividende, ce n'est pas un cadeau : c'est une part du bénéfice. Qui le décide, et pourquoi le cours baisse le jour où il est versé.",
+  "lien": "https://www.aktior.com/apprendre",
+  "mots_cles": [
+   "dividende",
+   "action",
+   "bénéfice",
+   "actionnaire",
+   "Bourse",
+   "débuter en Bourse"
+  ],
+  "couverture_t": 1.6
+ },
+ "plans": [
+  {
+   "id": "p1",
+   "gabarit": "personnage",
+   "qui": "hugo",
+   "cadrage": "rapproche",
+   "texte": "Hugo a toujours son action de la boulangerie. Cette année, la boutique a bien marché : elle a gagné 20 000 euros.",
+   "expressions": [
+    {
+     "au": "debut",
+     "valeur": "neutre"
+    },
+    {
+     "au": "gagné",
+     "valeur": "sourire"
+    }
+   ],
+   "gestes": [
+    {
+     "au": "action",
+     "valeur": 1
+    }
+   ],
+   "jeton": {
+    "au": "action",
+    "delai": 0.2
+   },
+   "cartes": [
+    {
+     "texte": "1 action",
+     "au": "action"
+    }
+   ],
+   "phrase": {
+    "lignes": [
+     "C'est quoi,",
+     "un dividende ?"
+    ],
+    "accent": 1,
+    "au": "debut",
+    "delai": 0.4
+   },
+   "chiffre_cote": {
+    "valeur": "20 000 €",
+    "legende": [
+     "de bénéfice cette année"
+    ],
+    "au": "gagné"
+   }
+  },
+  {
+   "id": "p2",
+   "gabarit": "repartition",
+   "texte": "Que faire de ce bénéfice ? La patronne en garde une partie pour acheter un nouveau four. Le reste est distribué aux actionnaires.",
+   "etiquette": "LE BÉNÉFICE",
+   "titre": "Où vont les 20 000 € ?",
+   "segments": [
+    {
+     "part": 15,
+     "libelle": "Gardé pour investir",
+     "valeur": "15 000 €",
+     "teinte": "encre",
+     "au": "garde"
+    },
+    {
+     "part": 5,
+     "libelle": "Distribué aux actionnaires",
+     "valeur": "5 000 €",
+     "teinte": "bleu",
+     "au": "reste"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "gabarit": "chiffre",
+   "texte": "5 000 euros à partager entre 100 actions. Chaque action reçoit 50 euros. C'est ça, le dividende.",
+   "etiquette": "LE CALCUL",
+   "titre": "Par action",
+   "lignes": [
+    {
+     "libelle": "À distribuer",
+     "valeur": "5 000 €",
+     "au": "debut",
+     "delai": 0.3
+    },
+    {
+     "libelle": "Nombre d'actions",
+     "valeur": "100",
+     "au": "partager"
+    }
+   ],
+   "resultat": {
+    "valeur": "50 €",
+    "legende": [
+     "de dividende par action"
+    ],
+    "au": "reçoit"
+   }
+  },
+  {
+   "id": "p4",
+   "gabarit": "titre",
+   "texte": "Qui décide du montant ? Les actionnaires eux-mêmes. Ils le votent chaque année en assemblée générale, sur proposition des dirigeants.",
+   "epoque": "QUI DÉCIDE",
+   "lignes": [
+    "Les actionnaires",
+    "votent le dividende."
+   ],
+   "accent": 1,
+   "au": "debut",
+   "delai": 0.3,
+   "illustration": {
+    "type": "assemblee",
+    "au": "actionnaires",
+    "vote_au": "votent",
+    "moi": 7
+   }
+  },
+  {
+   "id": "p5",
+   "gabarit": "chiffre",
+   "texte": "Le jour du versement, surprise : le cours baisse. Une action à 1 000 euros, 50 euros de dividende : juste après, elle vaut environ 950. L'argent est sorti de l'entreprise.",
+   "etiquette": "LE JOUR DU VERSEMENT",
+   "titre": "Le cours s'ajuste",
+   "lignes": [
+    {
+     "libelle": "Cours avant",
+     "valeur": "1 000 €",
+     "au": "action"
+    },
+    {
+     "libelle": "Dividende versé",
+     "valeur": "− 50 €",
+     "accent": true,
+     "au": "dividende"
+    }
+   ],
+   "resultat": {
+    "valeur": "950 €",
+    "prefixe": "≈ ",
+    "legende": [
+     "cours théorique juste après"
+    ],
+    "au": "environ"
+   }
+  },
+  {
+   "id": "p6",
+   "gabarit": "titre",
+   "texte": "Et attention, rien n'est promis. Une mauvaise année, et le dividende peut baisser. Ou disparaître.",
+   "epoque": "LE RISQUE",
+   "lignes": [
+    "Un dividende n'est",
+    "jamais garanti."
+   ],
+   "accent": 1,
+   "au": "debut",
+   "delai": 0.3,
+   "illustration": {
+    "type": "baisse",
+    "au": "mauvaise",
+    "chute_au": "baisser",
+    "depart": "50 €",
+    "arrivee": "NON GARANTI",
+    "dy": -40
+   },
+   "encadre": {
+    "etiquette": "CE QU'IL FAUT RETENIR",
+    "lignes": [
+     "Le dividende : une part du bénéfice,",
+     "votée chaque année, jamais garantie."
+    ],
+    "au": "disparaître"
+   }
+  },
+  {
+   "id": "fin",
+   "gabarit": "fin",
+   "duree": 3.2,
+   "titre": "À suivre : pourquoi un cours monte ou baisse ?",
+   "sous_titre": "Les bases, épisode 4",
+   "cta": "aktior.com"
+  }
+ ]
+}

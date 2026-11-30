@@ -1,0 +1,34 @@
+name: Studio — publication
+# Prépare, publie et confirme les vidéos validées (API officielles). Échec = intervention humaine nécessaire (e-mail GitHub).
+on:
+  schedule: [{cron: "7,37 6-21 * * *"}]     # toutes les 30 min de 7 h à 22 h (Paris, hiver)
+  workflow_dispatch: {inputs: {simulation: {type: boolean, default: true, description: "simulation (aucun envoi)"}}}
+permissions: {contents: write}
+concurrency: {group: studio-publication, cancel-in-progress: false}
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Publier
+        env:
+          AIRTABLE_API_KEY: ${{ secrets.AIRTABLE_API_KEY }}
+          TYPEFULLY_API_KEY: ${{ secrets.TYPEFULLY_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
+          TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
+          STUDIO_COFFRE_CLE: ${{ secrets.STUDIO_COFFRE_CLE }}
+        run: python -m distribution.publier ${{ inputs.simulation && '--simulation' || '' }}
+      - name: Sauver le coffre si les jetons ont tourné
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add etat/jetons.enc 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "chore(coffre): rotation des jetons [skip ci]" && git pull --rebase && git push)

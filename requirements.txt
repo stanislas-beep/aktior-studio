@@ -1,0 +1,8 @@
+numpy
+soundfile
+num2words
+kokoro-onnx
+faster-whisper
+piper-tts
+pocket-tts
+moshi>=0.2.8

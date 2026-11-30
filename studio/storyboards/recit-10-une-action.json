@@ -1,0 +1,688 @@
+{
+ "format": "recit",
+ "respiration": 0.45,
+ "serie": "RÉCIT",
+ "episode": 10,
+ "collection": "recit",
+ "titre": "1 000 € pour un morceau de boulangerie : tu achètes quoi ?",
+ "voix": {
+  "moteur": "pocket",
+  "locuteur": "estelle",
+  "temperature": 0.7
+ },
+ "couverture": {
+  "titre": [
+   "1 000 € POUR UN MORCEAU",
+   "DE TA BOULANGERIE ?"
+  ],
+  "promesse": "CE QUE TU ACHÈTES VRAIMENT",
+  "au": "debut",
+  "delai": 0.9
+ },
+ "sources": [
+  "Exemple fictif (boulangerie de 100 000 €, 100 parts) : aucun chiffre réel.",
+  "AMF, « Les actions » (amf-france.org) : une action est un titre de propriété d'une part du capital ; droits au dividende et de vote en assemblée générale ; aucune garantie de capital.",
+  "Code de commerce, art. L. 225-122 et L. 22-10-46 : en principe une action = une voix ; droits de vote double possibles (d'où « en général »)."
+ ],
+ "publication": {
+  "accroche": "Ta boulangère te propose un morceau de sa boutique pour 1 000 €. Ce que tu achètes vraiment : une action, deux droits, zéro garantie.",
+  "lien": "https://www.aktior.com/apprendre",
+  "mots_cles": [
+   "action",
+   "actionnaire",
+   "dividende",
+   "assemblée générale",
+   "débuter en Bourse"
+  ],
+  "couverture_t": 1.2
+ },
+ "plans": [
+  {
+   "id": "p1",
+   "gabarit": "recit",
+   "texte": "La boulangère de ton quartier te propose un marché : 1 000 euros, et un morceau de sa boutique est à toi. Tu achètes quoi, exactement ?",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "doux",
+     "elements": [
+      {
+       "t": "boutique",
+       "x": 540,
+       "y": 1300,
+       "e": 1.2
+      },
+      {
+       "t": "billet",
+       "x": 540,
+       "y": 650,
+       "valeur": "1 000",
+       "e": 1.4,
+       "au": "1"
+      }
+     ]
+    },
+    {
+     "vue": "compo",
+     "fond": "nuit",
+     "elements": [
+      {
+       "t": "boutique",
+       "x": 540,
+       "y": 1480,
+       "e": 0.85
+      },
+      {
+       "t": "titre",
+       "x": 540,
+       "y": 700,
+       "lignes": [
+        "Tu achètes",
+        "quoi ?"
+       ],
+       "taille": 140,
+       "couleur": "blanc",
+       "accent": 1
+      },
+      {
+       "t": "pin",
+       "x": 860,
+       "y": 900,
+       "delai": 0.3
+      }
+     ],
+     "au": "Tu"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "gabarit": "recit",
+   "texte": "Imagine la boutique découpée en 100 parts égales. Elle vaut 100 000 euros. Chaque part : 1 000 euros.",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "clair",
+     "elements": [
+      {
+       "t": "grille100",
+       "x": 190,
+       "y": 620,
+       "cote": 700
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 1410,
+       "txt": "100 PARTS ÉGALES",
+       "fond": "encre",
+       "couleur": "blanc",
+       "taille": 50,
+       "au": "100"
+      }
+     ]
+    },
+    {
+     "vue": "compo",
+     "fond": "nuit",
+     "elements": [
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 720,
+       "txt": "LA BOUTIQUE ENTIÈRE",
+       "fond": "blanc",
+       "couleur": "encre",
+       "taille": 44
+      },
+      {
+       "t": "gros",
+       "x": 540,
+       "y": 1120,
+       "txt": "100 000 €",
+       "taille": 190,
+       "couleur": "blanc",
+       "bloc": "bleu",
+       "delai": 0.2
+      }
+     ],
+     "au": "Elle"
+    },
+    {
+     "vue": "compo",
+     "fond": "clair",
+     "elements": [
+      {
+       "t": "grille100",
+       "x": 190,
+       "y": 620,
+       "cote": 700,
+       "surligne": 1,
+       "anime": false
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 1410,
+       "txt": "1 PART = 1 000 €",
+       "fond": "bleu",
+       "couleur": "blanc",
+       "taille": 50
+      }
+     ],
+     "au": "Chaque"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "gabarit": "recit",
+   "texte": "Une de ces parts, c'est une action. Tu en achètes une. Tu deviens actionnaire : propriétaire d'un centième de la boulangerie. Ce n'est pas un prêt, ni un ticket de loterie : c'est un vrai titre de propriété.",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "bleu",
+     "elements": [
+      {
+       "t": "jeton",
+       "x": 540,
+       "y": 820,
+       "taille": 320
+      },
+      {
+       "t": "titre",
+       "x": 540,
+       "y": 1200,
+       "lignes": [
+        "1 part =",
+        "1 action"
+       ],
+       "taille": 120,
+       "couleur": "blanc",
+       "accent": -1
+      }
+     ]
+    },
+    {
+     "vue": "compo",
+     "fond": "clair",
+     "elements": [
+      {
+       "t": "silhouette",
+       "x": 540,
+       "y": 1400,
+       "e": 1.1,
+       "couleur": "blanc"
+      },
+      {
+       "t": "jeton",
+       "x": 900,
+       "y": 760,
+       "taille": 170,
+       "vol": {
+        "a": [
+         540,
+         1010
+        ],
+        "au": "achètes",
+        "duree": 0.8
+       }
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 640,
+       "txt": "ACTIONNAIRE",
+       "fond": "bleu",
+       "couleur": "blanc",
+       "taille": 60,
+       "au": "actionnaire"
+      },
+      {
+       "t": "gros",
+       "x": 820,
+       "y": 1250,
+       "txt": "1 %",
+       "taille": 190,
+       "couleur": "bleu",
+       "au": "centième"
+      }
+     ],
+     "au": "Tu"
+    },
+    {
+     "vue": "compo",
+     "fond": "doux",
+     "elements": [
+      {
+       "t": "carte",
+       "x": 100,
+       "y": 640,
+       "etiquette": "CE N’EST PAS",
+       "texte": "un prêt",
+       "coche": false,
+       "h": 190,
+       "taille": 64
+      },
+      {
+       "t": "carte",
+       "x": 100,
+       "y": 880,
+       "etiquette": "NI",
+       "texte": "un ticket de loterie",
+       "coche": false,
+       "au": "ni",
+       "h": 190,
+       "taille": 60
+      },
+      {
+       "t": "carte",
+       "x": 100,
+       "y": 1120,
+       "etiquette": "C’EST",
+       "texte": "un titre de propriété",
+       "coche": true,
+       "au": "vrai",
+       "h": 190,
+       "taille": 60,
+       "couleur": "bleu"
+      }
+     ],
+     "au": "n'est"
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "gabarit": "recit",
+   "texte": "Premier droit : une part des bénéfices. Si la boutique distribue 5 000 euros, tu touches 50 euros. C'est le dividende.",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "nuit",
+     "elements": [
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 700,
+       "txt": "PREMIER DROIT",
+       "fond": "bleu",
+       "couleur": "blanc",
+       "taille": 50
+      },
+      {
+       "t": "titre",
+       "x": 540,
+       "y": 960,
+       "lignes": [
+        "Une part",
+        "des bénéfices"
+       ],
+       "taille": 120,
+       "couleur": "blanc",
+       "accent": 1,
+       "delai": 0.2
+      }
+     ]
+    },
+    {
+     "vue": "compo",
+     "fond": "clair",
+     "elements": [
+      {
+       "t": "boutique",
+       "x": 300,
+       "y": 1400,
+       "e": 0.7
+      },
+      {
+       "t": "gros",
+       "x": 300,
+       "y": 900,
+       "txt": "5 000 €",
+       "taille": 110,
+       "couleur": "encre",
+       "au": "5"
+      },
+      {
+       "t": "silhouette",
+       "x": 820,
+       "y": 1400,
+       "e": 0.9,
+       "couleur": "blanc"
+      },
+      {
+       "t": "billet",
+       "x": 300,
+       "y": 1050,
+       "valeur": "50",
+       "vol": {
+        "a": [
+         820,
+         1000
+        ],
+        "au": "touches",
+        "duree": 0.8
+       },
+       "au": "touches",
+       "delai": -0.2
+      },
+      {
+       "t": "pilule",
+       "x": 820,
+       "y": 880,
+       "txt": "TOI : 50 €",
+       "fond": "vert",
+       "couleur": "blanc",
+       "taille": 40,
+       "au": "50"
+      }
+     ],
+     "au": "Si"
+    },
+    {
+     "vue": "compo",
+     "fond": "bleu",
+     "elements": [
+      {
+       "t": "titre",
+       "x": 540,
+       "y": 1000,
+       "lignes": [
+        "le dividende"
+       ],
+       "taille": 140,
+       "couleur": "blanc",
+       "accent": -1
+      }
+     ],
+     "impacts": [
+      "C'est"
+     ],
+     "au": "C'est"
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "gabarit": "recit",
+   "texte": "Deuxième droit : une voix. Une fois par an, les actionnaires votent en assemblée générale. En général, une action, une voix.",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "nuit",
+     "elements": [
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 700,
+       "txt": "DEUXIÈME DROIT",
+       "fond": "bleu",
+       "couleur": "blanc",
+       "taille": 50
+      },
+      {
+       "t": "titre",
+       "x": 540,
+       "y": 1000,
+       "lignes": [
+        "Une voix"
+       ],
+       "taille": 190,
+       "couleur": "blanc",
+       "accent": -1,
+       "delai": 0.2
+      }
+     ]
+    },
+    {
+     "vue": "compo",
+     "fond": "clair",
+     "elements": [
+      {
+       "t": "silhouette",
+       "x": 170,
+       "y": 1250,
+       "e": 0.72,
+       "couleur": "blanc"
+      },
+      {
+       "t": "silhouette",
+       "x": 417,
+       "y": 1250,
+       "e": 0.72,
+       "couleur": "doux"
+      },
+      {
+       "t": "silhouette",
+       "x": 664,
+       "y": 1250,
+       "e": 0.72,
+       "couleur": "pale"
+      },
+      {
+       "t": "silhouette",
+       "x": 911,
+       "y": 1250,
+       "e": 0.72,
+       "couleur": "blanc"
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 700,
+       "txt": "UNE FOIS PAR AN",
+       "fond": "encre",
+       "couleur": "blanc",
+       "taille": 40
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 1400,
+       "txt": "ASSEMBLÉE GÉNÉRALE",
+       "fond": "bleu",
+       "couleur": "blanc",
+       "taille": 46,
+       "au": "assemblée"
+      }
+     ],
+     "au": "fois"
+    },
+    {
+     "vue": "compo",
+     "fond": "doux",
+     "elements": [
+      {
+       "t": "jeton",
+       "x": 540,
+       "y": 800,
+       "taille": 220
+      },
+      {
+       "t": "titre",
+       "x": 540,
+       "y": 1160,
+       "lignes": [
+        "1 action",
+        "= 1 voix"
+       ],
+       "taille": 130,
+       "couleur": "encre",
+       "accent": 1
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 1460,
+       "txt": "EN GÉNÉRAL",
+       "fond": "encre",
+       "couleur": "blanc",
+       "taille": 36
+      }
+     ],
+     "au": "En~2"
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "gabarit": "recit",
+   "texte": "Mais rien n'est garanti. Si la boulangerie va mal, ta part peut perdre de la valeur. Et personne ne te la remboursera.",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "nuit",
+     "elements": [
+      {
+       "t": "titre",
+       "x": 540,
+       "y": 900,
+       "lignes": [
+        "Rien n’est",
+        "garanti"
+       ],
+       "taille": 150,
+       "couleur": "blanc",
+       "accent": 1
+      }
+     ]
+    },
+    {
+     "vue": "compo",
+     "fond": "clair",
+     "elements": [
+      {
+       "t": "boutique",
+       "x": 540,
+       "y": 1480,
+       "e": 0.75
+      },
+      {
+       "t": "courbe",
+       "x": 100,
+       "y": 620,
+       "l": 880,
+       "h": 420,
+       "sens": "baisse",
+       "couleur": "rouge",
+       "titre": "LA VALEUR DE TA PART"
+      }
+     ],
+     "au": "Si"
+    },
+    {
+     "vue": "compo",
+     "fond": "nuit",
+     "elements": [
+      {
+       "t": "jeton",
+       "x": 540,
+       "y": 880,
+       "taille": 260,
+       "opacite": 0.45
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 1240,
+       "txt": "PERSONNE NE REMBOURSE",
+       "fond": "rouge",
+       "couleur": "blanc",
+       "taille": 44,
+       "delai": 0.2
+      }
+     ],
+     "au": "Et"
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "gabarit": "recit",
+   "texte": "Et le jour où tu veux la revendre, il te faut un acheteur. C'est à ça que sert la Bourse. Abonne-toi pour la suite.",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "clair",
+     "elements": [
+      {
+       "t": "silhouette",
+       "x": 250,
+       "y": 1380,
+       "e": 1.0,
+       "couleur": "blanc"
+      },
+      {
+       "t": "jeton",
+       "x": 250,
+       "y": 960,
+       "taille": 150
+      },
+      {
+       "t": "silhouette",
+       "x": 830,
+       "y": 1380,
+       "e": 1.0,
+       "couleur": "gris",
+       "inconnu": true,
+       "au": "acheteur"
+      },
+      {
+       "t": "pilule",
+       "x": 830,
+       "y": 1470,
+       "txt": "UN ACHETEUR ?",
+       "fond": "encre",
+       "couleur": "blanc",
+       "taille": 32,
+       "au": "acheteur"
+      }
+     ]
+    },
+    {
+     "vue": "compo",
+     "fond": "bleu",
+     "elements": [
+      {
+       "t": "titre",
+       "x": 540,
+       "y": 960,
+       "lignes": [
+        "La Bourse"
+       ],
+       "taille": 180,
+       "couleur": "blanc",
+       "accent": -1
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 1180,
+       "txt": "LÀ OÙ L’ON TROUVE UN ACHETEUR",
+       "fond": "blanc",
+       "couleur": "bleu",
+       "taille": 34,
+       "delai": 0.3
+      }
+     ],
+     "au": "C'est"
+    },
+    {
+     "vue": "abonne",
+     "fond": "nuit",
+     "suite": "À SUIVRE : QUI FIXE LE PRIX ?",
+     "bascule": 0.45,
+     "au": "Abonne"
+    }
+   ]
+  },
+  {
+   "id": "fin",
+   "gabarit": "fin",
+   "duree": 1.0,
+   "titre": "",
+   "sous_titre": ""
+  }
+ ]
+}

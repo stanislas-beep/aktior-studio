@@ -1,0 +1,213 @@
+{
+ "serie": "LES BASES",
+ "episode": 5,
+ "etiquette_serie": "LES BASES · S1 ÉP. 5",
+ "collection": "les-bases",
+ "protagoniste": "Hugo",
+ "titre": "La vente à découvert, expliquée",
+ "voix": {
+  "moteur": "kyutai",
+  "locuteur": "cml-tts/fr/928_486_000075-0001_enhanced.wav",
+  "temperature": 0.75,
+  "cfg": 1.5,
+  "post": "chaleureuse"
+ },
+ "sources": [
+  "Exemple fictif (chiffres ronds choisis pour la démonstration) : aucun chiffre réel.",
+  "AMF, « La vente à découvert » (amf-france.org) : vendre un titre que l'on ne détient pas, emprunté, en vue de le racheter plus tard ; le vendeur gagne si le cours baisse, la perte potentielle est illimitée si le cours monte.",
+  "Règlement (UE) n° 236/2012 sur la vente à découvert, art. 5 et 6 : notification au régulateur des positions courtes nettes à partir de 0,1 % du capital, publication à partir de 0,5 % (positions publiées par l'AMF)."
+ ],
+ "publication": {
+  "accroche": "Peut-on gagner de l'argent quand une action baisse ? Oui. Et c'est aussi là qu'on peut perdre sans limite.",
+  "lien": "https://www.aktior.com/positions-courtes",
+  "mots_cles": [
+   "vente à découvert",
+   "short",
+   "action",
+   "Bourse",
+   "AMF",
+   "débuter en Bourse"
+  ],
+  "couverture_t": 1.6
+ },
+ "plans": [
+  {
+   "id": "p1",
+   "gabarit": "personnage",
+   "qui": "hugo",
+   "cadrage": "rapproche",
+   "texte": "Hugo pense qu'une action va baisser. Peut-il gagner de l'argent quand même ? Oui. Ça s'appelle la vente à découvert.",
+   "expressions": [
+    {
+     "au": "debut",
+     "valeur": "neutre"
+    },
+    {
+     "au": "Peut",
+     "valeur": "hesite"
+    },
+    {
+     "au": "Oui",
+     "valeur": "sourire"
+    }
+   ],
+   "gestes": [
+    {
+     "au": "Oui",
+     "valeur": 1
+    }
+   ],
+   "cartes": [
+    {
+     "texte": "Vente à découvert",
+     "au": "vente"
+    }
+   ],
+   "phrase": {
+    "lignes": [
+     "Gagner quand",
+     "ça baisse ?"
+    ],
+    "accent": 1,
+    "au": "debut",
+    "delai": 0.4
+   }
+  },
+  {
+   "id": "p2",
+   "gabarit": "frise",
+   "texte": "Le principe tient en quatre gestes. Il emprunte une action à un autre investisseur. Il la vend tout de suite. Plus tard, il la rachète. Et il la rend à son propriétaire.",
+   "etiquette": "LE PRINCIPE",
+   "titre": "Quatre gestes",
+   "etapes": [
+    {
+     "titre": "Emprunter",
+     "desc": "Une action, à un autre investisseur",
+     "au": "emprunte"
+    },
+    {
+     "titre": "Vendre",
+     "desc": "Tout de suite, au prix du jour",
+     "au": "vend"
+    },
+    {
+     "titre": "Racheter",
+     "desc": "Plus tard, en espérant moins cher",
+     "au": "rachète"
+    },
+    {
+     "titre": "Rendre",
+     "desc": "L'action revient à son propriétaire",
+     "au": "rend"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "gabarit": "chiffre",
+   "texte": "Si le cours tombe, c'est gagné. Vendue 100 euros, rachetée 70 euros. Hugo garde la différence : 30 euros.",
+   "etiquette": "SCÉNARIO 1",
+   "titre": "Le cours baisse",
+   "lignes": [
+    {
+     "libelle": "Vendue",
+     "valeur": "100 €",
+     "au": "Vendue"
+    },
+    {
+     "libelle": "Rachetée",
+     "valeur": "− 70 €",
+     "accent": true,
+     "au": "rachetée"
+    }
+   ],
+   "resultat": {
+    "valeur": "30 €",
+    "prefixe": "+ ",
+    "legende": [
+     "de gain, avant les frais d'emprunt"
+    ],
+    "au": "garde"
+   }
+  },
+  {
+   "id": "p4",
+   "gabarit": "chiffre",
+   "texte": "Mais si le cours monte, il doit quand même racheter. Vendue 100 euros, rachetée 150 : il perd 50 euros.",
+   "etiquette": "SCÉNARIO 2",
+   "titre": "Le cours monte",
+   "lignes": [
+    {
+     "libelle": "Vendue",
+     "valeur": "100 €",
+     "au": "Vendue"
+    },
+    {
+     "libelle": "Rachetée",
+     "valeur": "− 150 €",
+     "accent": true,
+     "au": "rachetée"
+    }
+   ],
+   "resultat": {
+    "valeur": "50 €",
+    "prefixe": "− ",
+    "legende": [
+     "de perte"
+    ],
+    "au": "perd"
+   }
+  },
+  {
+   "id": "p5",
+   "gabarit": "titre",
+   "texte": "Et c'est là le piège. Une action ne peut pas tomber sous zéro : le gain est limité. Mais elle peut monter sans limite. La perte aussi.",
+   "epoque": "LE PIÈGE",
+   "lignes": [
+    "Gain limité.",
+    "Perte sans plafond."
+   ],
+   "accent": 1,
+   "au": "debut",
+   "delai": 0.3,
+   "illustration": {
+    "type": "baisse",
+    "sens": "hausse",
+    "au": "action",
+    "chute_au": "monter",
+    "depart": "100 €",
+    "arrivee": "PAS DE PLAFOND",
+    "dy": 40
+   }
+  },
+  {
+   "id": "p6",
+   "gabarit": "titre",
+   "texte": "C'est pour ça que cette pratique est surveillée. En Europe, les grosses positions sont déclarées au régulateur. Et au-delà de 0,5 % du capital, elles sont rendues publiques.",
+   "epoque": "LA RÈGLE",
+   "lignes": [
+    "Des positions",
+    "déclarées et publiées."
+   ],
+   "accent": 1,
+   "au": "debut",
+   "delai": 0.3,
+   "encadre": {
+    "etiquette": "CE QU'IL FAUT RETENIR",
+    "lignes": [
+     "Vendre à découvert : parier sur la baisse,",
+     "avec une perte possible sans limite."
+    ],
+    "au": "déclarées"
+   }
+  },
+  {
+   "id": "fin",
+   "gabarit": "fin",
+   "duree": 3.2,
+   "titre": "À suivre : le jour où Volkswagen a piégé les vendeurs",
+   "sous_titre": "Une histoire vraie",
+   "cta": "aktior.com"
+  }
+ ]
+}

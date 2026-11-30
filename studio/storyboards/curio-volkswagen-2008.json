@@ -1,0 +1,220 @@
+{
+ "serie": "LES GRANDES MANŒUVRES",
+ "episode": 0,
+ "etiquette_serie": "LES GRANDES MANŒUVRES · INSOLITE",
+ "collection": "insolite",
+ "protagoniste": "aucun",
+ "titre": "Le jour où Volkswagen a valu plus qu'Exxon",
+ "voix": {
+  "moteur": "pocket",
+  "locuteur": "estelle",
+  "temperature": 0.7
+ },
+ "sources": [
+  "Porsche SE, communiqué du 26/10/2008 : 42,6 % des actions ordinaires Volkswagen + 31,5 % via des options réglées en numéraire, soit 74,1 % (repris par Risk.net, « German regulator investigates Volkswagen shares manipulation »)",
+  "Risk.net : cours de 210,52 € fin de semaine précédente, plus haut à 1 005,01 € le 28/10/2008, clôture à 512 € le 29/10/2008 après l'annonce par Porsche de la cession de jusqu'à 5 % des actions",
+  "Reuters, 30/10/2008 : moins de 6 % des actions restaient sur le marché ; NBC/Reuters, 28/10/2008 : capitalisation de 296 Md€ au plus haut, plus que celle d'Exxon Mobil",
+  "The Times et Forbes, 30/10/2008 (repris dans un dossier de cours de l'université de Leicester) : clôture à 471 € le lundi 27/10/2008 (+123,7 %)",
+  "AMF, « La vente à découvert » (amf-france.org) : vendre un titre emprunté en vue de le racheter plus tard ; perte potentiellement illimitée."
+ ],
+ "publication": {
+  "accroche": "28 octobre 2008 : pendant quelques heures, Volkswagen est l'entreprise la plus chère du monde. Pas grâce à ses voitures.",
+  "lien": "https://www.aktior.com/apprendre",
+  "mots_cles": [
+   "Volkswagen",
+   "Porsche",
+   "vente à découvert",
+   "short squeeze",
+   "Bourse",
+   "histoire de la Bourse"
+  ],
+  "couverture_t": 2.0
+ },
+ "plans": [
+  {
+   "id": "p1",
+   "gabarit": "titre",
+   "texte": "28 octobre 2008. Pendant quelques heures, Volkswagen devient l'entreprise la plus chère du monde. Plus chère que le pétrolier Exxon.",
+   "epoque": "FRANCFORT · OCTOBRE 2008",
+   "lignes": [
+    "Volkswagen,",
+    "l'entreprise la plus",
+    "chère du monde."
+   ],
+   "accent": 0,
+   "au": "debut",
+   "delai": 0.2,
+   "encadre": {
+    "etiquette": "28 OCTOBRE 2008",
+    "lignes": [
+     "296 Md€ de capitalisation au plus haut,",
+     "plus qu'Exxon."
+    ],
+    "au": "Exxon"
+   }
+  },
+  {
+   "id": "p2",
+   "gabarit": "courbe",
+   "texte": "Le vendredi, l'action vaut 210 euros. Le lundi, elle termine à 471. Le mardi matin, elle touche 1 005 euros.",
+   "etiquette": "LE COURS",
+   "titre": "Cinq fois plus en deux séances",
+   "points": [
+    {
+     "x": "ven. 24/10",
+     "valeur": 210.52,
+     "libelle_valeur": "210 €",
+     "au": "vendredi"
+    },
+    {
+     "x": "lun. 27/10",
+     "valeur": 471,
+     "libelle_valeur": "471 €",
+     "au": "471"
+    },
+    {
+     "x": "mar. 28/10",
+     "valeur": 1005.01,
+     "libelle_valeur": "1 005 €",
+     "accent": true,
+     "note": "PLUS HAUT",
+     "au": "touche"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "gabarit": "repartition",
+   "texte": "Que s'est-il passé ? Le dimanche, Porsche annonce contrôler 74,1 % de Volkswagen, en actions et en options. Sur le marché, il reste moins de 6 % des actions.",
+   "etiquette": "LE DIMANCHE",
+   "titre": "Qui tient Volkswagen ?",
+   "segments": [
+    {
+     "part": 74.1,
+     "libelle": "Porsche, actions et options",
+     "valeur": "74,1 %",
+     "teinte": "bleu",
+     "au": "Porsche"
+    },
+    {
+     "part": 20,
+     "libelle": "Autres actionnaires",
+     "valeur": "",
+     "teinte": "clair",
+     "au": "contrôler"
+    },
+    {
+     "part": 5.9,
+     "libelle": "Disponible sur le marché",
+     "valeur": "< 6 %",
+     "teinte": "encre",
+     "au": "reste"
+    }
+   ]
+  },
+  {
+   "id": "p3b",
+   "gabarit": "frise",
+   "texte": "Pour comprendre la suite, il faut connaître la vente à découvert. On emprunte une action. On la vend. Plus tard, on la rachète pour la rendre. On gagne si le cours a baissé.",
+   "etiquette": "LA VENTE À DÉCOUVERT",
+   "titre": "Parier sur la baisse",
+   "etapes": [
+    {
+     "titre": "Emprunter",
+     "desc": "Une action, à un autre investisseur",
+     "au": "emprunte"
+    },
+    {
+     "titre": "Vendre",
+     "desc": "Tout de suite, au prix du jour",
+     "au": "vend"
+    },
+    {
+     "titre": "Racheter et rendre",
+     "desc": "Plus tard, en espérant moins cher",
+     "au": "rachète"
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "gabarit": "titre",
+   "texte": "Or, beaucoup de fonds avaient vendu Volkswagen à découvert. Pour rendre les actions, ils doivent les racheter. Tous en même temps. Et il n'y en a presque plus.",
+   "epoque": "LE PIÈGE",
+   "lignes": [
+    "Tous doivent racheter.",
+    "Presque rien à vendre."
+   ],
+   "accent": 1,
+   "au": "debut",
+   "delai": 0.3,
+   "illustration": {
+    "type": "ordres",
+    "au": "fonds",
+    "acheteurs": 6,
+    "vendeurs": 1,
+    "sens": "hausse",
+    "prix_au": "Tous",
+    "dy": 20
+   }
+  },
+  {
+   "id": "p5",
+   "gabarit": "courbe",
+   "texte": "Le mercredi, Porsche annonce céder jusqu'à 5 % des actions pour détendre le marché. Le cours retombe à 512 euros.",
+   "etiquette": "LE MERCREDI",
+   "titre": "La redescente",
+   "points": [
+    {
+     "x": "ven. 24/10",
+     "valeur": 210.52,
+     "libelle_valeur": "210 €",
+     "au": "debut"
+    },
+    {
+     "x": "mar. 28/10",
+     "valeur": 1005.01,
+     "libelle_valeur": "1 005 €",
+     "au": "debut",
+     "delai": 0.3
+    },
+    {
+     "x": "mer. 29/10",
+     "valeur": 512,
+     "libelle_valeur": "512 €",
+     "accent": true,
+     "au": "retombe"
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "gabarit": "titre",
+   "texte": "La leçon : à découvert, la perte n'a pas de plafond. Une action ne peut pas tomber sous zéro. Mais elle peut monter sans limite.",
+   "epoque": "LA LEÇON",
+   "lignes": [
+    "À découvert, la perte",
+    "n'a pas de plafond."
+   ],
+   "accent": 1,
+   "au": "leçon",
+   "illustration": {
+    "type": "baisse",
+    "sens": "hausse",
+    "au": "action",
+    "chute_au": "monter",
+    "depart": "210 €",
+    "arrivee": "1 005 € AU PLUS HAUT",
+    "dy": 40
+   }
+  },
+  {
+   "id": "fin",
+   "gabarit": "fin",
+   "duree": 3.2,
+   "titre": "La vente à découvert, expliquée.",
+   "sous_titre": "Dans « Les bases », épisode 5",
+   "cta": "aktior.com"
+  }
+ ]
+}

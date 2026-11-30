@@ -1,0 +1,239 @@
+{
+ "serie": "LES BASES",
+ "episode": 1,
+ "etiquette_serie": "LES BASES · S1 ÉP. 1",
+ "collection": "les-bases",
+ "protagoniste": "Hugo",
+ "titre": "C'est quoi, une action ?",
+ "voix": {
+  "moteur": "kyutai",
+  "locuteur": "cml-tts/fr/928_486_000075-0001_enhanced.wav",
+  "temperature": 0.75,
+  "cfg": 1.5,
+  "post": "chaleureuse"
+ },
+ "sources": [
+  "Exemple fictif (boulangerie de 100 000 €, 100 parts) : aucun chiffre réel.",
+  "AMF, « Les actions » (amf-france.org, rubrique Épargne info service) : une action est un titre de propriété d'une part du capital ; droits au dividende et de vote en assemblée générale ; aucune garantie de capital.",
+  "Code de commerce, art. L. 225-122 et L. 22-10-46 : en principe une action = une voix ; droits de vote double possibles (d'où « en général »)."
+ ],
+ "publication": {
+  "accroche": "Acheter une action, c'est acheter un morceau d'entreprise. Ce que ça vous donne, et ce que ça ne garantit pas, en 1 minute.",
+  "lien": "https://www.aktior.com/apprendre",
+  "mots_cles": [
+   "action",
+   "Bourse",
+   "dividende",
+   "actionnaire",
+   "investir",
+   "débuter en Bourse"
+  ],
+  "couverture_t": 1.5
+ },
+ "plans": [
+  {
+   "id": "p1",
+   "gabarit": "personnage",
+   "qui": "hugo",
+   "decor": "boutique",
+   "enseigne": "BOULANGERIE",
+   "texte": "Hugo adore la boulangerie de son quartier. Un jour, la patronne lui propose d'en racheter un petit morceau.",
+   "titre": {
+    "lignes": [
+     "C'est quoi,",
+     "une action ?"
+    ],
+    "accent": 1,
+    "au": "debut",
+    "delai": 0.2,
+    "jusqu_a": "Un",
+    "jusqu_delai": -0.1
+   },
+   "expressions": [
+    {
+     "au": "debut",
+     "valeur": "sourire"
+    },
+    {
+     "au": "propose",
+     "valeur": "surprise",
+     "delai": 0.3
+    }
+   ],
+   "bulle": {
+    "lignes": [
+     "« Tu veux une part",
+     "de ma boulangerie ? »"
+    ],
+    "au": "propose"
+   },
+   "cadrage": "large",
+   "patronne": {
+    "au": "patronne",
+    "geste_au": "propose"
+   }
+  },
+  {
+   "id": "p2",
+   "gabarit": "grille",
+   "texte": "Disons que la boutique entière vaut cent mille euros. On la découpe en cent morceaux. Chaque part vaut mille euros.",
+   "etiquette": "LE PRINCIPE",
+   "titre": "Une entreprise en 100 parts",
+   "remplir": "debut",
+   "delai": 0.3,
+   "marques": [
+    {
+     "cases": [
+      0
+     ],
+     "au": "Chaque",
+     "teinte": "bleu",
+     "zoom": "1 000 €"
+    }
+   ],
+   "bloc": {
+    "valeur": "100 000 €",
+    "legende": "LA BOUTIQUE ENTIÈRE",
+    "decoupe_au": "découpe"
+   },
+   "pied": {
+    "texte": "100 PARTS",
+    "au": "morceaux"
+   }
+  },
+  {
+   "id": "p3",
+   "gabarit": "personnage",
+   "qui": "hugo",
+   "decor": "boutique",
+   "texte": "Une de ces parts, c'est une action. Hugo en achète une. Il devient actionnaire : propriétaire d'un centième de la boulangerie.",
+   "expressions": [
+    {
+     "au": "debut",
+     "valeur": "neutre"
+    },
+    {
+     "au": "achète",
+     "valeur": "sourire"
+    }
+   ],
+   "gestes": [
+    {
+     "au": "achète",
+     "valeur": 1
+    }
+   ],
+   "cartes": [
+    {
+     "texte": "1 part = 1 action",
+     "au": "debut",
+     "delai": 0.4
+    }
+   ],
+   "cadrage": "rapproche",
+   "jeton": {
+    "au": "achète",
+    "delai": 0.25
+   },
+   "phrase": {
+    "lignes": [
+     "Hugo devient",
+     "actionnaire."
+    ],
+    "accent": 1,
+    "au": "devient"
+   },
+   "chiffre_cote": {
+    "valeur": "1 %",
+    "legende": [
+     "de la boulangerie"
+    ],
+    "au": "propriétaire"
+   }
+  },
+  {
+   "id": "p4",
+   "gabarit": "chiffre",
+   "texte": "Que gagne-t-il ? D'abord, une part des bénéfices. Si la boulangerie distribue 5 000 euros, Hugo touche 50 euros : c'est le dividende.",
+   "etiquette": "LE DIVIDENDE",
+   "titre": "Une part des bénéfices",
+   "lignes": [
+    {
+     "libelle": "Bénéfices distribués",
+     "valeur": "5 000 €",
+     "au": "debut",
+     "delai": 0.5
+    },
+    {
+     "libelle": "Part de Hugo",
+     "valeur": "1 %",
+     "accent": true,
+     "au": "Hugo"
+    }
+   ],
+   "resultat": {
+    "valeur": "50 €",
+    "legende": [
+     "de dividende pour Hugo"
+    ],
+    "au": "touche"
+   }
+  },
+  {
+   "id": "p5",
+   "gabarit": "titre",
+   "texte": "Ensuite, une voix. Une fois par an, les actionnaires se réunissent en assemblée générale. En général, une action donne une voix.",
+   "epoque": "SES DROITS",
+   "lignes": [
+    "1 action,",
+    "1 voix."
+   ],
+   "accent": 1,
+   "au": "debut",
+   "delai": 0.3,
+   "taille": 110,
+   "illustration": {
+    "type": "assemblee",
+    "au": "actionnaires",
+    "vote_au": "donne",
+    "moi": 7
+   }
+  },
+  {
+   "id": "p6",
+   "gabarit": "titre",
+   "texte": "Mais attention. Si la boulangerie va mal, la part peut perdre de la valeur. Une action, ce n'est pas un placement garanti.",
+   "epoque": "LE RISQUE",
+   "lignes": [
+    "Une action",
+    "peut baisser."
+   ],
+   "accent": 1,
+   "au": "debut",
+   "delai": 0.3,
+   "encadre": {
+    "etiquette": "CE QU'IL FAUT RETENIR",
+    "lignes": [
+     "Un morceau d'entreprise :",
+     "ses profits, sa voix, ses risques."
+    ],
+    "au": "garanti"
+   },
+   "illustration": {
+    "type": "baisse",
+    "au": "Si",
+    "chute_au": "perdre",
+    "depart": "1 000 €",
+    "arrivee": "VALEUR NON GARANTIE"
+   }
+  },
+  {
+   "id": "fin",
+   "gabarit": "fin",
+   "duree": 3.2,
+   "titre": "À suivre : c'est quoi, la Bourse ?",
+   "sous_titre": "Les bases, épisode 2",
+   "cta": "aktior.com"
+  }
+ ]
+}

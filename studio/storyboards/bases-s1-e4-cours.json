@@ -1,0 +1,211 @@
+{
+ "serie": "LES BASES",
+ "episode": 4,
+ "etiquette_serie": "LES BASES · S1 ÉP. 4",
+ "collection": "les-bases",
+ "protagoniste": "Léa",
+ "titre": "Pourquoi un cours monte ou baisse ?",
+ "voix": {
+  "moteur": "pocket",
+  "locuteur": "estelle",
+  "temperature": 0.7
+ },
+ "sources": [
+  "Exemple fictif (chiffres ronds choisis pour la démonstration) : aucun chiffre réel.",
+  "AMF, Épargne info service, « Comment fonctionne la Bourse » : le cours résulte de la confrontation de l'offre et de la demande ; il varie selon les résultats, les annonces et le contexte économique.",
+  "Banque de France / La finance pour tous, « Qu'est-ce qui fait varier le cours d'une action ? » : résultats, perspectives, taux d'intérêt, psychologie des marchés."
+ ],
+ "publication": {
+  "accroche": "Hier 50 euros, ce matin 53. L'entreprise n'a pas changé pendant la nuit. Alors pourquoi le cours bouge ?",
+  "lien": "https://www.aktior.com/apprendre",
+  "mots_cles": [
+   "cours de Bourse",
+   "action",
+   "offre et demande",
+   "Bourse",
+   "investir",
+   "débuter en Bourse"
+  ],
+  "couverture_t": 1.6
+ },
+ "plans": [
+  {
+   "id": "p1",
+   "gabarit": "personnage",
+   "qui": "lea",
+   "cadrage": "rapproche",
+   "texte": "Léa regarde le cours de son action. Hier, 50 euros. Ce matin, 53. Pourtant, l'entreprise n'a pas changé pendant la nuit.",
+   "expressions": [
+    {
+     "au": "debut",
+     "valeur": "neutre"
+    },
+    {
+     "au": "53",
+     "valeur": "surprise"
+    },
+    {
+     "au": "Pourtant",
+     "valeur": "hesite"
+    }
+   ],
+   "cartes": [
+    {
+     "texte": "Hier : 50 €",
+     "au": "Hier"
+    }
+   ],
+   "phrase": {
+    "lignes": [
+     "Pourquoi",
+     "ça bouge ?"
+    ],
+    "accent": 1,
+    "au": "debut",
+    "delai": 0.4
+   },
+   "chiffre_cote": {
+    "valeur": "53 €",
+    "legende": [
+     "ce matin"
+    ],
+    "au": "53"
+   }
+  },
+  {
+   "id": "p2",
+   "gabarit": "titre",
+   "texte": "La réponse tient en deux mots : offre et demande. S'il y a plus d'acheteurs que de vendeurs, le prix monte.",
+   "epoque": "LA RÈGLE",
+   "lignes": [
+    "Plus d'acheteurs ?",
+    "Le prix monte."
+   ],
+   "accent": 1,
+   "au": "debut",
+   "delai": 0.3,
+   "illustration": {
+    "type": "ordres",
+    "au": "offre",
+    "acheteurs": 6,
+    "vendeurs": 2,
+    "sens": "hausse",
+    "prix_au": "monte"
+   }
+  },
+  {
+   "id": "p3",
+   "gabarit": "titre",
+   "texte": "Et s'il y a plus de vendeurs que d'acheteurs, le prix baisse. Comme sur n'importe quel marché.",
+   "epoque": "LA RÈGLE",
+   "lignes": [
+    "Plus de vendeurs ?",
+    "Le prix baisse."
+   ],
+   "accent": 1,
+   "au": "debut",
+   "delai": 0.3,
+   "illustration": {
+    "type": "ordres",
+    "au": "vendeurs",
+    "acheteurs": 2,
+    "vendeurs": 6,
+    "sens": "baisse",
+    "prix_au": "baisse"
+   }
+  },
+  {
+   "id": "p4",
+   "gabarit": "frise",
+   "texte": "Mais pourquoi veut-on acheter ou vendre ? Les résultats de l'entreprise. Une annonce, bonne ou mauvaise. Les taux d'intérêt. Et parfois, simplement, l'humeur du moment.",
+   "etiquette": "LES RAISONS",
+   "titre": "Ce qui fait bouger",
+   "etapes": [
+    {
+     "titre": "Les résultats",
+     "desc": "Des bénéfices en hausse ou en baisse",
+     "au": "résultats"
+    },
+    {
+     "titre": "Les annonces",
+     "desc": "Un contrat, un rachat, un accident",
+     "au": "annonce"
+    },
+    {
+     "titre": "Les taux d'intérêt",
+     "desc": "Ils changent ce que vaut l'argent",
+     "au": "taux"
+    },
+    {
+     "titre": "L'humeur du marché",
+     "desc": "La peur ou l'enthousiasme",
+     "au": "simplement"
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "gabarit": "courbe",
+   "texte": "Résultat : d'un jour à l'autre, un cours peut partir dans tous les sens. 50, 53, 48, 52.",
+   "etiquette": "À COURT TERME",
+   "titre": "Ça zigzague",
+   "points": [
+    {
+     "x": "lundi",
+     "valeur": 50,
+     "libelle_valeur": "50 €",
+     "au": "debut",
+     "delai": 0.3
+    },
+    {
+     "x": "mardi",
+     "valeur": 53,
+     "libelle_valeur": "53 €",
+     "au": "cours"
+    },
+    {
+     "x": "mercredi",
+     "valeur": 48,
+     "libelle_valeur": "48 €",
+     "au": "partir"
+    },
+    {
+     "x": "jeudi",
+     "valeur": 52,
+     "libelle_valeur": "52 €",
+     "accent": true,
+     "au": "sens"
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "gabarit": "titre",
+   "texte": "Sur des années, c'est différent : le cours a tendance à suivre les bénéfices de l'entreprise. Le prix du jour, lui, n'est que l'avis du moment.",
+   "epoque": "À LONG TERME",
+   "lignes": [
+    "Le cours du jour,",
+    "c'est l'avis du moment."
+   ],
+   "accent": 1,
+   "au": "debut",
+   "delai": 0.3,
+   "encadre": {
+    "etiquette": "CE QU'IL FAUT RETENIR",
+    "lignes": [
+     "À court terme : l'offre et la demande.",
+     "À long terme : les bénéfices."
+    ],
+    "au": "tendance"
+   }
+  },
+  {
+   "id": "fin",
+   "gabarit": "fin",
+   "duree": 3.2,
+   "titre": "À suivre : gagner quand ça baisse ?",
+   "sous_titre": "Les bases, épisode 5",
+   "cta": "aktior.com"
+  }
+ ]
+}

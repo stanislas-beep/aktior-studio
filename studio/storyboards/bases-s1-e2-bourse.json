@@ -1,0 +1,210 @@
+{
+ "serie": "LES BASES",
+ "episode": 2,
+ "etiquette_serie": "LES BASES · S1 ÉP. 2",
+ "collection": "les-bases",
+ "protagoniste": "Léa",
+ "titre": "C'est quoi, la Bourse ?",
+ "voix": {
+  "moteur": "pocket",
+  "locuteur": "estelle",
+  "temperature": 0.7
+ },
+ "sources": [
+  "Exemple fictif (chiffres ronds choisis pour la démonstration) : aucun chiffre réel.",
+  "AMF, Épargne info service, « Comment fonctionne la Bourse » et « Passer un ordre de bourse » (amf-france.org) : la Bourse est un marché où se rencontrent acheteurs et vendeurs ; les ordres passent par un intermédiaire (banque, courtier) ; le cours résulte de la confrontation des ordres.",
+  "Marché secondaire : les actions déjà émises s'échangent entre investisseurs, l'entreprise ne reçoit pas le prix (AMF, lexique)."
+ ],
+ "publication": {
+  "accroche": "La Bourse n'est pas un casino : c'est un marché. Qui vend, qui achète, et d'où sort le prix, en 1 minute.",
+  "lien": "https://www.aktior.com/apprendre",
+  "mots_cles": [
+   "Bourse",
+   "action",
+   "cours",
+   "courtier",
+   "investir",
+   "débuter en Bourse"
+  ],
+  "couverture_t": 1.6
+ },
+ "plans": [
+  {
+   "id": "p1",
+   "gabarit": "personnage",
+   "qui": "lea",
+   "cadrage": "rapproche",
+   "texte": "Léa aussi veut une part d'entreprise. Mais elle ne connaît aucune patronne qui en vend. Alors, où en trouver ?",
+   "expressions": [
+    {
+     "au": "debut",
+     "valeur": "neutre"
+    },
+    {
+     "au": "Alors",
+     "valeur": "hesite"
+    }
+   ],
+   "cartes": [
+    {
+     "texte": "La question",
+     "au": "debut",
+     "delai": 0.3
+    }
+   ],
+   "phrase": {
+    "lignes": [
+     "C'est quoi,",
+     "la Bourse ?"
+    ],
+    "accent": 1,
+    "au": "debut",
+    "delai": 0.5
+   }
+  },
+  {
+   "id": "p2",
+   "gabarit": "titre",
+   "texte": "La Bourse, c'est un marché. D'un côté, ceux qui veulent vendre leurs actions. De l'autre, ceux qui veulent en acheter.",
+   "epoque": "LE PRINCIPE",
+   "lignes": [
+    "Un marché",
+    "d'actions."
+   ],
+   "accent": 1,
+   "au": "debut",
+   "delai": 0.3,
+   "illustration": {
+    "type": "echange",
+    "au": "côté",
+    "gauche": "VENDEURS",
+    "droite": "ACHETEURS",
+    "echange_au": "acheter",
+    "dy": 40
+   }
+  },
+  {
+   "id": "p3",
+   "gabarit": "chiffre",
+   "texte": "Chacun annonce son prix. Le vendeur demande 52 euros. L'acheteur en propose 50. Ils se retrouvent à 51 : l'échange se fait. Ce prix, c'est le cours.",
+   "etiquette": "LE PRIX",
+   "titre": "D'où sort le cours ?",
+   "lignes": [
+    {
+     "libelle": "Le vendeur demande",
+     "valeur": "52 €",
+     "au": "vendeur"
+    },
+    {
+     "libelle": "L'acheteur propose",
+     "valeur": "50 €",
+     "au": "propose"
+    }
+   ],
+   "resultat": {
+    "valeur": "51 €",
+    "legende": [
+     "le prix de l'échange : c'est le cours"
+    ],
+    "au": "retrouvent"
+   }
+  },
+  {
+   "id": "p4",
+   "gabarit": "courbe",
+   "texte": "Et ça recommence toute la journée, du matin jusqu'au soir. À chaque échange, un nouveau prix. Voilà pourquoi le cours bouge sans arrêt.",
+   "etiquette": "LA JOURNÉE",
+   "titre": "Un prix à chaque échange",
+   "points": [
+    {
+     "x": "9 h",
+     "valeur": 51,
+     "libelle_valeur": "51 €",
+     "au": "debut",
+     "delai": 0.3
+    },
+    {
+     "x": "12 h",
+     "valeur": 49,
+     "libelle_valeur": "49 €",
+     "au": "chaque"
+    },
+    {
+     "x": "15 h",
+     "valeur": 53,
+     "libelle_valeur": "53 €",
+     "au": "nouveau"
+    },
+    {
+     "x": "17 h 30",
+     "valeur": 52,
+     "libelle_valeur": "52 €",
+     "accent": true,
+     "au": "bouge"
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "gabarit": "frise",
+   "texte": "Léa n'y va pas elle-même. Elle passe un ordre à sa banque ou à un courtier. Lui le transmet à la Bourse. Et la Bourse lui trouve un vendeur.",
+   "etiquette": "LE CHEMIN",
+   "titre": "Comment Léa achète",
+   "etapes": [
+    {
+     "titre": "Léa passe un ordre",
+     "desc": "À sa banque ou à un courtier",
+     "au": "passe"
+    },
+    {
+     "titre": "L'ordre est transmis",
+     "desc": "À la Bourse",
+     "au": "transmet"
+    },
+    {
+     "titre": "La Bourse rapproche",
+     "desc": "Un acheteur et un vendeur",
+     "au": "trouve"
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "gabarit": "titre",
+   "texte": "Dernier point. En Bourse, Léa n'achète presque jamais à l'entreprise. Elle rachète l'action d'un autre actionnaire.",
+   "epoque": "À SAVOIR",
+   "lignes": [
+    "Elle achète à un",
+    "autre actionnaire."
+   ],
+   "accent": 1,
+   "au": "debut",
+   "delai": 0.3,
+   "illustration": {
+    "type": "echange",
+    "au": "Léa",
+    "gauche": "UN ACTIONNAIRE",
+    "droite": "LÉA",
+    "echange_au": "rachète",
+    "dy": -20
+   },
+   "encadre": {
+    "etiquette": "CE QU'IL FAUT RETENIR",
+    "lignes": [
+     "La Bourse : un marché où les actions",
+     "changent de mains, à un prix public."
+    ],
+    "au": "autre",
+    "delai": 0.6
+   }
+  },
+  {
+   "id": "fin",
+   "gabarit": "fin",
+   "duree": 3.2,
+   "titre": "À suivre : c'est quoi, un dividende ?",
+   "sous_titre": "Les bases, épisode 3",
+   "cta": "aktior.com"
+  }
+ ]
+}

@@ -1,0 +1,665 @@
+{
+ "format": "recit",
+ "respiration": 0.45,
+ "serie": "RÉCIT",
+ "episode": 6,
+ "collection": "recit",
+ "titre": "Tu touches un dividende : ton action baisse le même jour",
+ "voix": {
+  "moteur": "pocket",
+  "locuteur": "estelle",
+  "temperature": 0.7
+ },
+ "couverture": {
+  "titre": [
+   "TU TOUCHES 50 € ?",
+   "TON ACTION PERD 50 €"
+  ],
+  "promesse": "ALORS TU AS GAGNÉ QUOI ?",
+  "au": "debut",
+  "delai": 0.9
+ },
+ "sources": [
+  "Exemple fictif (action à 1 000 €, dividende de 50 €) : aucun chiffre réel.",
+  "AMF, Épargne info service, « Les actions » : le dividende est la part du bénéfice distribuée aux actionnaires ; il n'est pas garanti.",
+  "Code de commerce, art. L. 232-12 : l'assemblée générale détermine la part des bénéfices attribuée sous forme de dividendes, après approbation des comptes.",
+  "Détachement du dividende : le cours est ajusté du montant du dividende le jour du détachement (Euronext, règles de marché ; AMF, lexique) — d'où « environ »."
+ ],
+ "publication": {
+  "accroche": "Ton action te verse 50 €. Le même jour, elle perd 50 € en Bourse. Le dividende n'est pas un cadeau : voilà pourquoi.",
+  "lien": "https://www.aktior.com/apprendre",
+  "mots_cles": [
+   "dividende",
+   "action",
+   "détachement",
+   "assemblée générale",
+   "Bourse"
+  ],
+  "couverture_t": 1.2
+ },
+ "plans": [
+  {
+   "id": "p1",
+   "gabarit": "recit",
+   "texte": "Ton action te verse 50 euros. Le même jour, elle perd 50 euros en Bourse. Tu as gagné quoi ?",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "nuit",
+     "elements": [
+      {
+       "t": "telephone",
+       "x": 540,
+       "y": 1040,
+       "lignes": [
+        "+ 50 €",
+        "dividende reçu"
+       ],
+       "jeton": false
+      },
+      {
+       "t": "billet",
+       "x": 540,
+       "y": 760,
+       "e": 1.3
+      }
+     ]
+    },
+    {
+     "vue": "compo",
+     "fond": "nuit",
+     "elements": [
+      {
+       "t": "courbe",
+       "x": 100,
+       "y": 640,
+       "pts": [
+        0.2,
+        0.22,
+        0.18,
+        0.2,
+        0.2,
+        0.75,
+        0.74,
+        0.77,
+        0.75,
+        0.76
+       ],
+       "couleur": "rouge",
+       "titre": "TON ACTION, LE MÊME JOUR",
+       "duree": 1.0
+      },
+      {
+       "t": "gros",
+       "x": 540,
+       "y": 1340,
+       "txt": "− 50 €",
+       "taille": 220,
+       "couleur": "blanc",
+       "bloc": "rouge",
+       "au": "perd"
+      }
+     ],
+     "impacts": [
+      "perd"
+     ],
+     "au": "Le"
+    },
+    {
+     "vue": "compo",
+     "fond": "clair",
+     "elements": [
+      {
+       "t": "gros",
+       "x": 540,
+       "y": 900,
+       "txt": "+ 50 − 50",
+       "taille": 170,
+       "couleur": "encre"
+      },
+      {
+       "t": "gros",
+       "x": 540,
+       "y": 1200,
+       "txt": "= ?",
+       "taille": 260,
+       "couleur": "bleu",
+       "delai": 0.3
+      },
+      {
+       "t": "pin",
+       "x": 820,
+       "y": 1000,
+       "delai": 0.5
+      }
+     ],
+     "au": "Tu"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "gabarit": "recit",
+   "texte": "Reprenons. Une entreprise gagne de l'argent. Elle en garde une partie pour investir. Le reste, elle le distribue à ses actionnaires. C'est le dividende.",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "clair",
+     "elements": [
+      {
+       "t": "immeuble",
+       "x": 540,
+       "y": 1440,
+       "e": 0.9
+      },
+      {
+       "t": "pieces",
+       "x": 900,
+       "y": 1000,
+       "n": 5,
+       "vol": {
+        "a": [
+         540,
+         1300
+        ],
+        "au": "gagne",
+        "duree": 0.8,
+        "disparait": true
+       },
+       "au": "gagne",
+       "delai": -0.3
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 640,
+       "txt": "ELLE GAGNE DE L’ARGENT",
+       "fond": "encre",
+       "couleur": "blanc",
+       "taille": 34,
+       "au": "gagne"
+      }
+     ]
+    },
+    {
+     "vue": "compo",
+     "fond": "doux",
+     "elements": [
+      {
+       "t": "pieces",
+       "x": 290,
+       "y": 1050,
+       "n": 6,
+       "e": 1.2
+      },
+      {
+       "t": "pilule",
+       "x": 290,
+       "y": 1180,
+       "txt": "POUR INVESTIR",
+       "fond": "encre",
+       "couleur": "blanc",
+       "taille": 34
+      },
+      {
+       "t": "pieces",
+       "x": 790,
+       "y": 1050,
+       "n": 3,
+       "e": 1.2,
+       "au": "reste"
+      },
+      {
+       "t": "pilule",
+       "x": 790,
+       "y": 1180,
+       "txt": "AUX ACTIONNAIRES",
+       "fond": "bleu",
+       "couleur": "blanc",
+       "taille": 30,
+       "au": "reste"
+      },
+      {
+       "t": "gros",
+       "x": 540,
+       "y": 1000,
+       "txt": "+",
+       "taille": 120,
+       "couleur": "encre",
+       "au": "reste"
+      }
+     ],
+     "au": "Elle"
+    },
+    {
+     "vue": "compo",
+     "fond": "bleu",
+     "elements": [
+      {
+       "t": "titre",
+       "x": 540,
+       "y": 1000,
+       "lignes": [
+        "le dividende"
+       ],
+       "taille": 140,
+       "couleur": "blanc",
+       "accent": -1
+      }
+     ],
+     "impacts": [
+      "C'est"
+     ],
+     "au": "C'est"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "gabarit": "recit",
+   "texte": "Qui décide du montant ? Les actionnaires. Ils le votent chaque année en assemblée générale, sur proposition des dirigeants.",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "nuit",
+     "elements": [
+      {
+       "t": "gros",
+       "x": 540,
+       "y": 1000,
+       "txt": "QUI DÉCIDE ?",
+       "taille": 130,
+       "couleur": "blanc"
+      },
+      {
+       "t": "pin",
+       "x": 540,
+       "y": 740,
+       "delai": 0.2
+      }
+     ]
+    },
+    {
+     "vue": "compo",
+     "fond": "clair",
+     "elements": [
+      {
+       "t": "silhouette",
+       "x": 170,
+       "y": 1250,
+       "e": 0.72,
+       "couleur": "blanc"
+      },
+      {
+       "t": "silhouette",
+       "x": 417,
+       "y": 1250,
+       "e": 0.72,
+       "couleur": "doux"
+      },
+      {
+       "t": "silhouette",
+       "x": 664,
+       "y": 1250,
+       "e": 0.72,
+       "couleur": "pale"
+      },
+      {
+       "t": "silhouette",
+       "x": 911,
+       "y": 1250,
+       "e": 0.72,
+       "couleur": "blanc"
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 760,
+       "txt": "LES ACTIONNAIRES",
+       "fond": "bleu",
+       "couleur": "blanc",
+       "taille": 54
+      }
+     ],
+     "au": "Les"
+    },
+    {
+     "vue": "compo",
+     "fond": "doux",
+     "elements": [
+      {
+       "t": "document",
+       "x": 160,
+       "y": 640,
+       "titre": "ASSEMBLÉE GÉNÉRALE",
+       "lignes": [
+        "Dividende proposé :",
+        "*50 € par action"
+       ],
+       "l": 760,
+       "h": 460,
+       "jusqu_a": "votent"
+      },
+      {
+       "t": "document",
+       "x": 160,
+       "y": 640,
+       "titre": "ASSEMBLÉE GÉNÉRALE",
+       "lignes": [
+        "Dividende proposé :",
+        "*50 € par action"
+       ],
+       "l": 760,
+       "h": 460,
+       "tampon": "VOTÉ",
+       "au": "votent",
+       "pop": false
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 1240,
+       "txt": "CHAQUE ANNÉE",
+       "fond": "encre",
+       "couleur": "blanc",
+       "taille": 34,
+       "au": "chaque"
+      }
+     ],
+     "au": "Ils"
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "gabarit": "recit",
+   "texte": "Mais cet argent sort de la caisse de l'entreprise. Elle vaut donc un peu moins. Une action à 1 000 euros, 50 euros versés : juste après, elle vaut environ 950.",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "clair",
+     "elements": [
+      {
+       "t": "immeuble",
+       "x": 380,
+       "y": 1440,
+       "e": 0.9
+      },
+      {
+       "t": "pieces",
+       "x": 380,
+       "y": 1300,
+       "n": 4,
+       "vol": {
+        "a": [
+         860,
+         1050
+        ],
+        "au": "sort",
+        "duree": 0.8
+       }
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 640,
+       "txt": "L’ARGENT SORT DE LA CAISSE",
+       "fond": "encre",
+       "couleur": "blanc",
+       "taille": 38
+      },
+      {
+       "t": "pilule",
+       "x": 600,
+       "y": 1500,
+       "txt": "ELLE VAUT UN PEU MOINS",
+       "fond": "rouge",
+       "couleur": "blanc",
+       "taille": 34,
+       "au": "Elle"
+      }
+     ]
+    },
+    {
+     "vue": "compo",
+     "fond": "nuit",
+     "elements": [
+      {
+       "t": "gros",
+       "x": 540,
+       "y": 800,
+       "txt": "1 000 €",
+       "taille": 170,
+       "couleur": "blanc"
+      },
+      {
+       "t": "gros",
+       "x": 540,
+       "y": 1020,
+       "txt": "− 50 €",
+       "taille": 170,
+       "couleur": "blanc",
+       "bloc": "rouge",
+       "au": "50"
+      },
+      {
+       "t": "gros",
+       "x": 540,
+       "y": 1340,
+       "txt": "≈ 950 €",
+       "taille": 220,
+       "couleur": "blanc",
+       "bloc": "bleu",
+       "au": "950"
+      }
+     ],
+     "impacts": [
+      "950"
+     ],
+     "au": "Une"
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "gabarit": "recit",
+   "texte": "Tu n'es pas plus riche ce jour-là. Tu as juste changé de poche : un peu moins en action, un peu plus en argent.",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "doux",
+     "elements": [
+      {
+       "t": "titre",
+       "x": 540,
+       "y": 900,
+       "lignes": [
+        "Pas plus riche",
+        "ce jour-là"
+       ],
+       "taille": 110,
+       "couleur": "encre",
+       "accent": 0
+      }
+     ]
+    },
+    {
+     "vue": "compo",
+     "fond": "clair",
+     "elements": [
+      {
+       "t": "jeton",
+       "x": 290,
+       "y": 880,
+       "taille": 200
+      },
+      {
+       "t": "pilule",
+       "x": 290,
+       "y": 1070,
+       "txt": "ACTION : − 50 €",
+       "fond": "rouge",
+       "couleur": "blanc",
+       "taille": 36,
+       "au": "moins"
+      },
+      {
+       "t": "billet",
+       "x": 780,
+       "y": 880,
+       "e": 1.2
+      },
+      {
+       "t": "pilule",
+       "x": 780,
+       "y": 1070,
+       "txt": "ARGENT : + 50 €",
+       "fond": "vert",
+       "couleur": "blanc",
+       "taille": 36,
+       "au": "plus~2"
+      },
+      {
+       "t": "fleche",
+       "x": 540,
+       "y": 1000,
+       "de": [
+        430,
+        880
+       ],
+       "a": [
+        620,
+        880
+       ],
+       "au": "changé"
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 1300,
+       "txt": "TU AS CHANGÉ DE POCHE",
+       "fond": "encre",
+       "couleur": "blanc",
+       "taille": 44,
+       "au": "poche"
+      }
+     ],
+     "au": "Tu~2"
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "gabarit": "recit",
+   "texte": "Et rien n'est promis. Une mauvaise année, le dividende baisse. Ou disparaît.",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "nuit",
+     "elements": [
+      {
+       "t": "titre",
+       "x": 540,
+       "y": 900,
+       "lignes": [
+        "Rien n’est",
+        "promis"
+       ],
+       "taille": 150,
+       "couleur": "blanc",
+       "accent": 1
+      }
+     ]
+    },
+    {
+     "vue": "compo",
+     "fond": "clair",
+     "elements": [
+      {
+       "t": "billet",
+       "x": 230,
+       "y": 950,
+       "valeur": "50",
+       "e": 1.05
+      },
+      {
+       "t": "pilule",
+       "x": 230,
+       "y": 1090,
+       "txt": "UNE BONNE ANNÉE",
+       "fond": "encre",
+       "couleur": "blanc",
+       "taille": 26
+      },
+      {
+       "t": "billet",
+       "x": 540,
+       "y": 950,
+       "valeur": "20",
+       "e": 1.05,
+       "au": "baisse"
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 1090,
+       "txt": "IL BAISSE",
+       "fond": "encre",
+       "couleur": "blanc",
+       "taille": 26,
+       "au": "baisse"
+      },
+      {
+       "t": "billet",
+       "x": 850,
+       "y": 950,
+       "valeur": "0",
+       "e": 1.05,
+       "au": "disparaît"
+      },
+      {
+       "t": "coche",
+       "x": 850,
+       "y": 1100,
+       "ok": false,
+       "au": "disparaît"
+      }
+     ],
+     "au": "Une"
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "gabarit": "recit",
+   "texte": "Envoie cette vidéo à celui qui croit que le dividende est un cadeau. Et abonne-toi.",
+   "vues": [
+    {
+     "vue": "envoie",
+     "fond": "clair",
+     "envoi_au": "cadeau",
+     "lignes": [
+      "Le dividende,",
+      "un cadeau ?",
+      "Pas vraiment."
+     ],
+     "vignette": "50 €"
+    },
+    {
+     "vue": "abonne",
+     "fond": "nuit",
+     "suite": "À SUIVRE : GAGNER QUAND ÇA BAISSE",
+     "bascule": 0.55,
+     "au": "Et"
+    }
+   ]
+  },
+  {
+   "id": "fin",
+   "gabarit": "fin",
+   "duree": 1.0,
+   "titre": "",
+   "sous_titre": ""
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "format": "recit",
+ "respiration": 0.45,
+ "serie": "RÉCIT",
+ "episode": 1,
+ "collection": "recit",
+ "titre": "Tu achètes une action : l'entreprise touche 0 €",
+ "voix": {
+  "moteur": "kyutai",
+  "locuteur": "cml-tts/fr/928_486_000075-0001_enhanced.wav",
+  "temperature": 0.75,
+  "cfg": 1.5,
+  "post": "chaleureuse"
+ },
+ "couverture": {
+  "titre": [
+   "TU ACHÈTES UNE ACTION ?",
+   "L'ENTREPRISE TOUCHE 0 €"
+  ],
+  "promesse": "ALORS QUI PREND TON ARGENT ?",
+  "au": "debut",
+  "delai": 0.9
+ },
+ "sources": [
+  "AMF, « Qu'est-ce qu'un marché financier ? » (amf-france.org, espace épargnants) : émission des titres sur le marché primaire (introduction en Bourse, augmentation de capital), puis négociation entre acheteurs et vendeurs sur le marché secondaire.",
+  "Ministère de l'Économie, « Comment acheter des actions ? » (economie.gouv.fr) : le marché secondaire, « marché d'occasion ».",
+  "À VÉRIFIER par l'agent Contrôle : part de la rémunération des dirigeants versée en actions (rapports AFEP-MEDEF / HCGE) — formulé « souvent » dans le script.",
+  "Exemple fictif : action à 50 €, aucune société nommée."
+ ],
+ "publication": {
+  "accroche": "Tu achètes une action : l'entreprise ne touche rien. Ton argent va ailleurs. Et pourtant, les patrons surveillent le cours chaque matin.",
+  "lien": "https://www.aktior.com/apprendre",
+  "mots_cles": [
+   "action",
+   "Bourse",
+   "marché secondaire",
+   "OPA",
+   "investir",
+   "débuter en Bourse"
+  ],
+  "couverture_t": 1.2
+ },
+ "plans": [
+  {
+   "id": "p1",
+   "gabarit": "recit",
+   "texte": "Tu achètes une action. L'entreprise touche combien ? Zéro.",
+   "vues": [
+    {
+     "vue": "achat",
+     "fond": "nuit",
+     "appui_au": "achètes",
+     "appui_delai": 0.1
+    },
+    {
+     "vue": "combien",
+     "fond": "nuit",
+     "zero_au": "Zéro",
+     "impacts": [
+      "Zéro"
+     ],
+     "au": "L'entreprise"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "gabarit": "recit",
+   "texte": "Ton argent part chez un inconnu : celui qui te vend son action. C'est comme une voiture d'occasion. Tu paies l'ancien propriétaire, pas le constructeur.",
+   "vues": [
+    {
+     "vue": "inconnu",
+     "fond": "clair",
+     "revele_au": "celui"
+    },
+    {
+     "vue": "occasion",
+     "fond": "doux",
+     "oui_au": "Tu",
+     "non_au": "pas",
+     "au": "C'est"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "gabarit": "recit",
+   "texte": "L'entreprise, elle, a été payée une seule fois : le jour où elle a fabriqué cette action, et l'a vendue toute neuve. Souvent, à son entrée en Bourse.",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "clair",
+     "elements": [
+      {
+       "t": "immeuble",
+       "x": 540,
+       "y": 1420
+      },
+      {
+       "t": "gros",
+       "x": 540,
+       "y": 1240,
+       "txt": "1 fois",
+       "taille": 190,
+       "couleur": "blanc",
+       "bloc": "bleu",
+       "au": "une"
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 640,
+       "txt": "ELLE A ÉTÉ PAYÉE…",
+       "fond": "encre",
+       "couleur": "blanc",
+       "taille": 34,
+       "au": "payée"
+      }
+     ]
+    },
+    {
+     "vue": "neuve",
+     "fond": "doux",
+     "fabrique_au": "fabriqué",
+     "vendue_au": "vendue",
+     "au": "jour"
+    },
+    {
+     "vue": "compo",
+     "fond": "nuit",
+     "elements": [
+      {
+       "t": "document",
+       "x": 160,
+       "y": 640,
+       "titre": "ENTRÉE EN BOURSE",
+       "lignes": [
+        "Actions toutes neuves",
+        "*Argent pour l’entreprise"
+       ],
+       "tampon": "JOUR 1",
+       "l": 760,
+       "h": 460
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 1260,
+       "txt": "SOUVENT, C’EST CE JOUR-LÀ",
+       "fond": "blanc",
+       "couleur": "encre",
+       "taille": 34
+      }
+     ],
+     "au": "Souvent"
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "gabarit": "recit",
+   "texte": "Depuis, l'action passe de main en main. La Bourse, c'est surtout un immense marché de l'occasion.",
+   "vues": [
+    {
+     "vue": "mains",
+     "fond": "doux"
+    },
+    {
+     "vue": "compo",
+     "fond": "bleu",
+     "elements": [
+      {
+       "t": "titre",
+       "x": 540,
+       "y": 820,
+       "lignes": [
+        "La Bourse =",
+        "un immense marché",
+        "de l’occasion"
+       ],
+       "taille": 92,
+       "couleur": "blanc",
+       "accent": -1
+      },
+      {
+       "t": "jeton",
+       "x": 540,
+       "y": 1300,
+       "taille": 190,
+       "au": "marché"
+      }
+     ],
+     "delai": -0.3,
+     "au": "Bourse"
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "gabarit": "recit",
+   "texte": "Alors pourquoi les patrons surveillent le cours chaque matin ? Parce qu'un cours haut permet de vendre de nouvelles actions plus cher. Et parce qu'une partie de leur paie est souvent en actions.",
+   "vues": [
+    {
+     "vue": "cours",
+     "fond": "nuit",
+     "question_au": "pourquoi"
+    },
+    {
+     "vue": "raison",
+     "fond": "clair",
+     "numero": 1,
+     "icone": "jetons",
+     "lignes": [
+      "Cours haut =",
+      "actions neuves",
+      "vendues plus cher"
+     ],
+     "accent": 2,
+     "texte_au": "permet",
+     "delai": -0.1,
+     "au": "Parce"
+    },
+    {
+     "vue": "raison",
+     "fond": "doux",
+     "numero": 2,
+     "icone": "paie",
+     "lignes": [
+      "Une partie de la paie",
+      "en actions"
+     ],
+     "accent": 1,
+     "texte_au": "partie",
+     "au": "Et"
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "gabarit": "recit",
+   "texte": "Mais surtout, un cours trop bas peut attirer un acheteur, pour toute la société. Ça s'appelle une offre publique d'achat : une OPA. C'est la partie deux.",
+   "vues": [
+    {
+     "vue": "predateur",
+     "fond": "nuit",
+     "acheteur_au": "attirer",
+     "entier_au": "toute"
+    },
+    {
+     "vue": "opa",
+     "fond": "bleu",
+     "sigle_au": "OPA",
+     "partie_au": "partie",
+     "impacts": [
+      "OPA"
+     ],
+     "au": "Ça"
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "gabarit": "recit",
+   "texte": "Envoie cette vidéo à celui qui croit financer une entreprise en achetant son action. Et abonne-toi pour la suite.",
+   "vues": [
+    {
+     "vue": "envoie",
+     "fond": "clair",
+     "envoi_au": "financer",
+     "lignes": [
+      "Tu crois financer",
+      "l’entreprise",
+      "en achetant",
+      "son action ?"
+     ],
+     "vignette": "0 €"
+    },
+    {
+     "vue": "abonne",
+     "fond": "nuit",
+     "suite": "PARTIE 2 : L’OPA",
+     "bascule": 0.55,
+     "au": "Et"
+    }
+   ]
+  },
+  {
+   "id": "fin",
+   "gabarit": "fin",
+   "duree": 1.0,
+   "titre": "",
+   "sous_titre": ""
+  }
+ ]
+}

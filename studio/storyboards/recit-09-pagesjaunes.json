@@ -1,0 +1,632 @@
+{
+ "format": "recit",
+ "respiration": 0.45,
+ "serie": "RÉCIT",
+ "episode": 9,
+ "collection": "recit",
+ "titre": "Ils ont racheté PagesJaunes. C'est PagesJaunes qui a payé.",
+ "voix": {
+  "moteur": "kyutai",
+  "locuteur": "cml-tts/fr/928_486_000075-0001_enhanced.wav",
+  "temperature": 0.75,
+  "cfg": 3.0,
+  "post": "narrative"
+ },
+ "couverture": {
+  "titre": [
+   "ILS RACHÈTENT L'ENTREPRISE",
+   "ET C'EST ELLE QUI PAIE"
+  ],
+  "promesse": "PAGESJAUNES, 2006",
+  "au": "debut",
+  "delai": 0.9
+ },
+ "sources": [
+  "Aktior, Les grandes manœuvres — PagesJaunes ép. 1 (faits vérifiés le 11/09/2026) : https://www.aktior.com/decryptages/grandes-manoeuvres-pagesjaunes-1-le-montage",
+  "Cession du 11/10/2006 par France Télécom de 150 546 830 actions PagesJaunes (54 %) à 22 € à Médiannuaire (KKR et Goldman Sachs), environ 3,3 Md€.",
+  "Dividende exceptionnel de 9 € par action payé le 24/11/2006, financé par un emprunt de 2,35 Md€ de PagesJaunes.",
+  "Modèle économique (annuaires financés par les annonceurs professionnels ; « recettes régulières, peu d'investissements ») : document de référence 2006 de PagesJaunes Groupe — À VÉRIFIER par l'agent Contrôle sur le document."
+ ],
+ "publication": {
+  "accroche": "2006 : deux acheteurs prennent le contrôle de PagesJaunes. Un mois plus tard, l'entreprise s'endette de 2,35 milliards pour verser un dividende. Voici le montage.",
+  "lien": "https://www.aktior.com/apprendre",
+  "mots_cles": [
+   "PagesJaunes",
+   "LBO",
+   "KKR",
+   "Goldman Sachs",
+   "histoire de la Bourse",
+   "dette"
+  ],
+  "couverture_t": 1.2
+ },
+ "plans": [
+  {
+   "id": "p1",
+   "gabarit": "recit",
+   "texte": "Ils ont racheté une entreprise. Et c'est l'entreprise qui a payé une partie de la note.",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "nuit",
+     "elements": [
+      {
+       "t": "silhouette",
+       "x": 230,
+       "y": 1420,
+       "e": 0.95,
+       "couleur": "bleu",
+       "mallette": true
+      },
+      {
+       "t": "immeuble",
+       "x": 700,
+       "y": 1440,
+       "e": 0.85
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 640,
+       "txt": "ILS RACHÈTENT",
+       "fond": "blanc",
+       "couleur": "encre",
+       "taille": 44
+      }
+     ]
+    },
+    {
+     "vue": "compo",
+     "fond": "nuit",
+     "elements": [
+      {
+       "t": "document",
+       "x": 160,
+       "y": 660,
+       "titre": "LA NOTE",
+       "lignes": [
+        "Rachat de l’entreprise",
+        "*Payé en partie par…",
+        "*l’entreprise"
+       ],
+       "l": 760,
+       "h": 500
+      },
+      {
+       "t": "pin",
+       "x": 880,
+       "y": 700,
+       "delai": 0.4
+      }
+     ],
+     "au": "Et"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "gabarit": "recit",
+   "texte": "Octobre 2006. PagesJaunes, c'est l'annuaire jaune déposé chaque année dans les foyers français. Les artisans et les commerçants paient pour y figurer.",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "clair",
+     "elements": [
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 720,
+       "txt": "OCTOBRE",
+       "fond": "encre",
+       "couleur": "blanc",
+       "taille": 50
+      },
+      {
+       "t": "gros",
+       "x": 540,
+       "y": 1120,
+       "txt": "2006",
+       "taille": 340,
+       "couleur": "encre"
+      }
+     ]
+    },
+    {
+     "vue": "compo",
+     "fond": "doux",
+     "elements": [
+      {
+       "t": "annuaire",
+       "x": 540,
+       "y": 1000,
+       "e": 1.5
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 1440,
+       "txt": "PAGESJAUNES",
+       "fond": "encre",
+       "couleur": "blanc",
+       "taille": 56,
+       "delai": 0.2
+      }
+     ],
+     "au": "PagesJaunes"
+    },
+    {
+     "vue": "compo",
+     "fond": "clair",
+     "elements": [
+      {
+       "t": "boutique",
+       "x": 320,
+       "y": 1300,
+       "e": 0.8,
+       "enseigne": "PLOMBIER"
+      },
+      {
+       "t": "annuaire",
+       "x": 830,
+       "y": 1100,
+       "e": 0.7
+      },
+      {
+       "t": "pieces",
+       "x": 320,
+       "y": 1050,
+       "n": 3,
+       "vol": {
+        "a": [
+         830,
+         1000
+        ],
+        "au": "paient",
+        "duree": 0.8
+       }
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 640,
+       "txt": "LES ARTISANS PAIENT",
+       "fond": "bleu",
+       "couleur": "blanc",
+       "taille": 44,
+       "au": "paient"
+      }
+     ],
+     "au": "Les"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "gabarit": "recit",
+   "texte": "Des recettes régulières, peu d'investissements. Deux acheteurs s'y intéressent : le fonds KKR et la banque Goldman Sachs.",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "clair",
+     "elements": [
+      {
+       "t": "carte",
+       "x": 100,
+       "y": 700,
+       "etiquette": "RECETTES",
+       "texte": "régulières",
+       "coche": true,
+       "h": 200,
+       "taille": 70
+      },
+      {
+       "t": "carte",
+       "x": 100,
+       "y": 960,
+       "etiquette": "INVESTISSEMENTS",
+       "texte": "faibles",
+       "coche": true,
+       "au": "peu",
+       "h": 200,
+       "taille": 70
+      }
+     ]
+    },
+    {
+     "vue": "compo",
+     "fond": "nuit",
+     "elements": [
+      {
+       "t": "silhouette",
+       "x": 290,
+       "y": 1380,
+       "e": 1.0,
+       "couleur": "bleu",
+       "mallette": true
+      },
+      {
+       "t": "silhouette",
+       "x": 760,
+       "y": 1380,
+       "e": 1.0,
+       "couleur": "pale",
+       "mallette": true
+      },
+      {
+       "t": "pilule",
+       "x": 290,
+       "y": 860,
+       "txt": "KKR",
+       "fond": "blanc",
+       "couleur": "encre",
+       "taille": 60,
+       "au": "KKR"
+      },
+      {
+       "t": "pilule",
+       "x": 770,
+       "y": 860,
+       "txt": "GOLDMAN SACHS",
+       "fond": "blanc",
+       "couleur": "encre",
+       "taille": 40,
+       "au": "Goldman"
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 640,
+       "txt": "DEUX ACHETEURS",
+       "fond": "bleu",
+       "couleur": "blanc",
+       "taille": 44
+      }
+     ],
+     "au": "Deux"
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "gabarit": "recit",
+   "texte": "France Télécom leur vend 54 % du capital, à 22 euros l'action. Environ 3,3 milliards d'euros.",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "clair",
+     "elements": [
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 640,
+       "txt": "VENDEUR : FRANCE TÉLÉCOM",
+       "fond": "encre",
+       "couleur": "blanc",
+       "taille": 38
+      },
+      {
+       "t": "barre",
+       "x": 140,
+       "y": 800,
+       "l": 800,
+       "h": 120,
+       "part": 0.54,
+       "txt": "54 % DU CAPITAL"
+      },
+      {
+       "t": "gros",
+       "x": 540,
+       "y": 1260,
+       "txt": "22 €",
+       "taille": 300,
+       "couleur": "bleu",
+       "au": "22"
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 1400,
+       "txt": "PAR ACTION",
+       "fond": "encre",
+       "couleur": "blanc",
+       "taille": 34,
+       "au": "22",
+       "delai": 0.3
+      }
+     ]
+    },
+    {
+     "vue": "compo",
+     "fond": "nuit",
+     "elements": [
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 720,
+       "txt": "ENVIRON",
+       "fond": "blanc",
+       "couleur": "encre",
+       "taille": 44
+      },
+      {
+       "t": "gros",
+       "x": 540,
+       "y": 1120,
+       "txt": "3,3 Md€",
+       "taille": 230,
+       "couleur": "blanc",
+       "bloc": "bleu",
+       "delai": 0.2
+      }
+     ],
+     "impacts": [
+      "Environ"
+     ],
+     "au": "Environ"
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "gabarit": "recit",
+   "texte": "Un mois plus tard, PagesJaunes distribue à ses actionnaires un dividende exceptionnel : 9 euros par action. Pour le payer, l'entreprise emprunte 2,35 milliards d'euros.",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "doux",
+     "elements": [
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 640,
+       "txt": "UN MOIS PLUS TARD",
+       "fond": "encre",
+       "couleur": "blanc",
+       "taille": 44
+      },
+      {
+       "t": "annuaire",
+       "x": 540,
+       "y": 1000,
+       "e": 1.0
+      },
+      {
+       "t": "pieces",
+       "x": 540,
+       "y": 1350,
+       "n": 4,
+       "vol": {
+        "a": [
+         1300,
+         1000
+        ],
+        "au": "distribue",
+        "duree": 0.9
+       },
+       "au": "distribue",
+       "delai": -0.3
+      }
+     ]
+    },
+    {
+     "vue": "compo",
+     "fond": "nuit",
+     "elements": [
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 700,
+       "txt": "DIVIDENDE EXCEPTIONNEL",
+       "fond": "bleu",
+       "couleur": "blanc",
+       "taille": 44
+      },
+      {
+       "t": "gros",
+       "x": 540,
+       "y": 1160,
+       "txt": "9 €",
+       "taille": 380,
+       "couleur": "blanc",
+       "au": "9"
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 1320,
+       "txt": "PAR ACTION",
+       "fond": "blanc",
+       "couleur": "encre",
+       "taille": 40,
+       "au": "9",
+       "delai": 0.3
+      }
+     ],
+     "impacts": [
+      "9"
+     ],
+     "au": "dividende"
+    },
+    {
+     "vue": "compo",
+     "fond": "nuit",
+     "elements": [
+      {
+       "t": "document",
+       "x": 160,
+       "y": 660,
+       "titre": "EMPRUNT",
+       "lignes": [
+        "Emprunteur : PagesJaunes",
+        "*2,35 milliards d’euros"
+       ],
+       "l": 760,
+       "h": 440,
+       "jusqu_a": "emprunte"
+      },
+      {
+       "t": "document",
+       "x": 160,
+       "y": 660,
+       "titre": "EMPRUNT",
+       "lignes": [
+        "Emprunteur : PagesJaunes",
+        "*2,35 milliards d’euros"
+       ],
+       "l": 760,
+       "h": 440,
+       "tampon": "DETTE",
+       "couleur_tampon": "rouge",
+       "au": "emprunte",
+       "pop": false
+      }
+     ],
+     "impacts": [
+      "emprunte"
+     ],
+     "au": "Pour"
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "gabarit": "recit",
+   "texte": "Pour les acheteurs, l'addition fond. 22 euros payés, 9 euros récupérés aussitôt. Ce montage a un nom : un rachat avec effet de levier, un LBO.",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "clair",
+     "elements": [
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 640,
+       "txt": "POUR LES ACHETEURS",
+       "fond": "encre",
+       "couleur": "blanc",
+       "taille": 34
+      },
+      {
+       "t": "carte",
+       "x": 100,
+       "y": 760,
+       "etiquette": "PAYÉS",
+       "texte": "22 € par action",
+       "au": "22",
+       "h": 200,
+       "taille": 70
+      },
+      {
+       "t": "carte",
+       "x": 100,
+       "y": 1020,
+       "etiquette": "RÉCUPÉRÉS AUSSITÔT",
+       "texte": "9 € par action",
+       "au": "9",
+       "h": 200,
+       "taille": 70,
+       "couleur": "bleu"
+      },
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 1340,
+       "txt": "RESTE : 13 €",
+       "fond": "encre",
+       "couleur": "blanc",
+       "taille": 60,
+       "au": "récupérés",
+       "delai": 0.7
+      }
+     ]
+    },
+    {
+     "vue": "compo",
+     "fond": "bleu",
+     "elements": [
+      {
+       "t": "titre",
+       "x": 540,
+       "y": 800,
+       "lignes": [
+        "rachat avec",
+        "effet de levier"
+       ],
+       "taille": 100,
+       "couleur": "blanc",
+       "accent": -1,
+       "au": "rachat"
+      },
+      {
+       "t": "gros",
+       "x": 540,
+       "y": 1340,
+       "txt": "LBO",
+       "taille": 340,
+       "couleur": "blanc",
+       "au": "levier",
+       "delai": 0.25
+      }
+     ],
+     "impacts": [
+      "LBO"
+     ],
+     "au": "Ce"
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "gabarit": "recit",
+   "texte": "Reste une dette de 2,35 milliards, et un annuaire papier. La suite dans la partie deux. Abonne-toi pour ne pas la manquer.",
+   "vues": [
+    {
+     "vue": "compo",
+     "fond": "nuit",
+     "elements": [
+      {
+       "t": "pilule",
+       "x": 540,
+       "y": 640,
+       "txt": "RESTE À REMBOURSER",
+       "fond": "blanc",
+       "couleur": "encre",
+       "taille": 44
+      },
+      {
+       "t": "gros",
+       "x": 540,
+       "y": 960,
+       "txt": "2,35 Md€",
+       "taille": 210,
+       "couleur": "blanc",
+       "bloc": "rouge",
+       "au": "dette"
+      },
+      {
+       "t": "annuaire",
+       "x": 540,
+       "y": 1300,
+       "e": 0.7,
+       "au": "annuaire"
+      }
+     ]
+    },
+    {
+     "vue": "abonne",
+     "fond": "nuit",
+     "suite": "PARTIE 2 : LA DETTE",
+     "bascule": 1.6,
+     "au": "La"
+    }
+   ]
+  },
+  {
+   "id": "fin",
+   "gabarit": "fin",
+   "duree": 1.0,
+   "titre": "",
+   "sous_titre": ""
+  }
+ ]
+}
