@@ -6,3 +6,4 @@ faster-whisper
 piper-tts
 pocket-tts
 moshi>=0.2.8
+librosa
