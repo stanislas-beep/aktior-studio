@@ -8,6 +8,8 @@ from .etat import Airtable, T_VIDEOS
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 DEPOT = os.environ.get("GITHUB_REPOSITORY", "stanislas-beep/aktior-studio")
+AVANT_V2 = {"bases-s1-e1-action", "bases-s1-e2-bourse", "bases-s1-e3-dividende", "bases-s1-e4-cours", "bases-s1-e5-vente-a-decouvert",
+            "bases-s1-e6-capitalisation", "opa-ep1", "gm-pagesjaunes-1", "curio-volkswagen-2008"}      # kit de lancement, déjà produit avec l'ancienne chaîne voix
 FILTRE = "AND({Statut}='Vérifiée',{Vérification}='OK',NOT({Suspendre}))"
 
 def gh_release(slug, fichiers):
@@ -46,7 +48,8 @@ def main(argv=None):
         if f.get("Storyboard JSON"): sbf.write_text(f["Storyboard JSON"])
         elif not sbf.exists():
             at.maj(T_VIDEOS, v["id"], {"Statut": "Bloquée QC", "Erreurs": "storyboard introuvable (ni dans Airtable ni dans le dépôt)"}); echecs += 1; continue
-        r = subprocess.run([sys.executable, "studio.py", str(sbf)], cwd=RACINE / "studio", capture_output=True, text=True)
+        env = dict(os.environ, **({"STUDIO_CHAINE": "1"} if slug in AVANT_V2 else {}))      # vidéos produites avant le 30/11/2026 : ancienne chaîne voix, on ne change pas leur voix
+        r = subprocess.run([sys.executable, "studio.py", str(sbf)], cwd=RACINE / "studio", capture_output=True, text=True, env=env)
         dossier = sortie / slug; mp4 = dossier / f"aktior-{slug}.mp4"
         if r.returncode or not mp4.exists():
             at.maj(T_VIDEOS, v["id"], {"Statut": "Bloquée QC", "Erreurs": (r.stderr or r.stdout)[-5000:]}); echecs += 1; continue
