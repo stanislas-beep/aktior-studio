@@ -1,7 +1,10 @@
 name: Studio — publication
 # Prépare, publie et confirme les vidéos validées (API officielles). Échec = intervention humaine nécessaire (e-mail GitHub).
 on:
-  schedule: [{cron: "7,37 6-21 * * *"}]     # toutes les 30 min de 7 h à 22 h (Paris, hiver)
+  schedule:
+    - cron: "7,37 16-19 * * *"     # autour du créneau de 18 h 30 (Paris, été comme hiver) : publication, relances, confirmation
+    - cron: "7,37 5-8 * * 6"       # samedi matin, autour du créneau de 7 h 30
+    - cron: "7 11,21 * * *"        # deux passages de sécurité par jour (relances longues, confirmations tardives)
   workflow_dispatch: {inputs: {simulation: {type: boolean, default: true, description: "simulation (aucun envoi)"}}}
 permissions: {contents: write}
 concurrency: {group: studio-publication, cancel-in-progress: false}

@@ -1,6 +1,6 @@
 name: Studio — statistiques
 on:
-  schedule: [{cron: "41 5 * * *"}]
+  schedule: [{cron: "41 5 * * 1"}]          # le lundi matin (hebdomadaire tant que l'audience est petite ; repasser à "41 5 * * *" pour du quotidien)
   workflow_dispatch: {}
 permissions: {contents: write}
 jobs:

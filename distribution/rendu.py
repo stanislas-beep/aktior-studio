@@ -8,6 +8,7 @@ from .etat import Airtable, T_VIDEOS
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 DEPOT = os.environ.get("GITHUB_REPOSITORY", "stanislas-beep/aktior-studio")
+FILTRE = "AND({Statut}='Vérifiée',{Vérification}='OK',NOT({Suspendre}))"
 
 def gh_release(slug, fichiers):
     tag = f"video-{slug}"
@@ -27,12 +28,17 @@ def alternance_ok(at, f):
     return (dernier != p), f"alternance rompue : l'épisode précédent de « {col} » a déjà {p} comme protagoniste"
 
 def main(argv=None):
-    a = argparse.ArgumentParser(); a.add_argument("--video"); o = a.parse_args(argv)
-    at = Airtable(); sortie = pathlib.Path(os.environ.get("STUDIO_SORTIE", "/tmp/productions")); sortie.mkdir(parents=True, exist_ok=True)
+    a = argparse.ArgumentParser(); a.add_argument("--video"); a.add_argument("--a-faire", action="store_true"); o = a.parse_args(argv)
+    at = Airtable()
+    if o.a_faire:        # combien de vidéos attendent un rendu ? (le workflow s'arrête là s'il n'y en a aucune)
+        print(len([v for v in at.lister(T_VIDEOS, FILTRE) if not o.video or v["fields"].get("Slug") == o.video])); return 0
+    sortie = pathlib.Path(os.environ.get("STUDIO_SORTIE", "/tmp/productions")); sortie.mkdir(parents=True, exist_ok=True)
     os.environ["STUDIO_SORTIE"] = str(sortie); echecs = 0
-    for v in at.lister(T_VIDEOS, "AND({Statut}='Vérifiée',{Vérification}='OK',NOT({Suspendre}))"):
+    attente = sorted(at.lister(T_VIDEOS, FILTRE), key=lambda v: v["fields"].get("Date de publication") or "9")   # la plus proche d'abord
+    if o.video: attente = [v for v in attente if v["fields"].get("Slug") == o.video]
+    maxi = int(os.environ.get("STUDIO_MAX_RENDUS", 3))      # au plus 3 vidéos par nuit : les autres passent la nuit suivante
+    for v in attente[:maxi]:
         f = v["fields"]; slug = f["Slug"]
-        if o.video and slug != o.video: continue
         ok, motif = alternance_ok(at, f)
         if not ok: at.maj(T_VIDEOS, v["id"], {"Statut": "Bloquée QC", "Erreurs": motif}); echecs += 1; continue
         at.maj(T_VIDEOS, v["id"], {"Statut": "En production"})
