@@ -487,7 +487,7 @@ def chiffre(tl, p, t):
         for i, lg in enumerate(r.get("legende", [])):
             out += monte(f'<text x="540" y="{y_res + 104 + 50 * i}" text-anchor="middle" font-family="Geist" font-weight="500" font-size="40" fill="{GRIS}">{esc(lg)}</text>', t, t0 + .6 + .15 * i, dy=18)
     if p.get("note"):
-        nt = p["note"]; sc, op = pop(t, tl_(nt["au"]))
+        nt = p["note"] if isinstance(p["note"], dict) else {"texte": str(p["note"]), "au": "debut"}; sc, op = pop(t, tl_(nt.get("au", "debut")))
         out += scale_at(f'<rect x="190" y="1150" width="700" height="96" rx="16" fill="{BLEU_DOUX}"/>'
                         f'<text x="540" y="1212" text-anchor="middle" font-family="Geist" font-weight="700" font-size="42" fill="{BLEU}">{esc(nt["texte"])}</text>', 540, 1198, sc, op)
     return out
@@ -688,7 +688,7 @@ def repartition(tl, p, t):
         x += w
     out += f'<defs>{clip}</defs><g clip-path="url(#cb)">{barres}</g>'
     if p.get("note"):
-        n = p["note"]; sc, op = pop(t, tl_(n["au"], n.get("delai", 0)))
+        n = p["note"] if isinstance(p["note"], dict) else {"texte": str(p["note"]), "au": "debut"}; sc, op = pop(t, tl_(n.get("au", "debut"), n.get("delai", 0)))
         out += scale_at(f'<rect x="64" y="1170" width="952" height="96" rx="16" fill="{BLEU_DOUX}"/>'
                         f'<text x="540" y="1232" text-anchor="middle" font-family="Geist" font-weight="700" font-size="40" fill="{BLEU}">{colle(esc(n["texte"]))}</text>', 540, 1218, sc, op)
     return out
