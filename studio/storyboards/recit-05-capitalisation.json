@@ -67,7 +67,7 @@
   {
    "id": "p3",
    "gabarit": "recit",
-   "texte": "Hier, une de ces actions s'est vendue 1 000 euros. Alors on fait une multiplication : 100 actions, à 1 000 euros chacune. La boulangerie vaut 100 000 euros.",
+   "texte": "Hier, une de ces actions s'est vendue 1 000 euros. Alors on fait une multiplication : 1 000 euros, multipliés par les 100 actions. La boulangerie vaut 100 000 euros.",
    "vues": [
     {
      "vue": "monde",

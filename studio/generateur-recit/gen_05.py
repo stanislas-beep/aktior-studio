@@ -30,7 +30,7 @@ monde = {"camera": [{"cx": 2040, "cy": 1040, "z": 1.0},
 plans = [
  plan(1, "Dans le journal, tu lis : cette entreprise vaut 2 milliards d'euros en Bourse. Mais qui a compté ces milliards ? Personne."),
  plan(2, "Pour comprendre, reprends la boulangerie. Elle est découpée en 100 actions."),
- plan(3, "Hier, une de ces actions s'est vendue 1 000 euros. Alors on fait une multiplication : 100 actions, à 1 000 euros chacune. La boulangerie vaut 100 000 euros."),
+ plan(3, "Hier, une de ces actions s'est vendue 1 000 euros. Alors on fait une multiplication : 1 000 euros, multipliés par les 100 actions. La boulangerie vaut 100 000 euros."),
  plan(4, "Demain, une seule action se vend 1 100 euros. D'un coup, toute la boulangerie vaut 110 000 euros. Sans un pain vendu en plus. Et si la suivante part à 900 euros, la boulangerie ne vaut plus que 90 000 euros. En une seule vente."),
  plan(5, "Ce chiffre a un nom : la capitalisation boursière. Ce n'est pas l'argent dans la caisse. Et il oublie les dettes."),
  plan(6, "C'est un prix. Pas forcément une valeur. Certaines entreprises valent plus que leur prix en Bourse. D'autres, beaucoup moins. Les investisseurs passent leur vie à chercher la différence."),

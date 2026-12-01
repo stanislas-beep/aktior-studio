@@ -146,7 +146,7 @@
   "camera": [
    {
     "cx": 540,
-    "cy": 1400,
+    "cy": 1440,
     "z": 0.92
    },
    {
@@ -236,7 +236,7 @@
    {
     "t": "pilule",
     "x": 540,
-    "y": 1540,
+    "y": 1700,
     "txt": "UNE FILE D’ATTENTE",
     "fond": "bleu",
     "couleur": "blanc",
@@ -247,7 +247,7 @@
    {
     "t": "silhouette",
     "x": 110,
-    "y": 1620,
+    "y": 1700,
     "e": 0.5,
     "couleur": "bleu",
     "au": "p3:D'un",
@@ -256,7 +256,7 @@
    {
     "t": "silhouette",
     "x": 250,
-    "y": 1620,
+    "y": 1700,
     "e": 0.5,
     "couleur": "bleu",
     "au": "p3:D'un",
@@ -265,7 +265,7 @@
    {
     "t": "silhouette",
     "x": 390,
-    "y": 1620,
+    "y": 1700,
     "e": 0.5,
     "couleur": "bleu",
     "au": "p3:D'un",
@@ -275,7 +275,7 @@
    {
     "t": "silhouette",
     "x": 110,
-    "y": 1850,
+    "y": 1930,
     "e": 0.5,
     "couleur": "bleu",
     "au": "p3:D'un",
@@ -285,7 +285,7 @@
    {
     "t": "silhouette",
     "x": 250,
-    "y": 1850,
+    "y": 1930,
     "e": 0.5,
     "couleur": "bleu",
     "au": "p3:D'un",
@@ -295,7 +295,7 @@
    {
     "t": "pilule",
     "x": 250,
-    "y": 1925,
+    "y": 2005,
     "txt": "ACHETEURS",
     "fond": "bleu",
     "couleur": "blanc",
@@ -305,7 +305,7 @@
    {
     "t": "silhouette",
     "x": 690,
-    "y": 1620,
+    "y": 1700,
     "e": 0.5,
     "couleur": "blanc",
     "au": "p3:De",
@@ -314,7 +314,7 @@
    {
     "t": "silhouette",
     "x": 830,
-    "y": 1620,
+    "y": 1700,
     "e": 0.5,
     "couleur": "blanc",
     "au": "p3:De",
@@ -323,7 +323,7 @@
    {
     "t": "silhouette",
     "x": 970,
-    "y": 1620,
+    "y": 1700,
     "e": 0.5,
     "couleur": "blanc",
     "au": "p4:vendeurs",
@@ -332,7 +332,7 @@
    {
     "t": "silhouette",
     "x": 690,
-    "y": 1850,
+    "y": 1930,
     "e": 0.5,
     "couleur": "blanc",
     "au": "p4:vendeurs",
@@ -341,7 +341,7 @@
    {
     "t": "silhouette",
     "x": 830,
-    "y": 1850,
+    "y": 1930,
     "e": 0.5,
     "couleur": "blanc",
     "au": "p4:vendeurs",
@@ -350,7 +350,7 @@
    {
     "t": "pilule",
     "x": 830,
-    "y": 1925,
+    "y": 2005,
     "txt": "VENDEURS",
     "fond": "encre",
     "couleur": "blanc",

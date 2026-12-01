@@ -2,7 +2,7 @@ from monde_kit import *
 A = "recit-09-pagesjaunes"
 HUGO_C = dict(HUGO, cfg=3.0, post="narrative")
 pile = [820, 1040]; bq = (-90, 2150); a1, a2 = (1110, 1950), (1110, 2330)
-OV = (520, 1540, .7)
+OV = (610, 1540, .7)
 monde = {"camera": [{"cx": 540, "cy": 1010, "z": 1.0}, cam("p3:Deux", *OV, 1.2), cam("p6:Pour", 700, 1960, .8)],
  "elements": [
   {"t": "annuaire", "x": 500, "y": 900, "e": .62}, pil(500, 1230, "PAGESJAUNES", "p2:PagesJaunes", taille=36),
