@@ -6,9 +6,14 @@
  "collection": "recit",
  "titre": "2008 : le jour où Volkswagen a valu plus cher que tout le monde",
  "voix": {
-  "moteur": "pocket",
-  "locuteur": "estelle",
-  "temperature": 0.7
+  "moteur": "kyutai",
+  "locuteur": "unmute-prod-website/developpeuse-3.wav",
+  "temperature": 0.75,
+  "cfg": 2.0,
+  "post": "claire",
+  "genre": "f",
+  "chaine": 2,
+  "tempo": 1.08
  },
  "couverture": {
   "titre": [
@@ -24,7 +29,8 @@
   "Risk.net : cours de 210,52 € fin de semaine précédente, plus haut à 1 005,01 € le 28/10/2008, clôture à 512 € le 29/10/2008 après l'annonce par Porsche de la cession de jusqu'à 5 % des actions.",
   "Reuters, 30/10/2008 : moins de 6 % des actions restaient sur le marché ; NBC/Reuters, 28/10/2008 : capitalisation de 296 Md€ au plus haut, plus que celle d'Exxon Mobil.",
   "Bloomberg, 27/10/2008 (repris par la presse le 28/10/2008) : clôture à 520 € le lundi 27/10/2008, soit +147 % sur les 210,85 € du vendredi.",
-  "AMF, « La vente à découvert » : perte potentiellement illimitée."
+  "AMF, « La vente à découvert » : perte potentiellement illimitée.",
+  "AFP, 27/10/2008 : le Land de Basse-Saxe détient environ 20 % de Volkswagen ; avec les 74,1 % de Porsche, moins de 6 % du capital reste en circulation (Risk.net : 5,8 %)."
  ],
  "publication": {
   "accroche": "Octobre 2008 : en trois séances, l'action Volkswagen passe de 210 € à 1 005 €. Pendant quelques heures, c'est l'entreprise la plus chère du monde.",
@@ -46,80 +52,8 @@
    "texte": "Octobre 2008. Pendant quelques heures, un constructeur automobile devient l'entreprise la plus chère du monde, devant le pétrolier Exxon. C'est Volkswagen.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 860,
-       "txt": "OCTOBRE 2008",
-       "taille": 120,
-       "couleur": "blanc"
-      },
-      {
-       "t": "voiture",
-       "x": 540,
-       "y": 1300,
-       "e": 1.2,
-       "delai": 0.2
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "titre",
-       "x": 540,
-       "y": 760,
-       "lignes": [
-        "L’entreprise",
-        "la plus chère",
-        "du monde"
-       ],
-       "taille": 110,
-       "couleur": "blanc",
-       "accent": 1
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1360,
-       "txt": "N° 1",
-       "taille": 200,
-       "couleur": "blanc",
-       "bloc": "bleu",
-       "au": "monde"
-      }
-     ],
-     "impacts": [
-      "monde"
-     ],
-     "au": "devient"
-    },
-    {
-     "vue": "compo",
-     "fond": "bleu",
-     "elements": [
-      {
-       "t": "voiture",
-       "x": 540,
-       "y": 1100,
-       "e": 1.3
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1380,
-       "txt": "Volkswagen",
-       "taille": 140,
-       "couleur": "blanc",
-       "delai": 0.15
-      }
-     ],
-     "au": "C'est"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -129,79 +63,8 @@
    "texte": "Le vendredi, l'action vaut 210 euros. Le lundi, elle termine à 520. Le mardi matin, elle dépasse les 1 000 euros.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 640,
-       "etiquette": "VENDREDI",
-       "texte": "210 €",
-       "h": 200,
-       "taille": 84
-      },
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 880,
-       "etiquette": "LUNDI",
-       "texte": "520 €",
-       "au": "lundi",
-       "h": 200,
-       "taille": 84
-      },
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 1120,
-       "etiquette": "MARDI MATIN",
-       "texte": "1 005 €",
-       "au": "mardi",
-       "h": 200,
-       "taille": 84,
-       "couleur": "bleu"
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "courbe",
-       "x": 100,
-       "y": 640,
-       "pts": [
-        0.95,
-        0.94,
-        0.95,
-        0.93,
-        0.94,
-        0.92,
-        0.93,
-        0.6,
-        0.58,
-        0.02
-       ],
-       "titre": "L’ACTION VOLKSWAGEN",
-       "duree": 1.0
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1340,
-       "txt": "1 005 €",
-       "taille": 220,
-       "couleur": "blanc",
-       "bloc": "bleu",
-       "au": "1"
-      }
-     ],
-     "impacts": [
-      "1"
-     ],
-     "au": "elle~2"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -211,104 +74,8 @@
    "texte": "Que s'est-il passé ? Le dimanche, Porsche annonce contrôler 74,1 % de Volkswagen, en actions et en options. Sur le marché, il reste moins de 6 % des actions.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1000,
-       "txt": "POURQUOI ?",
-       "taille": 150,
-       "couleur": "blanc"
-      },
-      {
-       "t": "pin",
-       "x": 540,
-       "y": 740,
-       "delai": 0.2
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 640,
-       "txt": "LE DIMANCHE",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 44
-      },
-      {
-       "t": "barre",
-       "x": 140,
-       "y": 800,
-       "l": 800,
-       "h": 120,
-       "part": 0.741,
-       "txt": "PORSCHE : 74,1 %",
-       "au": "74"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1020,
-       "txt": "EN ACTIONS ET EN OPTIONS",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 36,
-       "au": "actions"
-      },
-      {
-       "t": "voiture",
-       "x": 540,
-       "y": 1420,
-       "e": 0.9,
-       "opacite": 0.9
-      }
-     ],
-     "au": "Le"
-    },
-    {
-     "vue": "compo",
-     "fond": "doux",
-     "elements": [
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 640,
-       "txt": "CE QUI RESTE SUR LE MARCHÉ",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 38
-      },
-      {
-       "t": "barre",
-       "x": 140,
-       "y": 800,
-       "l": 800,
-       "h": 120,
-       "part": 0.06,
-       "couleur": "encre"
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1260,
-       "txt": "< 6 %",
-       "taille": 320,
-       "couleur": "bleu",
-       "au": "6"
-      }
-     ],
-     "impacts": [
-      "6"
-     ],
-     "au": "Sur"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -318,116 +85,8 @@
    "texte": "Problème : beaucoup de fonds avaient vendu Volkswagen à découvert. Ils avaient emprunté des actions, et ils doivent les rendre.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1000,
-       "txt": "PROBLÈME",
-       "taille": 170,
-       "couleur": "blanc",
-       "bloc": "rouge"
-      }
-     ],
-     "impacts": [
-      "Problème"
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "silhouette",
-       "x": 250,
-       "y": 1250,
-       "e": 0.85,
-       "couleur": "blanc"
-      },
-      {
-       "t": "silhouette",
-       "x": 540,
-       "y": 1250,
-       "e": 0.85,
-       "couleur": "pale"
-      },
-      {
-       "t": "silhouette",
-       "x": 830,
-       "y": 1250,
-       "e": 0.85,
-       "couleur": "blanc"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 700,
-       "txt": "DES FONDS",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 44
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1400,
-       "txt": "ONT VENDU À DÉCOUVERT",
-       "fond": "rouge",
-       "couleur": "blanc",
-       "taille": 44,
-       "au": "vendu"
-      }
-     ],
-     "au": "beaucoup"
-    },
-    {
-     "vue": "compo",
-     "fond": "doux",
-     "elements": [
-      {
-       "t": "jeton",
-       "x": 300,
-       "y": 860,
-       "taille": 170,
-       "opacite": 0.35
-      },
-      {
-       "t": "jeton",
-       "x": 540,
-       "y": 860,
-       "taille": 170,
-       "opacite": 0.35
-      },
-      {
-       "t": "jeton",
-       "x": 780,
-       "y": 860,
-       "taille": 170,
-       "opacite": 0.35
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1050,
-       "txt": "ACTIONS EMPRUNTÉES",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 44
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1250,
-       "txt": "À RENDRE",
-       "fond": "rouge",
-       "couleur": "blanc",
-       "taille": 70,
-       "au": "rendre"
-      }
-     ],
-     "au": "Ils"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -437,149 +96,8 @@
    "texte": "Pour les rendre, il faut les racheter. Tous en même temps. Et il n'y en a presque plus. Alors le prix s'envole.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "silhouette",
-       "x": 150,
-       "y": 1250,
-       "e": 0.6,
-       "couleur": "blanc",
-       "vol": {
-        "a": [
-         330,
-         1250
-        ],
-        "au": "Tous",
-        "duree": 0.6,
-        "arc": 0
-       },
-       "pop": false
-      },
-      {
-       "t": "silhouette",
-       "x": 300,
-       "y": 1250,
-       "e": 0.6,
-       "couleur": "blanc",
-       "vol": {
-        "a": [
-         440,
-         1250
-        ],
-        "au": "Tous",
-        "duree": 0.6,
-        "arc": 0
-       },
-       "pop": false
-      },
-      {
-       "t": "silhouette",
-       "x": 450,
-       "y": 1250,
-       "e": 0.6,
-       "couleur": "blanc",
-       "vol": {
-        "a": [
-         550,
-         1250
-        ],
-        "au": "Tous",
-        "duree": 0.6,
-        "arc": 0
-       },
-       "pop": false
-      },
-      {
-       "t": "silhouette",
-       "x": 600,
-       "y": 1250,
-       "e": 0.6,
-       "couleur": "blanc",
-       "vol": {
-        "a": [
-         660,
-         1250
-        ],
-        "au": "Tous",
-        "duree": 0.6,
-        "arc": 0
-       },
-       "pop": false
-      },
-      {
-       "t": "jeton",
-       "x": 880,
-       "y": 980,
-       "taille": 170
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 640,
-       "txt": "IL FAUT LES RACHETER",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 40
-      },
-      {
-       "t": "pilule",
-       "x": 400,
-       "y": 1400,
-       "txt": "TOUS EN MÊME TEMPS",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 40,
-       "au": "Tous"
-      },
-      {
-       "t": "pilule",
-       "x": 820,
-       "y": 820,
-       "txt": "PRESQUE PLUS RIEN",
-       "fond": "rouge",
-       "couleur": "blanc",
-       "taille": 30,
-       "au": "presque"
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "courbe",
-       "x": 100,
-       "y": 640,
-       "pts": [
-        0.95,
-        0.93,
-        0.9,
-        0.85,
-        0.75,
-        0.6,
-        0.42,
-        0.25,
-        0.1,
-        0
-       ],
-       "couleur": "bleu",
-       "titre": "LE PRIX",
-       "duree": 1.0
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1340,
-       "txt": "IL S’ENVOLE",
-       "taille": 150,
-       "couleur": "blanc",
-       "delai": 0.5
-      }
-     ],
-     "au": "Alors"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -589,58 +107,8 @@
    "texte": "Le mercredi, Porsche annonce céder jusqu'à 5 % des actions. Le cours retombe à 512 euros.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "document",
-       "x": 160,
-       "y": 640,
-       "titre": "PORSCHE · LE MERCREDI",
-       "lignes": [
-        "Annonce céder jusqu’à",
-        "*5 % des actions"
-       ],
-       "l": 760,
-       "h": 440
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "courbe",
-       "x": 100,
-       "y": 640,
-       "pts": [
-        0.05,
-        0.02,
-        0.08,
-        0.5,
-        0.56,
-        0.52,
-        0.55,
-        0.53,
-        0.54,
-        0.54
-       ],
-       "couleur": "rouge",
-       "titre": "LE COURS RETOMBE",
-       "duree": 1.0
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1340,
-       "txt": "512 €",
-       "taille": 240,
-       "couleur": "blanc",
-       "au": "512"
-      }
-     ],
-     "au": "Le~2"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -706,5 +174,302 @@
    "titre": "",
    "sous_titre": ""
   }
- ]
+ ],
+ "monde": {
+  "camera": [
+   {
+    "cx": 540,
+    "cy": 1090,
+    "z": 1.0
+   },
+   {
+    "au": "p3:Le",
+    "cx": 540,
+    "cy": 2000,
+    "z": 0.9,
+    "duree": 1.0
+   },
+   {
+    "au": "p4:Problème",
+    "cx": 540,
+    "cy": 2130,
+    "z": 0.78,
+    "duree": 1.0
+   },
+   {
+    "au": "p6:Le",
+    "cx": 540,
+    "cy": 2000,
+    "z": 0.9,
+    "duree": 1.0
+   }
+  ],
+  "elements": [
+   {
+    "t": "voiture",
+    "x": 540,
+    "y": 1100,
+    "e": 1.0
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 660,
+    "txt": "OCTOBRE 2008",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 46
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1470,
+    "txt": "LA PLUS CHÈRE DU MONDE",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p1:chère",
+    "jusqu_a": "p2:Le"
+   },
+   {
+    "t": "prix",
+    "x": 540,
+    "y": 1290,
+    "v0": 210,
+    "taille": 96,
+    "au": "p2:Le",
+    "valeurs": [
+     {
+      "au": "p2:520",
+      "v": 520
+     },
+     {
+      "au": "p2:dépasse",
+      "v": 1005,
+      "duree": 1.0
+     },
+     {
+      "au": "p6:512",
+      "v": 512
+     }
+    ]
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1470,
+    "txt": "VENDREDI",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 44,
+    "au": "p2:vendredi",
+    "jusqu_a": "p2:lundi"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1470,
+    "txt": "LUNDI",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 44,
+    "au": "p2:lundi",
+    "jusqu_a": "p2:mardi"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1470,
+    "txt": "MARDI MATIN",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 44,
+    "au": "p2:mardi",
+    "jusqu_a": "p3:Le"
+   },
+   {
+    "t": "parts",
+    "x": 190,
+    "y": 1600,
+    "cote": 700,
+    "au": "p3:Le",
+    "zones": [
+     {
+      "de": 0,
+      "a": 73,
+      "couleur": "encre",
+      "au": "p3:74"
+     },
+     {
+      "de": 74,
+      "a": 93,
+      "couleur": "gris",
+      "au": "p3:Sur"
+     },
+     {
+      "de": 69,
+      "a": 73,
+      "couleur": "blanc",
+      "au": "p6:céder",
+      "pas": 0.12
+     }
+    ]
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1540,
+    "txt": "LES ACTIONS VOLKSWAGEN",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 36,
+    "au": "p3:Le",
+    "delai": 0.4
+   },
+   {
+    "t": "pilule",
+    "x": 400,
+    "y": 1850,
+    "txt": "PORSCHE : 74,1 %",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 54,
+    "au": "p3:74",
+    "jusqu_a": "p4:Problème"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 2360,
+    "txt": "MOINS DE 6 % À VENDRE",
+    "fond": "vert",
+    "couleur": "blanc",
+    "taille": 44,
+    "au": "p3:moins",
+    "jusqu_a": "p4:Problème"
+   },
+   {
+    "t": "silhouette",
+    "x": 250,
+    "y": 2640,
+    "e": 0.62,
+    "couleur": "doux",
+    "au": "p4:fonds"
+   },
+   {
+    "t": "silhouette",
+    "x": 540,
+    "y": 2640,
+    "e": 0.62,
+    "couleur": "pale",
+    "au": "p4:fonds",
+    "delai": 0.1
+   },
+   {
+    "t": "silhouette",
+    "x": 830,
+    "y": 2640,
+    "e": 0.62,
+    "couleur": "doux",
+    "au": "p4:fonds",
+    "delai": 0.2
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 2710,
+    "txt": "LES VENDEURS À DÉCOUVERT",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 38,
+    "au": "p4:découvert"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 2400,
+    "txt": "ILS DOIVENT RENDRE DES ACTIONS",
+    "fond": "rouge",
+    "couleur": "blanc",
+    "taille": 34,
+    "au": "p4:rendre",
+    "jusqu_a": "p5:Alors"
+   },
+   {
+    "t": "flux",
+    "de": [
+     250,
+     2440
+    ],
+    "a": [
+     575,
+     2265
+    ],
+    "n": 6,
+    "duree": 1.6,
+    "au": "p5:racheter",
+    "r": 24
+   },
+   {
+    "t": "flux",
+    "de": [
+     540,
+     2440
+    ],
+    "a": [
+     715,
+     2265
+    ],
+    "n": 6,
+    "duree": 1.6,
+    "au": "p5:Tous",
+    "r": 24
+   },
+   {
+    "t": "flux",
+    "de": [
+     830,
+     2440
+    ],
+    "a": [
+     855,
+     2265
+    ],
+    "n": 6,
+    "duree": 1.6,
+    "au": "p5:Tous",
+    "delai": 0.3,
+    "r": 24
+   },
+   {
+    "t": "prix",
+    "x": 540,
+    "y": 2400,
+    "v0": 520,
+    "taille": 90,
+    "au": "p5:Alors",
+    "valeurs": [
+     {
+      "au": "p5:prix",
+      "v": 1005,
+      "duree": 1.2
+     },
+     {
+      "au": "p6:512",
+      "v": 512
+     }
+    ]
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1465,
+    "txt": "PORSCHE CÈDE 5 %",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 44,
+    "au": "p6:céder"
+   }
+  ]
+ }
 }

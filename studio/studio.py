@@ -1243,8 +1243,10 @@ def _el_monde(tl, el, t):
         tt = q(el["tienne_au"]) if el.get("tienne_au") else 1e9
         for i in range(100):
             if i / 100 > kk: break
-            cx, cy = _cellule(el, i); moi = i == el.get("tienne") and t >= tt
-            out += f'<rect x="{cx - pas / 2 + 4:.0f}" y="{cy - pas / 2 + 4:.0f}" width="{pas - 8:.0f}" height="{pas - 8:.0f}" rx="8" fill="{BLEU if moi else "#FFFFFF"}" stroke="{ENCRE}" stroke-width="3"/>'
+            cx, cy = _cellule(el, i); moi = i == el.get("tienne") and t >= tt; fond = "#FFFFFF"
+            for z in el.get("zones", []):                 # qui possède quoi : {"de": 0, "a": 73, "couleur": "encre", "au": "p3:74"} (la dernière zone active l'emporte)
+                if z["de"] <= i <= z["a"] and t >= q(z.get("au"), z.get("delai", 0)) + (i - z["de"]) * z.get("pas", .008): fond = _c(z.get("couleur"), "encre")
+            out += f'<rect x="{cx - pas / 2 + 4:.0f}" y="{cy - pas / 2 + 4:.0f}" width="{pas - 8:.0f}" height="{pas - 8:.0f}" rx="8" fill="{BLEU if moi else fond}" stroke="{ENCRE}" stroke-width="3"/>'
         if t >= tt:
             cx, cy = _cellule(el, el["tienne"]); kh = (t - tt) % 1.6 / 1.6
             out += f'<rect x="{cx - pas / 2 - 6 - 14 * kh:.1f}" y="{cy - pas / 2 - 6 - 14 * kh:.1f}" width="{pas + 12 + 28 * kh:.1f}" height="{pas + 12 + 28 * kh:.1f}" rx="14" fill="none" stroke="{BLEU}" stroke-width="5" stroke-opacity="{1 - kh:.2f}"/>'
