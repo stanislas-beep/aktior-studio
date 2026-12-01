@@ -10,7 +10,10 @@
   "locuteur": "cml-tts/fr/928_486_000075-0001_enhanced.wav",
   "temperature": 0.75,
   "cfg": 1.5,
-  "post": "chaleureuse"
+  "post": "chaleureuse",
+  "chaine": 2,
+  "tempo": 1.1,
+  "pauses": 0.8
  },
  "couverture": {
   "titre": [
@@ -47,19 +50,8 @@
    "texte": "Tu achètes une action. L'entreprise touche combien ? Zéro.",
    "vues": [
     {
-     "vue": "achat",
-     "fond": "nuit",
-     "appui_au": "achètes",
-     "appui_delai": 0.1
-    },
-    {
-     "vue": "combien",
-     "fond": "nuit",
-     "zero_au": "Zéro",
-     "impacts": [
-      "Zéro"
-     ],
-     "au": "L'entreprise"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -69,16 +61,8 @@
    "texte": "Ton argent part chez un inconnu : celui qui te vend son action. C'est comme une voiture d'occasion. Tu paies l'ancien propriétaire, pas le constructeur.",
    "vues": [
     {
-     "vue": "inconnu",
-     "fond": "clair",
-     "revele_au": "celui"
-    },
-    {
-     "vue": "occasion",
-     "fond": "doux",
-     "oui_au": "Tu",
-     "non_au": "pas",
-     "au": "C'est"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -88,71 +72,8 @@
    "texte": "L'entreprise, elle, a été payée une seule fois : le jour où elle a fabriqué cette action, et l'a vendue toute neuve. Souvent, à son entrée en Bourse.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "immeuble",
-       "x": 540,
-       "y": 1420
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1240,
-       "txt": "1 fois",
-       "taille": 190,
-       "couleur": "blanc",
-       "bloc": "bleu",
-       "au": "une"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 640,
-       "txt": "ELLE A ÉTÉ PAYÉE…",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 34,
-       "au": "payée"
-      }
-     ]
-    },
-    {
-     "vue": "neuve",
-     "fond": "doux",
-     "fabrique_au": "fabriqué",
-     "vendue_au": "vendue",
-     "au": "jour"
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "document",
-       "x": 160,
-       "y": 640,
-       "titre": "ENTRÉE EN BOURSE",
-       "lignes": [
-        "Actions toutes neuves",
-        "*Argent pour l’entreprise"
-       ],
-       "tampon": "JOUR 1",
-       "l": 760,
-       "h": 460
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1260,
-       "txt": "SOUVENT, C’EST CE JOUR-LÀ",
-       "fond": "blanc",
-       "couleur": "encre",
-       "taille": 34
-      }
-     ],
-     "au": "Souvent"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -162,36 +83,8 @@
    "texte": "Depuis, l'action passe de main en main. La Bourse, c'est surtout un immense marché de l'occasion.",
    "vues": [
     {
-     "vue": "mains",
-     "fond": "doux"
-    },
-    {
-     "vue": "compo",
-     "fond": "bleu",
-     "elements": [
-      {
-       "t": "titre",
-       "x": 540,
-       "y": 820,
-       "lignes": [
-        "La Bourse =",
-        "un immense marché",
-        "de l’occasion"
-       ],
-       "taille": 92,
-       "couleur": "blanc",
-       "accent": -1
-      },
-      {
-       "t": "jeton",
-       "x": 540,
-       "y": 1300,
-       "taille": 190,
-       "au": "marché"
-      }
-     ],
-     "delai": -0.3,
-     "au": "Bourse"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -201,37 +94,8 @@
    "texte": "Alors pourquoi les patrons surveillent le cours chaque matin ? Parce qu'un cours haut permet de vendre de nouvelles actions plus cher. Et parce qu'une partie de leur paie est souvent en actions.",
    "vues": [
     {
-     "vue": "cours",
-     "fond": "nuit",
-     "question_au": "pourquoi"
-    },
-    {
-     "vue": "raison",
-     "fond": "clair",
-     "numero": 1,
-     "icone": "jetons",
-     "lignes": [
-      "Cours haut =",
-      "actions neuves",
-      "vendues plus cher"
-     ],
-     "accent": 2,
-     "texte_au": "permet",
-     "delai": -0.1,
-     "au": "Parce"
-    },
-    {
-     "vue": "raison",
-     "fond": "doux",
-     "numero": 2,
-     "icone": "paie",
-     "lignes": [
-      "Une partie de la paie",
-      "en actions"
-     ],
-     "accent": 1,
-     "texte_au": "partie",
-     "au": "Et"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -241,20 +105,8 @@
    "texte": "Mais surtout, un cours trop bas peut attirer un acheteur, pour toute la société. Ça s'appelle une offre publique d'achat : une OPA. C'est la partie deux.",
    "vues": [
     {
-     "vue": "predateur",
-     "fond": "nuit",
-     "acheteur_au": "attirer",
-     "entier_au": "toute"
-    },
-    {
-     "vue": "opa",
-     "fond": "bleu",
-     "sigle_au": "OPA",
-     "partie_au": "partie",
-     "impacts": [
-      "OPA"
-     ],
-     "au": "Ça"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -291,5 +143,440 @@
    "titre": "",
    "sous_titre": ""
   }
- ]
+ ],
+ "monde": {
+  "camera": [
+   {
+    "cx": 540,
+    "cy": 1330,
+    "z": 0.9
+   },
+   {
+    "au": "p5:Alors",
+    "cx": 2040,
+    "cy": 1040,
+    "z": 1.0,
+    "duree": 1.1
+   },
+   {
+    "au": "p6:Mais",
+    "cx": 3540,
+    "cy": 1040,
+    "z": 1.0,
+    "duree": 1.1
+   }
+  ],
+  "elements": [
+   {
+    "t": "immeuble",
+    "x": 860,
+    "y": 1300,
+    "e": 0.5
+   },
+   {
+    "t": "pin",
+    "x": 990,
+    "y": 960,
+    "au": "p1:combien",
+    "jusqu_a": "p1:Zéro"
+   },
+   {
+    "t": "prix",
+    "x": 830,
+    "y": 880,
+    "v0": 0,
+    "taille": 56,
+    "prefixe": "reçu : ",
+    "au": "p1:Zéro",
+    "valeurs": [
+     {
+      "au": "p3:vendue",
+      "v": 50,
+      "delai": 0.6
+     },
+     {
+      "au": "p4:Depuis",
+      "v": 0,
+      "duree": 0.3
+     }
+    ]
+   },
+   {
+    "t": "silhouette",
+    "x": 200,
+    "y": 1300,
+    "e": 0.7,
+    "couleur": "bleu"
+   },
+   {
+    "t": "pilule",
+    "x": 200,
+    "y": 1370,
+    "txt": "TOI",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 38
+   },
+   {
+    "t": "billet",
+    "x": 200,
+    "y": 1010,
+    "e": 0.62,
+    "au": "p1:achètes",
+    "jusqu_a": "p2:part"
+   },
+   {
+    "t": "silhouette",
+    "x": 540,
+    "y": 1300,
+    "e": 0.7,
+    "couleur": "gris",
+    "inconnu": true,
+    "au": "p2:Ton",
+    "jusqu_a": "p2:celui"
+   },
+   {
+    "t": "silhouette",
+    "x": 540,
+    "y": 1300,
+    "e": 0.7,
+    "couleur": "pale",
+    "pop": false,
+    "au": "p2:celui"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1370,
+    "txt": "LE VENDEUR",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 32,
+    "au": "p2:celui"
+   },
+   {
+    "t": "billet",
+    "x": 200,
+    "y": 1010,
+    "e": 0.62,
+    "au": "p2:part",
+    "vol": {
+     "a": [
+      540,
+      1010
+     ],
+     "au": "p2:part",
+     "duree": 0.9,
+     "arc": 150
+    },
+    "jusqu_a": "p3:L'entreprise"
+   },
+   {
+    "t": "jeton",
+    "x": 540,
+    "y": 1180,
+    "taille": 110,
+    "au": "p2:vend",
+    "vol": {
+     "a": [
+      200,
+      1180
+     ],
+     "au": "p2:vend",
+     "duree": 0.9,
+     "arc": -120
+    },
+    "jusqu_a": "p3:L'entreprise"
+   },
+   {
+    "t": "voiture",
+    "x": 370,
+    "y": 860,
+    "e": 0.5,
+    "au": "p2:voiture",
+    "jusqu_a": "p3:L'entreprise"
+   },
+   {
+    "t": "pilule",
+    "x": 370,
+    "y": 900,
+    "txt": "COMME UNE OCCASION",
+    "fond": "blanc",
+    "couleur": "encre",
+    "taille": 28,
+    "au": "p2:voiture",
+    "jusqu_a": "p3:L'entreprise"
+   },
+   {
+    "t": "pilule",
+    "x": 860,
+    "y": 760,
+    "txt": "LE PREMIER JOUR",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 34,
+    "au": "p3:jour",
+    "jusqu_a": "p4:Depuis"
+   },
+   {
+    "t": "jeton",
+    "x": 860,
+    "y": 1090,
+    "taille": 110,
+    "au": "p3:fabriqué",
+    "vol": {
+     "a": [
+      540,
+      1180
+     ],
+     "au": "p3:vendue",
+     "duree": 0.9,
+     "arc": 150
+    },
+    "jusqu_a": "p4:Depuis"
+   },
+   {
+    "t": "billet",
+    "x": 540,
+    "y": 1010,
+    "e": 0.62,
+    "au": "p3:vendue",
+    "delai": 0.4,
+    "vol": {
+     "a": [
+      860,
+      1090
+     ],
+     "au": "p3:vendue",
+     "delai": 0.4,
+     "duree": 0.9,
+     "arc": 150,
+     "disparait": true
+    }
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1470,
+    "txt": "SON ENTRÉE EN BOURSE",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 36,
+    "au": "p3:entrée",
+    "jusqu_a": "p4:Depuis"
+   },
+   {
+    "t": "silhouette",
+    "x": 170,
+    "y": 1830,
+    "e": 0.5,
+    "couleur": "blanc",
+    "au": "p4:Depuis",
+    "delai": 0.0
+   },
+   {
+    "t": "silhouette",
+    "x": 417,
+    "y": 1830,
+    "e": 0.5,
+    "couleur": "doux",
+    "au": "p4:Depuis",
+    "delai": 0.08
+   },
+   {
+    "t": "silhouette",
+    "x": 663,
+    "y": 1830,
+    "e": 0.5,
+    "couleur": "pale",
+    "au": "p4:Depuis",
+    "delai": 0.16
+   },
+   {
+    "t": "silhouette",
+    "x": 910,
+    "y": 1830,
+    "e": 0.5,
+    "couleur": "blanc",
+    "au": "p4:Depuis",
+    "delai": 0.24
+   },
+   {
+    "t": "jeton",
+    "x": 170,
+    "y": 1560,
+    "taille": 90,
+    "au": "p4:passe",
+    "vol": {
+     "a": [
+      417,
+      1560
+     ],
+     "au": "p4:passe",
+     "duree": 0.6,
+     "arc": 120
+    },
+    "jusqu_a": "p4:main"
+   },
+   {
+    "t": "jeton",
+    "x": 417,
+    "y": 1560,
+    "taille": 90,
+    "au": "p4:main",
+    "vol": {
+     "a": [
+      663,
+      1560
+     ],
+     "au": "p4:main",
+     "duree": 0.6,
+     "arc": 120
+    },
+    "jusqu_a": "p4:main~2"
+   },
+   {
+    "t": "jeton",
+    "x": 663,
+    "y": 1560,
+    "taille": 90,
+    "au": "p4:main~2",
+    "vol": {
+     "a": [
+      910,
+      1560
+     ],
+     "au": "p4:main~2",
+     "duree": 0.6,
+     "arc": 120
+    },
+    "jusqu_a": "p5:Alors"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1910,
+    "txt": "LE MARCHÉ DE L’OCCASION",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 44,
+    "au": "p4:marché"
+   },
+   {
+    "t": "courbe",
+    "x": 1600,
+    "y": 600,
+    "l": 880,
+    "h": 400,
+    "sens": "hausse",
+    "titre": "LE COURS",
+    "au": "p5:cours",
+    "duree": 1.3
+   },
+   {
+    "t": "jeton",
+    "x": 1760,
+    "y": 1150,
+    "taille": 110,
+    "texte": "+",
+    "au": "p5:nouvelles",
+    "delai": 0.0
+   },
+   {
+    "t": "jeton",
+    "x": 1900,
+    "y": 1150,
+    "taille": 110,
+    "texte": "+",
+    "au": "p5:nouvelles",
+    "delai": 0.12
+   },
+   {
+    "t": "jeton",
+    "x": 2040,
+    "y": 1150,
+    "taille": 110,
+    "texte": "+",
+    "au": "p5:nouvelles",
+    "delai": 0.24
+   },
+   {
+    "t": "billet",
+    "x": 2280,
+    "y": 1150,
+    "e": 0.7,
+    "valeur": "60",
+    "au": "p5:cher"
+   },
+   {
+    "t": "pilule",
+    "x": 2040,
+    "y": 1270,
+    "txt": "VENDUES PLUS CHER",
+    "fond": "vert",
+    "couleur": "blanc",
+    "taille": 36,
+    "au": "p5:cher"
+   },
+   {
+    "t": "document",
+    "x": 1740,
+    "y": 1340,
+    "l": 600,
+    "h": 260,
+    "titre": "FICHE DE PAIE",
+    "lignes": [
+     "*+ des actions"
+    ],
+    "au": "p5:paie",
+    "delai": -0.2
+   },
+   {
+    "t": "courbe",
+    "x": 3100,
+    "y": 600,
+    "l": 880,
+    "h": 380,
+    "sens": "baisse",
+    "couleur": "rouge",
+    "titre": "UN COURS TROP BAS",
+    "au": "p6:cours",
+    "duree": 1.2
+   },
+   {
+    "t": "immeuble",
+    "x": 3380,
+    "y": 1620,
+    "e": 0.5
+   },
+   {
+    "t": "silhouette",
+    "x": 3800,
+    "y": 1560,
+    "e": 0.8,
+    "couleur": "bleu",
+    "mallette": true,
+    "au": "p6:acheteur"
+   },
+   {
+    "t": "pilule",
+    "x": 3800,
+    "y": 1640,
+    "txt": "UN ACHETEUR",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 34,
+    "au": "p6:acheteur"
+   },
+   {
+    "t": "gros",
+    "x": 3540,
+    "y": 1180,
+    "txt": "OPA",
+    "taille": 200,
+    "couleur": "bleu",
+    "au": "p6:OPA"
+   }
+  ]
+ }
 }

@@ -10,7 +10,10 @@
   "locuteur": "cml-tts/fr/928_486_000075-0001_enhanced.wav",
   "temperature": 0.75,
   "cfg": 1.5,
-  "post": "chaleureuse"
+  "post": "chaleureuse",
+  "chaine": 2,
+  "tempo": 1.1,
+  "pauses": 0.8
  },
  "couverture": {
   "titre": [
@@ -45,69 +48,8 @@
    "texte": "Tu as dit non à l'offre. Tu gardes tes actions. Et pourtant, un matin, elles ont disparu de ton compte.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 700,
-       "etiquette": "L’OFFRE",
-       "texte": "26 € par action",
-       "h": 200,
-       "taille": 70
-      },
-      {
-       "t": "coche",
-       "x": 540,
-       "y": 1120,
-       "ok": false,
-       "r": 110,
-       "au": "non"
-      }
-     ],
-     "impacts": [
-      "non"
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "telephone",
-       "x": 540,
-       "y": 1040,
-       "lignes": [
-        "3 actions",
-        "à toi"
-       ]
-      }
-     ],
-     "au": "Tu~2"
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "telephone",
-       "x": 540,
-       "y": 1040,
-       "lignes": [
-        "0",
-        "action"
-       ],
-       "jeton": false
-      },
-      {
-       "t": "pin",
-       "x": 820,
-       "y": 640,
-       "delai": 0.3
-      }
-     ],
-     "au": "Et"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -117,71 +59,8 @@
    "texte": "À la place : de l'argent. On t'a forcé à vendre. Et c'est parfaitement légal.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "billet",
-       "x": 540,
-       "y": 1000,
-       "valeur": "26",
-       "e": 2.2
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 660,
-       "txt": "À LA PLACE",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 44
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 900,
-       "txt": "VENTE",
-       "taille": 200,
-       "couleur": "blanc"
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1140,
-       "txt": "FORCÉE",
-       "taille": 200,
-       "couleur": "blanc",
-       "bloc": "rouge",
-       "delai": 0.25
-      },
-      {
-       "t": "pilule",
-       "x": 440,
-       "y": 1380,
-       "txt": "LÉGAL",
-       "fond": "vert",
-       "couleur": "blanc",
-       "taille": 56,
-       "au": "légal"
-      },
-      {
-       "t": "coche",
-       "x": 700,
-       "y": 1380,
-       "au": "légal",
-       "r": 50
-      }
-     ],
-     "impacts": [
-      "On"
-     ],
-     "au": "On"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -191,150 +70,8 @@
    "texte": "La règle tient en un chiffre : 10 %. Si, après l'offre, les actionnaires restants ont 10 % ou moins du capital et des droits de vote, l'acheteur peut racheter leurs actions d'office.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 660,
-       "txt": "LA RÈGLE",
-       "fond": "blanc",
-       "couleur": "encre",
-       "taille": 44
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1140,
-       "txt": "10 %",
-       "taille": 380,
-       "couleur": "blanc",
-       "au": "chiffre",
-       "delai": 0.4
-      }
-     ],
-     "impacts": [
-      "10"
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 640,
-       "txt": "APRÈS L’OFFRE",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 34
-      },
-      {
-       "t": "barre",
-       "x": 140,
-       "y": 800,
-       "l": 800,
-       "h": 120,
-       "part": 0.9,
-       "txt": "L’ACHETEUR"
-      },
-      {
-       "t": "pilule",
-       "x": 600,
-       "y": 1010,
-       "txt": "LES AUTRES : 10 % OU MOINS",
-       "fond": "rouge",
-       "couleur": "blanc",
-       "taille": 36,
-       "au": "restants"
-      },
-      {
-       "t": "titre",
-       "x": 540,
-       "y": 1180,
-       "lignes": [
-        "du capital",
-        "et des droits de vote"
-       ],
-       "taille": 70,
-       "couleur": "encre",
-       "accent": -1,
-       "au": "capital"
-      }
-     ],
-     "au": "Si"
-    },
-    {
-     "vue": "compo",
-     "fond": "doux",
-     "elements": [
-      {
-       "t": "silhouette",
-       "x": 270,
-       "y": 1380,
-       "e": 1.1,
-       "couleur": "bleu",
-       "mallette": true
-      },
-      {
-       "t": "jeton",
-       "x": 820,
-       "y": 820,
-       "taille": 130,
-       "vol": {
-        "a": [
-         300,
-         980
-        ],
-        "au": "racheter",
-        "delai": 0.0,
-        "duree": 0.8
-       }
-      },
-      {
-       "t": "jeton",
-       "x": 820,
-       "y": 990,
-       "taille": 130,
-       "vol": {
-        "a": [
-         300,
-         980
-        ],
-        "au": "racheter",
-        "delai": 0.15,
-        "duree": 0.8
-       }
-      },
-      {
-       "t": "jeton",
-       "x": 820,
-       "y": 1160,
-       "taille": 130,
-       "vol": {
-        "a": [
-         300,
-         980
-        ],
-        "au": "racheter",
-        "delai": 0.3,
-        "duree": 0.8
-       }
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 640,
-       "txt": "D’OFFICE",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 56,
-       "au": "d'office"
-      }
-     ],
-     "au": "l'acheteur"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -344,93 +81,8 @@
    "texte": "Ça s'appelle le retrait obligatoire. Tes actions partent, l'argent arrive, et l'entreprise quitte la Bourse.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "bleu",
-     "elements": [
-      {
-       "t": "titre",
-       "x": 540,
-       "y": 940,
-       "lignes": [
-        "le retrait",
-        "obligatoire"
-       ],
-       "taille": 130,
-       "couleur": "blanc",
-       "accent": -1
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "jeton",
-       "x": 300,
-       "y": 900,
-       "taille": 180,
-       "vol": {
-        "a": [
-         1300,
-         700
-        ],
-        "au": "partent",
-        "duree": 0.7
-       }
-      },
-      {
-       "t": "pilule",
-       "x": 300,
-       "y": 1080,
-       "txt": "TES ACTIONS PARTENT",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 34
-      },
-      {
-       "t": "billet",
-       "x": 760,
-       "y": 900,
-       "valeur": "26",
-       "e": 1.2,
-       "au": "l'argent"
-      },
-      {
-       "t": "pilule",
-       "x": 760,
-       "y": 1080,
-       "txt": "L’ARGENT ARRIVE",
-       "fond": "vert",
-       "couleur": "blanc",
-       "taille": 34,
-       "au": "l'argent"
-      }
-     ],
-     "au": "Tes"
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "immeuble",
-       "x": 540,
-       "y": 1460,
-       "terne": true
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 660,
-       "txt": "ELLE QUITTE LA BOURSE",
-       "fond": "rouge",
-       "couleur": "blanc",
-       "taille": 44,
-       "delai": 0.3
-      }
-     ],
-     "au": "l'entreprise"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -440,54 +92,8 @@
    "texte": "Tu ne choisis plus rien ? Presque. Il reste le prix. Dans ces opérations, un expert indépendant donne son avis sur le prix, et le gendarme de la Bourse examine le dossier.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "pin",
-       "x": 540,
-       "y": 700
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1140,
-       "txt": "LE PRIX",
-       "taille": 210,
-       "couleur": "blanc",
-       "bloc": "bleu",
-       "au": "prix"
-      }
-     ],
-     "impacts": [
-      "prix"
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 700,
-       "etiquette": "UN EXPERT INDÉPENDANT",
-       "texte": "donne son avis sur le prix",
-       "h": 200,
-       "taille": 54
-      },
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 980,
-       "etiquette": "LE GENDARME DE LA BOURSE",
-       "texte": "examine le dossier",
-       "au": "gendarme",
-       "h": 200,
-       "taille": 54
-      }
-     ],
-     "au": "Dans"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -497,84 +103,8 @@
    "texte": "Et ce prix, tu peux le contester. Des actionnaires le font. C'est une autre histoire.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "doux",
-     "elements": [
-      {
-       "t": "document",
-       "x": 160,
-       "y": 640,
-       "titre": "LE PRIX PROPOSÉ",
-       "lignes": [
-        "Est-il vraiment juste ?"
-       ],
-       "l": 760,
-       "h": 420,
-       "jusqu_a": "contester"
-      },
-      {
-       "t": "document",
-       "x": 160,
-       "y": 640,
-       "titre": "LE PRIX PROPOSÉ",
-       "lignes": [
-        "Est-il vraiment juste ?"
-       ],
-       "l": 760,
-       "h": 420,
-       "tampon": "CONTESTÉ",
-       "couleur_tampon": "rouge",
-       "au": "contester",
-       "pop": false
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "silhouette",
-       "x": 250,
-       "y": 1250,
-       "e": 0.85,
-       "couleur": "blanc"
-      },
-      {
-       "t": "silhouette",
-       "x": 540,
-       "y": 1250,
-       "e": 0.85,
-       "couleur": "pale"
-      },
-      {
-       "t": "silhouette",
-       "x": 830,
-       "y": 1250,
-       "e": 0.85,
-       "couleur": "blanc"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 700,
-       "txt": "DES ACTIONNAIRES LE FONT",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 40
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1400,
-       "txt": "À SUIVRE",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 56,
-       "au": "autre"
-      }
-     ],
-     "au": "Des"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -611,5 +141,299 @@
    "titre": "",
    "sous_titre": ""
   }
- ]
+ ],
+ "monde": {
+  "camera": [
+   {
+    "cx": 640,
+    "cy": 1940,
+    "z": 0.8
+   },
+   {
+    "au": "p5:Tu",
+    "cx": -960,
+    "cy": 1040,
+    "z": 1.0,
+    "duree": 1.1
+   }
+  ],
+  "elements": [
+   {
+    "t": "parts",
+    "x": 190,
+    "y": 1600,
+    "cote": 700,
+    "zones": [
+     {
+      "de": 0,
+      "a": 91,
+      "couleur": "pale"
+     },
+     {
+      "de": 36,
+      "a": 36,
+      "couleur": "bleu"
+     },
+     {
+      "de": 36,
+      "a": 36,
+      "couleur": "pale",
+      "au": "p1:disparu"
+     },
+     {
+      "de": 92,
+      "a": 99,
+      "couleur": "pale",
+      "au": "p3:racheter",
+      "pas": 0.1
+     }
+    ]
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1400,
+    "txt": "LES 100 ACTIONS DE L’ENTREPRISE",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 32
+   },
+   {
+    "t": "prix",
+    "x": 540,
+    "y": 1500,
+    "v0": 26,
+    "taille": 54,
+    "prefixe": "offre : ",
+    "fond": "bleu",
+    "jusqu_a": "p4:quitte"
+   },
+   {
+    "t": "pilule",
+    "x": 645,
+    "y": 1765,
+    "txt": "LA TIENNE",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 26,
+    "jusqu_a": "p1:disparu"
+   },
+   {
+    "t": "silhouette",
+    "x": 1080,
+    "y": 2150,
+    "e": 0.8,
+    "couleur": "bleu",
+    "mallette": true
+   },
+   {
+    "t": "pilule",
+    "x": 1080,
+    "y": 2230,
+    "txt": "L’ACHETEUR",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 34
+   },
+   {
+    "t": "portefeuille",
+    "x": 300,
+    "y": 2500,
+    "e": 0.55
+   },
+   {
+    "t": "pilule",
+    "x": 300,
+    "y": 2630,
+    "txt": "TA POCHE",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 30
+   },
+   {
+    "t": "pin",
+    "x": 705,
+    "y": 1785,
+    "au": "p1:disparu",
+    "jusqu_a": "p2:À"
+   },
+   {
+    "t": "billet",
+    "x": 1080,
+    "y": 1850,
+    "e": 0.6,
+    "valeur": "26",
+    "au": "p2:l'argent",
+    "vol": {
+     "a": [
+      300,
+      2430
+     ],
+     "au": "p2:l'argent",
+     "duree": 1.0,
+     "arc": 160
+    }
+   },
+   {
+    "t": "pilule",
+    "x": 720,
+    "y": 2470,
+    "txt": "FORCÉ À VENDRE",
+    "fond": "rouge",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p2:forcé",
+    "jusqu_a": "p3:La"
+   },
+   {
+    "t": "pilule",
+    "x": 720,
+    "y": 2570,
+    "txt": "ET C’EST LÉGAL",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 36,
+    "au": "p2:légal",
+    "jusqu_a": "p3:La"
+   },
+   {
+    "t": "pilule",
+    "x": 720,
+    "y": 2470,
+    "txt": "IL RESTE 10 % OU MOINS",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 34,
+    "au": "p3:10",
+    "jusqu_a": "p4:Ça"
+   },
+   {
+    "t": "pilule",
+    "x": 720,
+    "y": 2570,
+    "txt": "RACHETÉES D’OFFICE",
+    "fond": "rouge",
+    "couleur": "blanc",
+    "taille": 34,
+    "au": "p3:racheter",
+    "jusqu_a": "p4:Ça"
+   },
+   {
+    "t": "flux",
+    "de": [
+     1080,
+     1850
+    ],
+    "a": [
+     300,
+     2430
+    ],
+    "n": 5,
+    "duree": 0.8,
+    "au": "p3:racheter",
+    "r": 22
+   },
+   {
+    "t": "pilule",
+    "x": 720,
+    "y": 2470,
+    "txt": "RETRAIT OBLIGATOIRE",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p4:retrait"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1500,
+    "txt": "ELLE QUITTE LA BOURSE",
+    "fond": "rouge",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p4:quitte"
+   },
+   {
+    "t": "silhouette",
+    "x": -1230,
+    "y": 1300,
+    "e": 0.7,
+    "couleur": "doux",
+    "au": "p5:expert",
+    "jusqu_a": "p6:Et"
+   },
+   {
+    "t": "pilule",
+    "x": -1230,
+    "y": 1375,
+    "txt": "L’EXPERT INDÉPENDANT",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 30,
+    "au": "p5:expert",
+    "jusqu_a": "p6:Et"
+   },
+   {
+    "t": "document",
+    "x": -1340,
+    "y": 600,
+    "l": 620,
+    "h": 300,
+    "titre": "LE PRIX",
+    "lignes": [
+     "*26 € par action"
+    ],
+    "au": "p5:prix"
+   },
+   {
+    "t": "immeuble",
+    "x": -700,
+    "y": 1300,
+    "e": 0.5,
+    "enseigne": "LE GENDARME DE LA BOURSE",
+    "au": "p5:gendarme",
+    "jusqu_a": "p6:Et"
+   },
+   {
+    "t": "votant",
+    "x": -1200,
+    "y": 1360,
+    "e": 0.6,
+    "couleur": "bleu",
+    "au": "p6:Et",
+    "leve_au": "p6:font",
+    "leve_delai": 0.0
+   },
+   {
+    "t": "votant",
+    "x": -960,
+    "y": 1360,
+    "e": 0.6,
+    "couleur": "blanc",
+    "au": "p6:Et",
+    "leve_au": "p6:font",
+    "leve_delai": 0.12
+   },
+   {
+    "t": "votant",
+    "x": -720,
+    "y": 1360,
+    "e": 0.6,
+    "couleur": "pale",
+    "au": "p6:Et",
+    "leve_au": "p6:font",
+    "leve_delai": 0.24
+   },
+   {
+    "t": "pilule",
+    "x": -960,
+    "y": 1440,
+    "txt": "TU PEUX CONTESTER LE PRIX",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p6:contester"
+   }
+  ]
+ }
 }

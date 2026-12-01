@@ -10,7 +10,10 @@
   "locuteur": "cml-tts/fr/928_486_000075-0001_enhanced.wav",
   "temperature": 0.75,
   "cfg": 1.5,
-  "post": "chaleureuse"
+  "post": "chaleureuse",
+  "chaine": 2,
+  "tempo": 1.1,
+  "pauses": 0.8
  },
  "couverture": {
   "titre": [
@@ -46,143 +49,8 @@
    "texte": "Ton action vaut 20 euros en Bourse. Un matin, quelqu'un en propose 26. À toi, et à tous les autres actionnaires en même temps.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "telephone",
-       "x": 540,
-       "y": 1040,
-       "lignes": [
-        "20 €",
-        "ton action"
-       ]
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "silhouette",
-       "x": 300,
-       "y": 1420,
-       "e": 1.1,
-       "couleur": "bleu",
-       "mallette": true
-      },
-      {
-       "t": "gros",
-       "x": 690,
-       "y": 1000,
-       "txt": "26 €",
-       "taille": 190,
-       "couleur": "blanc",
-       "bloc": "bleu",
-       "au": "26"
-      },
-      {
-       "t": "pilule",
-       "x": 690,
-       "y": 1130,
-       "txt": "SON OFFRE",
-       "fond": "blanc",
-       "couleur": "encre",
-       "taille": 34,
-       "au": "26",
-       "delai": 0.3
-      }
-     ],
-     "impacts": [
-      "26"
-     ],
-     "au": "Un"
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "silhouette",
-       "x": 170,
-       "y": 1250,
-       "e": 0.72,
-       "couleur": "blanc"
-      },
-      {
-       "t": "silhouette",
-       "x": 417,
-       "y": 1250,
-       "e": 0.72,
-       "couleur": "doux"
-      },
-      {
-       "t": "silhouette",
-       "x": 664,
-       "y": 1250,
-       "e": 0.72,
-       "couleur": "pale"
-      },
-      {
-       "t": "silhouette",
-       "x": 911,
-       "y": 1250,
-       "e": 0.72,
-       "couleur": "blanc"
-      },
-      {
-       "t": "pilule",
-       "x": 170,
-       "y": 880,
-       "txt": "26 €",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 40,
-       "delai": 0.25
-      },
-      {
-       "t": "pilule",
-       "x": 417,
-       "y": 880,
-       "txt": "26 €",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 40,
-       "delai": 0.47
-      },
-      {
-       "t": "pilule",
-       "x": 664,
-       "y": 880,
-       "txt": "26 €",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 40,
-       "delai": 0.69
-      },
-      {
-       "t": "pilule",
-       "x": 911,
-       "y": 880,
-       "txt": "26 €",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 40,
-       "delai": 0.91
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1400,
-       "txt": "LA MÊME OFFRE POUR TOUS",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 38,
-       "au": "tous"
-      }
-     ],
-     "au": "toi"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -192,50 +60,8 @@
    "texte": "Ça s'appelle une offre publique d'achat : une OPA. Il ne veut pas ton action. Il veut toute l'entreprise.",
    "vues": [
     {
-     "vue": "opa",
-     "fond": "bleu",
-     "sigle_au": "d'achat",
-     "impacts": [
-      "d'achat"
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "jeton",
-       "x": 540,
-       "y": 760,
-       "taille": 200
-      },
-      {
-       "t": "coche",
-       "x": 660,
-       "y": 660,
-       "ok": false,
-       "au": "pas",
-       "r": 60
-      },
-      {
-       "t": "immeuble",
-       "x": 540,
-       "y": 1500,
-       "e": 0.72,
-       "au": "Il~2"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 940,
-       "txt": "IL VEUT TOUT",
-       "fond": "blanc",
-       "couleur": "encre",
-       "taille": 44,
-       "au": "toute"
-      }
-     ],
-     "au": "Il"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -245,100 +71,8 @@
    "texte": "Pourquoi payer 6 euros de plus que la Bourse ? Parce qu'il faut te donner envie de vendre. Ce bonus, c'est la prime. Ici, 30 %.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 640,
-       "etiquette": "EN BOURSE",
-       "texte": "20 €",
-       "taille": 80,
-       "h": 200
-      },
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 880,
-       "etiquette": "SON OFFRE",
-       "texte": "26 €",
-       "taille": 80,
-       "h": 200,
-       "couleur": "bleu",
-       "au": "6"
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1340,
-       "txt": "+ 6 €",
-       "taille": 190,
-       "couleur": "bleu",
-       "au": "plus"
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "doux",
-     "elements": [
-      {
-       "t": "silhouette",
-       "x": 540,
-       "y": 1150,
-       "e": 1.0,
-       "couleur": "blanc"
-      },
-      {
-       "t": "billet",
-       "x": 540,
-       "y": 1330,
-       "valeur": "26",
-       "e": 1.1
-      },
-      {
-       "t": "titre",
-       "x": 540,
-       "y": 640,
-       "lignes": [
-        "Il faut te donner",
-        "envie de vendre"
-       ],
-       "taille": 80,
-       "couleur": "encre",
-       "accent": 1
-      }
-     ],
-     "au": "Parce"
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 880,
-       "txt": "LA PRIME",
-       "taille": 150,
-       "couleur": "blanc"
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1260,
-       "txt": "+ 30 %",
-       "taille": 260,
-       "couleur": "blanc",
-       "bloc": "bleu",
-       "au": "30"
-      }
-     ],
-     "impacts": [
-      "30"
-     ],
-     "au": "Ce"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -348,95 +82,8 @@
    "texte": "Mais il ne fait pas ce qu'il veut. Il dépose son projet auprès du gendarme de la Bourse, l'Autorité des marchés financiers. Souvent, un expert indépendant doit dire si le prix est équitable.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "document",
-       "x": 160,
-       "y": 620,
-       "titre": "PROJET D’OFFRE",
-       "lignes": [
-        "Prix : 26 € par action",
-        "Pour toutes les actions"
-       ],
-       "l": 760,
-       "h": 440,
-       "jusqu_a": "gendarme"
-      },
-      {
-       "t": "document",
-       "x": 160,
-       "y": 620,
-       "titre": "PROJET D’OFFRE",
-       "lignes": [
-        "Prix : 26 € par action",
-        "Pour toutes les actions"
-       ],
-       "l": 760,
-       "h": 440,
-       "tampon": "DÉPOSÉ",
-       "au": "gendarme",
-       "pop": false
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1200,
-       "txt": "LE GENDARME DE LA BOURSE",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 40,
-       "au": "gendarme"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1300,
-       "txt": "AUTORITÉ DES MARCHÉS FINANCIERS",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 32,
-       "au": "l'Autorité"
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "doux",
-     "elements": [
-      {
-       "t": "silhouette",
-       "x": 540,
-       "y": 1100,
-       "e": 1.0,
-       "couleur": "pale"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 640,
-       "txt": "L’EXPERT INDÉPENDANT",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 34
-      },
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 1200,
-       "etiquette": "SA QUESTION",
-       "texte": "Le prix est-il équitable ?",
-       "au": "prix"
-      },
-      {
-       "t": "pin",
-       "x": 800,
-       "y": 800,
-       "au": "prix"
-      }
-     ],
-     "au": "Souvent"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -446,64 +93,8 @@
    "texte": "Ensuite, l'offre est ouverte quelques semaines. Et là, c'est toi qui décides. Tu peux vendre tes actions à 26 euros. Ou les garder, et rester actionnaire.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 700,
-       "txt": "L’OFFRE EST OUVERTE",
-       "fond": "blanc",
-       "couleur": "encre",
-       "taille": 44
-      },
-      {
-       "t": "barre",
-       "x": 140,
-       "y": 900,
-       "l": 800,
-       "h": 110,
-       "part": 1.0,
-       "txt": "QUELQUES SEMAINES"
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 640,
-       "txt": "C’EST TOI QUI DÉCIDES",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 44
-      },
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 800,
-       "etiquette": "CHOIX 1",
-       "texte": "Vendre à 26 €",
-       "au": "vendre",
-       "h": 200,
-       "taille": 70
-      },
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 1060,
-       "etiquette": "CHOIX 2",
-       "texte": "Garder tes actions",
-       "au": "garder",
-       "h": 200,
-       "taille": 70
-      }
-     ],
-     "au": "toi"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -513,45 +104,8 @@
    "texte": "Sauf dans un cas, où garder n'est plus possible : quand presque tout le monde a vendu. C'est la partie trois.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 680,
-       "txt": "SAUF DANS UN CAS…",
-       "fond": "blanc",
-       "couleur": "encre",
-       "taille": 44
-      },
-      {
-       "t": "barre",
-       "x": 140,
-       "y": 900,
-       "l": 800,
-       "h": 110,
-       "part": 0.93,
-       "txt": "PRESQUE TOUS ONT VENDU",
-       "au": "quand"
-      },
-      {
-       "t": "pin",
-       "x": 950,
-       "y": 800,
-       "au": "quand"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1260,
-       "txt": "PARTIE 3",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 64,
-       "au": "partie"
-      }
-     ]
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -588,5 +142,277 @@
    "titre": "",
    "sous_titre": ""
   }
- ]
+ ],
+ "monde": {
+  "camera": [
+   {
+    "cx": 520,
+    "cy": 1760,
+    "z": 1.15
+   },
+   {
+    "au": "p1:quelqu'un",
+    "cx": 640,
+    "cy": 1900,
+    "z": 0.8,
+    "duree": 1.0
+   },
+   {
+    "au": "p4:Mais",
+    "cx": -960,
+    "cy": 1040,
+    "z": 1.0,
+    "duree": 1.1
+   },
+   {
+    "au": "p5:Ensuite",
+    "cx": 640,
+    "cy": 1900,
+    "z": 0.8,
+    "duree": 1.1
+   }
+  ],
+  "elements": [
+   {
+    "t": "parts",
+    "x": 190,
+    "y": 1600,
+    "cote": 700,
+    "tienne": 36,
+    "tienne_au": "p1:debut",
+    "zones": [
+     {
+      "de": 0,
+      "a": 29,
+      "couleur": "pale",
+      "au": "p5:vendre",
+      "pas": 0.03
+     },
+     {
+      "de": 30,
+      "a": 93,
+      "couleur": "pale",
+      "au": "p6:presque",
+      "pas": 0.012
+     }
+    ]
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1400,
+    "txt": "LES 100 ACTIONS DE L’ENTREPRISE",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 32
+   },
+   {
+    "t": "prix",
+    "x": 330,
+    "y": 1500,
+    "v0": 20,
+    "taille": 54,
+    "prefixe": "Bourse : "
+   },
+   {
+    "t": "silhouette",
+    "x": 1080,
+    "y": 2150,
+    "e": 0.8,
+    "couleur": "bleu",
+    "mallette": true,
+    "au": "p1:quelqu'un"
+   },
+   {
+    "t": "pilule",
+    "x": 1080,
+    "y": 2230,
+    "txt": "L’ACHETEUR",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 34,
+    "au": "p1:quelqu'un"
+   },
+   {
+    "t": "prix",
+    "x": 800,
+    "y": 1500,
+    "v0": 26,
+    "taille": 54,
+    "prefixe": "offre : ",
+    "fond": "bleu",
+    "au": "p1:26"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 2370,
+    "txt": "LE MÊME PRIX POUR TOUS",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p1:tous",
+    "jusqu_a": "p2:Ça"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 2370,
+    "txt": "OFFRE PUBLIQUE D’ACHAT",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 44,
+    "au": "p2:offre",
+    "jusqu_a": "p2:Il"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 2370,
+    "txt": "IL VEUT LES 100 ACTIONS",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 44,
+    "au": "p2:toute",
+    "jusqu_a": "p3:Pourquoi"
+   },
+   {
+    "t": "prix",
+    "x": 565,
+    "y": 2370,
+    "v0": 6,
+    "signe": true,
+    "taille": 70,
+    "prefixe": "prime : ",
+    "au": "p3:prime",
+    "jusqu_a": "p4:Mais"
+   },
+   {
+    "t": "pilule",
+    "x": 565,
+    "y": 2480,
+    "txt": "30 % DE PLUS",
+    "fond": "vert",
+    "couleur": "blanc",
+    "taille": 44,
+    "au": "p3:30",
+    "jusqu_a": "p4:Mais"
+   },
+   {
+    "t": "document",
+    "x": -1340,
+    "y": 600,
+    "l": 620,
+    "h": 330,
+    "titre": "PROJET D’OFFRE",
+    "lignes": [
+     "*26 € par action"
+    ],
+    "tampon": "DÉPOSÉ",
+    "au": "p4:dépose"
+   },
+   {
+    "t": "immeuble",
+    "x": -700,
+    "y": 1500,
+    "e": 0.5,
+    "enseigne": "LE GENDARME DE LA BOURSE",
+    "au": "p4:gendarme"
+   },
+   {
+    "t": "silhouette",
+    "x": -1230,
+    "y": 1500,
+    "e": 0.7,
+    "couleur": "doux",
+    "au": "p4:expert"
+   },
+   {
+    "t": "pilule",
+    "x": -1230,
+    "y": 1575,
+    "txt": "L’EXPERT INDÉPENDANT",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 30,
+    "au": "p4:expert"
+   },
+   {
+    "t": "pilule",
+    "x": -1230,
+    "y": 1090,
+    "txt": "PRIX ÉQUITABLE ?",
+    "fond": "blanc",
+    "couleur": "encre",
+    "taille": 36,
+    "au": "p4:prix"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 2370,
+    "txt": "L’OFFRE EST OUVERTE",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p5:ouverte",
+    "jusqu_a": "p5:Tu"
+   },
+   {
+    "t": "flux",
+    "de": [
+     1080,
+     1850
+    ],
+    "vers_grille": {
+     "x": 190,
+     "y": 1600,
+     "cote": 700
+    },
+    "n": 30,
+    "duree": 1.0,
+    "au": "p5:vendre",
+    "r": 20,
+    "jusqu_a": "p6:Sauf"
+   },
+   {
+    "t": "pilule",
+    "x": 360,
+    "y": 2370,
+    "txt": "VENDRE : 26 €",
+    "fond": "vert",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p5:vendre",
+    "jusqu_a": "p6:Sauf"
+   },
+   {
+    "t": "pilule",
+    "x": 760,
+    "y": 2370,
+    "txt": "OU GARDER",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p5:garder",
+    "jusqu_a": "p6:Sauf"
+   },
+   {
+    "t": "pin",
+    "x": 705,
+    "y": 1785,
+    "au": "p6:garder"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 2370,
+    "txt": "PRESQUE TOUT LE MONDE A VENDU",
+    "fond": "rouge",
+    "couleur": "blanc",
+    "taille": 36,
+    "au": "p6:presque"
+   }
+  ]
+ }
 }
