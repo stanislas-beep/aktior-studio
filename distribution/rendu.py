@@ -50,7 +50,7 @@ def main(argv=None):
         if f.get("Storyboard JSON") and not ("allégée" in f["Storyboard JSON"] and sbf.exists()): sbf.write_text(f["Storyboard JSON"])    # version allégée dans Airtable : le storyboard complet est dans le dépôt
         elif not sbf.exists():
             at.maj(T_VIDEOS, v["id"], {"Statut": "Bloquée QC", "Erreurs": "storyboard introuvable (ni dans Airtable ni dans le dépôt)"}); echecs += 1; continue
-        env = dict(os.environ, **({"STUDIO_CHAINE": "1"} if slug in AVANT_V2 or re.match(r"recit-(0\d|10)-", slug) else {}))      # vidéos produites avant le 30/11/2026 : ancienne chaîne voix, on ne change pas leur voix
+        env = dict(os.environ, **({"STUDIO_CHAINE": "1"} if slug in AVANT_V2 else {}))      # kit de lancement : ancienne chaîne voix. Les 10 récits, refaits le 01/12/2026 (pédagogie visuelle), passent sur la chaîne v2
         r = subprocess.run([sys.executable, "studio.py", str(sbf)], cwd=RACINE / "studio", capture_output=True, text=True, env=env)
         dossier = sortie / slug; mp4 = dossier / f"aktior-{slug}.mp4"
         if r.returncode or not mp4.exists():

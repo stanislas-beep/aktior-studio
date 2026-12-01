@@ -1,10 +1,10 @@
 name: Studio — rendu des vidéos
 # Rend chaque vidéo « Vérifiée » d'Airtable : voix Kyutai (chaîne v2), contrôle par transcription, animation SVG, MP4.
 on:
-  schedule: [{cron: "17 4 * * *"}]          # 05:17 Paris (hiver) chaque nuit
+  schedule: [{cron: "17 4 * * *"}, {cron: "47 6 * * *"}, {cron: "17 11 * * *"}]          # 05:17, 07:47 et 12:17 Paris : GitHub saute parfois un horaire, les suivants rattrapent (arrêt immédiat s'il n'y a rien à rendre)
   workflow_dispatch: {inputs: {video: {description: "slug (vide = toutes)", required: false}}}
 permissions: {contents: write}
-concurrency: {group: studio-rendu, cancel-in-progress: false}
+concurrency: {group: "studio-rendu-${{ inputs.video || 'nuit' }}", cancel-in-progress: false}          # un rendu par vidéo : plusieurs vidéos peuvent être rendues en même temps
 jobs:
   rendu:
     runs-on: ubuntu-latest

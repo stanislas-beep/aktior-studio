@@ -152,7 +152,9 @@ def produire_voix(sb, dossier):
         if p.get("voix_detail"): info["voix_detail"] = p["voix_detail"]
         meta.write_text(json.dumps(info, ensure_ascii=False)); p.update(info); p["wav"] = str(wav)
         rapport.append((p["id"], info["controle"]))
-        if ecart > .12: raise SystemExit(f"Voix du plan {p['id']} non conforme après 3 essais : {hyp}")
+        if ecart > .12:
+            wav.unlink(missing_ok=True); meta.unlink(missing_ok=True)      # une prise refusée ne doit jamais être reprise du cache au rendu suivant
+            raise SystemExit(f"Voix du plan {p['id']} non conforme après 3 essais : {hyp}")
     return rapport
 
 _PAUSES = "silenceremove=stop_periods=-1:stop_duration=0.6:stop_silence=0.45:stop_threshold=-42dB"   # ne raccourcit que les blancs > 0,6 s
@@ -1167,6 +1169,113 @@ def v_compo(tl, p, v, t, t0, q):
     return "".join(_el(el, t, t0, q) for el in v["elements"])
 VUES["compo"] = v_compo
 
+# ---- vue « monde » (pédagogie visuelle, 01/12/2026) : UN décor pour toute la vidéo. Les objets y restent, bougent et changent
+# d'état au mot près ; la caméra se déplace au lieu de couper. Ancres globales « idplan:mot » (ex. « p3:garde »).
+JAUNE = "#F4C430"
+def _qg(tl, a, d=0.0):
+    if a in (None, "debut"): return d
+    pid, mot = a.split(":", 1); p = next(x for x in tl.sb["plans"] if x["id"] == pid); return tl.quand(p, mot, d)
+def _euros(v, signe=False): return ("+" + NN if signe and v > 0 else "") + f"{round(v):,}".replace(",", NN).replace("-", "−" + NN) + NN + "€"
+def _paliers(tl, el, t):
+    """Valeur chiffrée qui change par paliers : renvoie (valeur, instant du dernier palier, sens)."""
+    v = el.get("v0", 0); td = None; sens = 0
+    for e in el.get("valeurs", []):
+        te = _qg(tl, e["au"], e.get("delai", 0))
+        if t >= te: k = ease_io(clamp((t - te) / e.get("duree", .7))); sens = (e["v"] > v) - (e["v"] < v); td = te; v = lerp(v, e["v"], k)
+    return v, td, sens
+def _piece(x, y, r=30):
+    return (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{JAUNE}" stroke="{ENCRE}" stroke-width="{max(2.5, r * .14):.1f}"/>'
+            f'<text x="{x:.1f}" y="{y + r * .36:.1f}" text-anchor="middle" font-family="Geist" font-weight="800" font-size="{r * 1.05:.0f}" fill="{ENCRE}">€</text>')
+def _caisse(cx, sol, ech, txt, coul="#FFFFFF"):
+    return (f'<g transform="translate({cx} {sol}) scale({ech})">{_ombre(0, 0, 200)}<rect x="-170" y="-96" width="340" height="96" rx="12" fill="#FFFFFF" {TR}/>'
+            f'<rect x="-60" y="-58" width="120" height="20" rx="10" fill="{ENCRE}"/><path d="M-150 -96 L-118 -196 H118 L150 -96 Z" fill="{BLEU_DOUX}" {TR}/>'
+            + "".join(f'<rect x="{-96 + c * 52}" y="{-176 + r * 34}" width="36" height="22" rx="6" fill="#FFFFFF" stroke="{ENCRE}" stroke-width="3"/>' for r in range(2) for c in range(4))
+            + f'<rect x="-150" y="-300" width="300" height="92" rx="14" fill="{ENCRE}"/><rect x="-14" y="-212" width="28" height="20" fill="{ENCRE}"/>'
+            f'<text x="0" y="-236" text-anchor="middle" font-family="Geist Mono" font-weight="700" font-size="50" fill="{coul}">{esc(txt)}</text></g>')
+def _four(cx, sol, ech):
+    return (f'<g transform="translate({cx} {sol}) scale({ech})">{_ombre(0, 0, 180)}<rect x="-150" y="-250" width="300" height="250" rx="16" fill="#FFFFFF" {TR}/>'
+            f'<circle cx="-96" cy="-212" r="13" fill="{ENCRE}"/><circle cx="-52" cy="-212" r="13" fill="{ENCRE}"/><rect x="20" y="-222" width="100" height="20" rx="10" fill="{BLEU}"/>'
+            f'<rect x="-116" y="-170" width="232" height="132" rx="12" fill="{BLEU_DOUX}" {TR}/><ellipse cx="-50" cy="-84" rx="44" ry="22" fill="#E9C99A" {TR}/><ellipse cx="46" cy="-84" rx="44" ry="22" fill="#E9C99A" {TR}/>'
+            f'<rect x="-70" y="-188" width="140" height="12" rx="6" fill="{ENCRE}"/></g>')
+def _portefeuille(cx, cy, ech):
+    return (f'<g transform="translate({cx} {cy}) scale({ech})">{_ombre(0, 150, 200)}<rect x="-190" y="-120" width="380" height="250" rx="30" fill="{ENCRE}"/>'
+            f'<path d="M-190 -60 H190" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="5" stroke-dasharray="16 14"/>'
+            f'<rect x="60" y="-30" width="150" height="86" rx="43" fill="#FFFFFF" {TR}/><circle cx="108" cy="13" r="17" fill="{BLEU}"/></g>')
+def _certificat(cx, cy, ech):
+    return (f'<g transform="translate({cx} {cy}) scale({ech})">{_ombre(0, 250, 200)}<rect x="-170" y="-230" width="340" height="460" rx="20" fill="#FFFFFF" {TR}/><rect x="-170" y="-230" width="340" height="18" rx="8" fill="{BLEU}"/>'
+            f'<g transform="translate(0 -40)">{jeton(190, "1")}</g><text x="0" y="150" text-anchor="middle" font-family="Geist Mono" font-weight="700" font-size="40" fill="{ENCRE}">1 ACTION</text>'
+            f'<rect x="-90" y="176" width="180" height="12" rx="6" fill="{BLEU_DOUX}"/></g>')
+def _prix(x, y, txt, taille, fond, coul):
+    l = _larg(txt, taille, .6) + taille * 1.5; h = taille * 1.75
+    return (f'<path d="M{x - l / 2 + h * .45:.0f} {y - h / 2:.0f} H{x + l / 2 - 14:.0f} a14 14 0 0 1 14 14 V{y + h / 2 - 14:.0f} a14 14 0 0 1 -14 14 H{x - l / 2 + h * .45:.0f} L{x - l / 2:.0f} {y:.0f} Z" fill="{fond}" {TR}/>'
+            f'<circle cx="{x - l / 2 + h * .42:.0f}" cy="{y:.0f}" r="{h * .1:.0f}" fill="{ENCRE}"/>'
+            f'<text x="{x + h * .16:.0f}" y="{y + taille * .35:.0f}" text-anchor="middle" font-family="Geist" font-weight="800" font-size="{taille}" fill="{coul}">{esc(txt)}</text>')
+def _cellule(g, i):
+    pas = g["cote"] / 10; r, c = divmod(i, 10); return g["x"] + c * pas + pas / 2, g["y"] + r * pas + pas / 2
+def _el_monde(tl, el, t):
+    q = lambda a, d=0: _qg(tl, a, d)
+    ta = q(el.get("au"), el.get("delai", 0))
+    if t < ta: return ""
+    if el.get("jusqu_a") and t >= q(el["jusqu_a"], el.get("jusqu_delai", 0)): return ""
+    k = el["t"]; x, y, e = el.get("x", 540), el.get("y", 1000), el.get("e", 1.0)
+    s, op = pop(t, ta, .38) if ta > 0 else (1, 1)
+    if k == "caisse":
+        v, td, sens = _paliers(tl, el, t)
+        return scale_at(_caisse(x, y, e, _euros(v)), x, y - 150 * e, s, op)
+    if k == "prix":
+        v, td, sens = _paliers(tl, el, t); flash = td is not None and t - td < 1.3 and sens != 0
+        fond = (ROUGE if sens < 0 else VERT) if flash else _c(el.get("fond"), "blanc")
+        coul = "#FFFFFF" if flash or el.get("fond") in ("bleu", "encre") else ENCRE
+        b = 1 + (.16 * math.sin(clamp((t - td) / .5) * math.pi) if td is not None else 0)
+        return scale_at(_prix(x, y, (el.get("prefixe", "") + _euros(v, el.get("signe", False))), el.get("taille", 56), fond, coul), x, y, s * b, op)
+    if k == "flux":
+        n = el.get("n", 8); duree = el.get("duree", 1.0); vol = el.get("vol", .6); r = el.get("r", 26); out = ""; g = el.get("vers_grille")
+        for i in range(n):
+            ti = ta + duree * i / max(1, n - 1) if n > 1 else ta; kk = clamp((t - ti) / vol)
+            if kk <= 0: continue
+            if g: b = _cellule(g, i)
+            else: b = (el["a"][0] + ((i % 3) - 1) * r * 1.5 * (1 if el.get("pile") else 0), el["a"][1] - (i // 3) * r * .62 * (1 if el.get("pile") else 0))
+            if kk >= 1 and not el.get("reste"): continue
+            px, py = _vol(tuple(el["de"]), b, kk, el.get("arc", 120)); out += _piece(px, py, r)
+        return out
+    if k == "parts":                                     # l'entreprise découpée en 100 actions ; « tienne » : la part du spectateur
+        pas = el["cote"] / 10; kk = clamp((t - ta) / el.get("duree", .9)); out = ""
+        tt = q(el["tienne_au"]) if el.get("tienne_au") else 1e9
+        for i in range(100):
+            if i / 100 > kk: break
+            cx, cy = _cellule(el, i); moi = i == el.get("tienne") and t >= tt
+            out += f'<rect x="{cx - pas / 2 + 4:.0f}" y="{cy - pas / 2 + 4:.0f}" width="{pas - 8:.0f}" height="{pas - 8:.0f}" rx="8" fill="{BLEU if moi else "#FFFFFF"}" stroke="{ENCRE}" stroke-width="3"/>'
+        if t >= tt:
+            cx, cy = _cellule(el, el["tienne"]); kh = (t - tt) % 1.6 / 1.6
+            out += f'<rect x="{cx - pas / 2 - 6 - 14 * kh:.1f}" y="{cy - pas / 2 - 6 - 14 * kh:.1f}" width="{pas + 12 + 28 * kh:.1f}" height="{pas + 12 + 28 * kh:.1f}" rx="14" fill="none" stroke="{BLEU}" stroke-width="5" stroke-opacity="{1 - kh:.2f}"/>'
+        return out
+    if k == "votant":
+        tl_ = q(el["leve_au"], el.get("leve_delai", 0)) if el.get("leve_au") else 1e9; kl = ease_back(clamp((t - tl_) / .45))
+        carte = (f'<g transform="translate({x + 96 * e:.0f} {y - (250 + 150 * kl) * e:.0f}) rotate({-14 + 8 * kl:.1f}) scale({e})"><rect x="-56" y="-78" width="112" height="156" rx="14" fill="{BLEU}" {TR}/>'
+                 f'<path d="M-24 2 l16 18 l32 -40" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g>' if kl > 0 else "")
+        return scale_at(_silhouette(x, y, e, _c(el.get("couleur"), "blanc")) + carte, x, y - 180 * e, s, op)
+    if k == "four": return scale_at(_four(x, y, e), x, y - 130 * e, s, op)
+    if k == "portefeuille": return scale_at(_portefeuille(x, y, e), x, y, s, op)
+    if k == "certificat": return scale_at(_certificat(x, y, e), x, y, s, op)
+    if k == "piece": return scale_at(_piece(x, y, el.get("r", 30)), x, y, s, op)
+    if k == "patronne": return scale_at(patronne(x, t, el.get("bras", 0), y, e), x, y - 200 * e, s, op)
+    return _el(el, t, 0.0, q)
+def _camera_monde(tl, t):
+    cam = tl.sb["monde"]["camera"]; cx, cy, z = cam[0]["cx"], cam[0]["cy"], cam[0].get("z", 1.0); td = 0.0
+    for c in cam[1:]:
+        tc = _qg(tl, c["au"], c.get("delai", -.15))
+        if t >= tc:
+            k = ease_io(clamp((t - tc) / c.get("duree", .9))); cx, cy, z = lerp(cx, c["cx"], k), lerp(cy, c["cy"], k), lerp(z, c.get("z", 1.0), k); td = tc
+    return cx, cy, z * (1 + .03 * clamp((t - td) / 5))      # légère poussée continue entre deux mouvements
+def v_monde(tl, p, v, t, t0, q):
+    cx, cy, z = _camera_monde(tl, t)
+    corps = "".join(_el_monde(tl, el, t) for el in tl.sb["monde"]["elements"])
+    fd = FONDS[v.get("fond", "clair")]      # le décor s'efface sous l'en-tête (logo, sous-titres) : rien ne passe derrière le texte
+    voile = (f'<defs><linearGradient id="vm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{fd}"/><stop offset="1" stop-color="{fd}" stop-opacity="0"/></linearGradient></defs>'
+             f'<rect width="{W}" height="452" fill="{fd}"/><rect y="452" width="{W}" height="70" fill="url(#vm)"/>')
+    return f'<g transform="translate(540 1040) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})">{corps}</g>' + voile + "".join(_el(el, t, t0, q) for el in v.get("elements", []))
+VUES["monde"] = v_monde
+
 def _vue_a(tl, p, t):
     """Vue active d'un plan récit et ses bornes."""
     vs = p["vues"]; debuts = [p["t0"] if i == 0 else tl.quand(p, v["au"], v.get("delai", -.12)) for i, v in enumerate(vs)]
@@ -1177,6 +1286,7 @@ def recit(tl, p, t):
     v, t0, fin = _vue_a(tl, p, t)
     corps = VUES[v["vue"]](tl, p, v, t, t0, lambda a, d=0: tl.quand(p, a, d))
     k = clamp((t - t0) / max(fin - t0, .1)); s = (1 + .055 * k) * lerp(1.05, 1, ease_expo((t - t0) / .22))     # poussée continue + coup de zoom à la coupe
+    if v["vue"] == "monde": s = 1.0                                                                             # décor continu : c'est la caméra du monde qui bouge
     return f'<rect width="{W}" height="{H}" fill="{FONDS[v.get("fond", "clair")]}"/><g transform="translate(540 1060) scale({s:.4f}) translate(-540 -1060)">{corps}</g>'
 def sous_titre_recit(tl, t, fin_t):
     if t >= fin_t - 0.05: return ""
@@ -1252,6 +1362,10 @@ def image(tl, t):
 # ================================================================== audio
 def evenements_sonores(tl):
     pops, tocs = [], []
+    for el in tl.sb.get("monde", {}).get("elements", []):
+        if el["t"] == "flux": pops += [_qg(tl, el.get("au"), el.get("delai", 0)) + i * el.get("duree", 1.0) / 3 for i in range(3)]
+        elif el["t"] == "prix": tocs += [_qg(tl, e["au"], e.get("delai", 0)) for e in el.get("valeurs", [])]
+        elif el.get("au") and el["t"] in ("pilule", "gros", "four", "document"): pops.append(_qg(tl, el["au"], el.get("delai", 0)))
     for p in tl.sb["plans"]:
         if p["gabarit"] == "recit":
             for i, v in enumerate(p["vues"]):
@@ -1311,6 +1425,27 @@ def mixer(tl, sortie):
     w.writeframes((mix * 32767).astype(np.int16).tobytes()); w.close()
 
 # ================================================================== production
+def repetition(sb):
+    """Répétition à blanc avant la voix (30 minutes de calcul) : minutage fictif, toutes les images et tous les sons sont calculés.
+    Une ancre introuvable, un champ mal formé ou un gabarit inconnu arrêtent le rendu ici, avec le plan fautif."""
+    import copy
+    sb = copy.deepcopy(sb)
+    for p in sb["plans"]:
+        if p["gabarit"] == "fin": continue
+        if p["gabarit"] not in GABARITS: raise SystemExit(f"Répétition : gabarit inconnu « {p['gabarit']} » (plan {p.get('id')})")
+        mots = colle(p["texte"]).split(" "); p["dur"] = len(mots) / 3.0 + .4; p["words"] = [{"w": m, "s": round(i / 3.0, 2)} for i, m in enumerate(mots)]
+    try:
+        tl = Timeline(sb); evenements_sonores(tl)
+    except Exception as e: raise SystemExit(f"Répétition : storyboard invalide — {type(e).__name__} : {e}")
+    t = 0.0
+    while t < tl.duree:
+        try: image(tl, t)
+        except Exception as e: raise SystemExit(f"Répétition : plan {tl.plan_a(t).get('id')} à {t:.1f} s — {type(e).__name__} : {e}")
+        t += .2
+    if sb.get("couverture"):
+        try: recit(tl, sb["plans"][0], tl.quand(sb["plans"][0], sb["couverture"].get("au", "debut"), sb["couverture"].get("delai", .9)))
+        except Exception as e: raise SystemExit(f"Répétition : couverture — {type(e).__name__} : {e}")
+
 def produire(chemin, still=None):
     sb = json.loads(pathlib.Path(chemin).read_text())
     nom = pathlib.Path(chemin).stem
@@ -1318,6 +1453,7 @@ def produire(chemin, still=None):
     script = " ".join(p["texte"] for p in sb["plans"] if "texte" in p)
     err, avis = controler(script)
     if err: raise SystemExit("Contrôle des sigles BLOQUANT :\n- " + "\n- ".join(err))
+    repetition(sb)
     rapport_voix = produire_voix(sb, dossier / "voix")
     tl = Timeline(sb)
     if still is not None:

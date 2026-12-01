@@ -23,7 +23,7 @@
   "Porsche SE, communiqué du 26/10/2008 : 42,6 % des actions ordinaires Volkswagen + 31,5 % via des options réglées en numéraire, soit 74,1 % (repris par Risk.net).",
   "Risk.net : cours de 210,52 € fin de semaine précédente, plus haut à 1 005,01 € le 28/10/2008, clôture à 512 € le 29/10/2008 après l'annonce par Porsche de la cession de jusqu'à 5 % des actions.",
   "Reuters, 30/10/2008 : moins de 6 % des actions restaient sur le marché ; NBC/Reuters, 28/10/2008 : capitalisation de 296 Md€ au plus haut, plus que celle d'Exxon Mobil.",
-  "The Times et Forbes, 30/10/2008 : clôture à 471 € le lundi 27/10/2008.",
+  "Bloomberg, 27/10/2008 (repris par la presse le 28/10/2008) : clôture à 520 € le lundi 27/10/2008, soit +147 % sur les 210,85 € du vendredi.",
   "AMF, « La vente à découvert » : perte potentiellement illimitée."
  ],
  "publication": {
@@ -126,7 +126,7 @@
   {
    "id": "p2",
    "gabarit": "recit",
-   "texte": "Le vendredi, l'action vaut 210 euros. Le lundi, elle termine à 471. Le mardi matin, elle touche 1 005 euros.",
+   "texte": "Le vendredi, l'action vaut 210 euros. Le lundi, elle termine à 520. Le mardi matin, elle dépasse les 1 000 euros.",
    "vues": [
     {
      "vue": "compo",
@@ -146,7 +146,7 @@
        "x": 100,
        "y": 880,
        "etiquette": "LUNDI",
-       "texte": "471 €",
+       "texte": "520 €",
        "au": "lundi",
        "h": 200,
        "taille": 84
