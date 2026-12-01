@@ -6,9 +6,14 @@
  "collection": "recit",
  "titre": "Tu touches un dividende : ton action baisse le même jour",
  "voix": {
-  "moteur": "pocket",
-  "locuteur": "estelle",
-  "temperature": 0.7
+  "moteur": "kyutai",
+  "locuteur": "unmute-prod-website/developpeuse-3.wav",
+  "temperature": 0.75,
+  "cfg": 2.0,
+  "post": "claire",
+  "genre": "f",
+  "chaine": 2,
+  "tempo": 1.08
  },
  "couverture": {
   "titre": [
@@ -223,7 +228,7 @@
    {
     "au": "p2:L'une",
     "cx": 645,
-    "cy": 1875,
+    "cy": 1990,
     "z": 1.5,
     "duree": 0.9
    },
@@ -244,7 +249,7 @@
    {
     "au": "p3:Chaque",
     "cx": 685,
-    "cy": 1855,
+    "cy": 1990,
     "z": 1.6,
     "duree": 0.9
    },
@@ -265,14 +270,14 @@
    {
     "au": "p5:boulangerie",
     "cx": 540,
-    "cy": 900,
-    "z": 1.0,
+    "cy": 1450,
+    "z": 0.62,
     "duree": 0.9
    },
    {
     "au": "p5:Et",
     "cx": 705,
-    "cy": 1855,
+    "cy": 1990,
     "z": 1.6,
     "duree": 0.9
    },
@@ -555,8 +560,8 @@
    },
    {
     "t": "prix",
-    "x": 540,
-    "y": 1090,
+    "x": 470,
+    "y": 1050,
     "v0": 100000,
     "taille": 76,
     "au": "p5:valait",

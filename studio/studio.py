@@ -292,7 +292,8 @@ class Timeline:
                 suiv = mots[j + 1] if j + 1 < len(mots) else None
                 unite = suiv is not None and norm(suiv[0]) in ("euros", "euro")
                 ponct = re.fullmatch(r"[:;!?»«,.…]+", w.strip()) is not None
-                if cur and not ponct and norm(w) not in ("euros", "euro") and (lg([(w, s)]) > lim or (unite and lg([(w, s), suiv]) > lim + 1)):
+                suite_nombre = bool(cur) and re.fullmatch(r"\d{3}[.,;:!?…]*", w.strip()) is not None and re.search(r"\d$", cur[-1][0]) is not None   # « 95 000 » ne se coupe jamais
+                if cur and not ponct and not suite_nombre and norm(w) not in ("euros", "euro") and (lg([(w, s)]) > lim or (unite and lg([(w, s), suiv]) > lim + 1)):
                     out.append(cur); cur = []
                 cur.append((w, s))
                 if w[-1] in ".?!:": out.append(cur); cur = []
@@ -1178,7 +1179,7 @@ JAUNE = "#F4C430"
 def _qg(tl, a, d=0.0):
     if a in (None, "debut"): return d
     pid, mot = a.split(":", 1); p = next(x for x in tl.sb["plans"] if x["id"] == pid); return tl.quand(p, mot, d)
-def _euros(v, signe=False): return ("+" + NN if signe and v > 0 else "") + f"{round(v):,}".replace(",", NN).replace("-", "−" + NN) + NN + "€"
+def _euros(v, signe=False): return ("+" + NN if signe and v > 0 else "") + f"{round(v):,}".replace(",", "\u00a0").replace("-", "−" + NN) + "\u00a0€"      # même écriture que les pastilles : « 1 000 € »
 def _paliers(tl, el, t):
     """Valeur chiffrée qui change par paliers : renvoie (valeur, instant du dernier palier, sens)."""
     v = el.get("v0", 0); td = None; sens = 0

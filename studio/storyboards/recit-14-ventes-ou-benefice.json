@@ -25,8 +25,8 @@
   "delai": 0.9
  },
  "sources": [
-  "Exemple fictif (boulangerie : 200 000 € de ventes ; 60 000 € de matières, 80 000 € de salaires, 40 000 € de loyer, énergie et impôts ; bénéfice 20 000 €) : aucun chiffre réel. Calculs : 60 000 + 80 000 + 40 000 = 180 000 ; 200 000 − 180 000 = 20 000 ; 20 000 / 200 000 = 10 %. À l'image, la « boutique B » (mêmes ventes, marge de 1 %, soit 2 000 €) est également fictive.",
-  "Insee, définitions : « Chiffre d'affaires » (montant des ventes de biens et services sur la période).",
+  "Exemple fictif (boulangerie : 200 000 € de ventes ; 70 000 € de matières, 80 000 € de salaires, 30 000 € de loyer, énergie et impôts ; bénéfice 20 000 € ; mêmes chiffres que la vidéo ent-s1-e1) : aucun chiffre réel. Calculs : 70 000 + 80 000 + 30 000 = 180 000 ; 200 000 − 180 000 = 20 000 ; 20 000 / 200 000 = 10 %. À l'image, la « boutique B » (mêmes ventes, marge de 1 %, soit 2 000 €) est également fictive.",
+  "Insee, définitions : « Chiffre d'affaires » (montant hors taxes des ventes de biens et services sur la période ; insee.fr/fr/metadonnees/definition/c1703).",
   "Marge nette = résultat net / chiffre d'affaires (Vernimmen, lexique ; La finance pour tous, « Lire un compte de résultat »). Le bénéfice de l'exemple est un résultat net (impôts déduits)."
  ],
  "publication": {
@@ -56,7 +56,7 @@
   {
    "id": "p2",
    "gabarit": "recit",
-   "texte": "200 000 euros, c'est ce que les clients ont payé. Ça s'appelle le chiffre d'affaires. Mais avant de garder un euro, la boulangère doit tout payer.",
+   "texte": "200 000 euros, c'est le total de ses ventes, hors TVA. Ça s'appelle le chiffre d'affaires. Mais avant de garder un euro, la boulangère doit tout payer.",
    "vues": [
     {
      "vue": "monde",
@@ -67,7 +67,7 @@
   {
    "id": "p3",
    "gabarit": "recit",
-   "texte": "La farine et le beurre : 60 000 euros. Les salaires : 80 000 euros. Le loyer, l'électricité, les impôts : 40 000 euros.",
+   "texte": "La farine et le beurre : 70 000 euros. Les salaires : 80 000 euros. Le loyer, l'électricité, les impôts : 30 000 euros.",
    "vues": [
     {
      "vue": "monde",
@@ -240,11 +240,11 @@
      },
      {
       "au": "p3:farine",
-      "v": 140000
+      "v": 130000
      },
      {
       "au": "p3:salaires",
-      "v": 60000
+      "v": 50000
      },
      {
       "au": "p3:loyer",
@@ -277,10 +277,10 @@
      1260
     ],
     "a": [
-     200,
+     185,
      1830
     ],
-    "n": 6,
+    "n": 7,
     "duree": 0.7,
     "vol": 0.6,
     "arc": 120,
@@ -288,22 +288,22 @@
    },
    {
     "t": "prix",
-    "x": 200,
+    "x": 185,
     "y": 1790,
-    "v0": 60000,
-    "taille": 34,
+    "v0": 70000,
+    "taille": 40,
     "au": "p3:farine",
     "delai": 0.5,
     "prefixe": "− "
    },
    {
     "t": "pilule",
-    "x": 200,
+    "x": 185,
     "y": 1880,
     "txt": "FARINE, BEURRE",
     "fond": "blanc",
     "couleur": "encre",
-    "taille": 27,
+    "taille": 32,
     "au": "p3:farine",
     "delai": 0.5
    },
@@ -328,7 +328,7 @@
     "x": 540,
     "y": 1790,
     "v0": 80000,
-    "taille": 34,
+    "taille": 40,
     "au": "p3:salaires",
     "delai": 0.5,
     "prefixe": "− "
@@ -340,7 +340,7 @@
     "txt": "SALAIRES",
     "fond": "blanc",
     "couleur": "encre",
-    "taille": 27,
+    "taille": 32,
     "au": "p3:salaires",
     "delai": 0.5
    },
@@ -351,10 +351,10 @@
      1260
     ],
     "a": [
-     880,
+     895,
      1830
     ],
-    "n": 4,
+    "n": 3,
     "duree": 0.7,
     "vol": 0.6,
     "arc": 120,
@@ -362,22 +362,22 @@
    },
    {
     "t": "prix",
-    "x": 880,
+    "x": 895,
     "y": 1790,
-    "v0": 40000,
-    "taille": 34,
+    "v0": 30000,
+    "taille": 40,
     "au": "p3:loyer",
     "delai": 0.5,
     "prefixe": "− "
    },
    {
     "t": "pilule",
-    "x": 880,
+    "x": 895,
     "y": 1880,
     "txt": "LOYER, ÉLEC., IMPÔTS",
     "fond": "blanc",
     "couleur": "encre",
-    "taille": 27,
+    "taille": 32,
     "au": "p3:loyer",
     "delai": 0.5
    },
