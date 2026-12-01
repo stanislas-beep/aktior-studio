@@ -6,9 +6,14 @@
  "collection": "recit",
  "titre": "« Cette entreprise vaut 2 milliards » : personne ne les a comptés",
  "voix": {
-  "moteur": "pocket",
-  "locuteur": "estelle",
-  "temperature": 0.7
+  "moteur": "kyutai",
+  "locuteur": "unmute-prod-website/developpeuse-3.wav",
+  "temperature": 0.75,
+  "cfg": 2.0,
+  "post": "claire",
+  "genre": "f",
+  "chaine": 2,
+  "tempo": 1.08
  },
  "couverture": {
   "titre": [
@@ -20,8 +25,9 @@
   "delai": 0.9
  },
  "sources": [
-  "Exemple fictif (boulangerie de 100 actions à 1 000 €, 2 milliards) : aucun chiffre réel.",
-  "AMF, lexique, « Capitalisation boursière » : valeur de marché d'une société, égale au nombre d'actions multiplié par le cours."
+  "Exemple fictif (boulangerie découpée en 100 actions ; dernières ventes à 1 000, 1 100 puis 900 € ; 8 000 € en caisse ; emprunt de 30 000 €) : aucun chiffre réel. Même boulangerie que dans les autres vidéos.",
+  "AMF, lexique, « Capitalisation boursière » : nombre d'actions multiplié par le cours de Bourse.",
+  "La capitalisation ne tient compte ni de la trésorerie ni des dettes : c'est la valeur d'entreprise qui les intègre (Vernimmen, lexique : valeur d'entreprise = capitalisation + endettement net)."
  ],
  "publication": {
   "accroche": "« Cette entreprise vaut 2 milliards en Bourse. » Personne n'a compté ces milliards : c'est une multiplication. Et elle change à chaque vente.",
@@ -42,451 +48,52 @@
    "texte": "Dans le journal, tu lis : cette entreprise vaut 2 milliards d'euros en Bourse. Mais qui a compté ces milliards ? Personne.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "document",
-       "x": 160,
-       "y": 660,
-       "titre": "LE JOURNAL",
-       "lignes": [
-        "Cette entreprise vaut",
-        "*2 milliards d’euros",
-        "en Bourse."
-       ],
-       "l": 760,
-       "h": 480
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "pieces",
-       "x": 280,
-       "y": 1150,
-       "n": 5,
-       "e": 1.3
-      },
-      {
-       "t": "pieces",
-       "x": 540,
-       "y": 1150,
-       "n": 8,
-       "e": 1.3
-      },
-      {
-       "t": "pieces",
-       "x": 800,
-       "y": 1150,
-       "n": 6,
-       "e": 1.3
-      },
-      {
-       "t": "pin",
-       "x": 540,
-       "y": 700,
-       "delai": 0.2
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1420,
-       "txt": "PERSONNE",
-       "taille": 150,
-       "couleur": "blanc",
-       "bloc": "bleu",
-       "au": "Personne"
-      }
-     ],
-     "impacts": [
-      "Personne"
-     ],
-     "au": "Mais"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
   {
    "id": "p2",
    "gabarit": "recit",
-   "texte": "C'est une simple multiplication. Le nombre d'actions, multiplié par le prix d'une seule.",
+   "texte": "Pour comprendre, reprends la boulangerie. Elle est découpée en 100 actions.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "jeton",
-       "x": 340,
-       "y": 760,
-       "taille": 150
-      },
-      {
-       "t": "jeton",
-       "x": 540,
-       "y": 760,
-       "taille": 150
-      },
-      {
-       "t": "jeton",
-       "x": 740,
-       "y": 760,
-       "taille": 150
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 900,
-       "txt": "LE NOMBRE D’ACTIONS",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 34,
-       "au": "nombre"
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1090,
-       "txt": "×",
-       "taille": 170,
-       "couleur": "bleu",
-       "au": "multiplié"
-      },
-      {
-       "t": "billet",
-       "x": 540,
-       "y": 1230,
-       "e": 1.2,
-       "au": "prix"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1380,
-       "txt": "LE PRIX D’UNE SEULE",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 34,
-       "au": "prix"
-      }
-     ]
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
   {
    "id": "p3",
    "gabarit": "recit",
-   "texte": "Prends une boulangerie découpée en 100 actions. La dernière s'est vendue 1 000 euros. Donc la boulangerie vaut 100 000 euros.",
+   "texte": "Hier, une de ces actions s'est vendue 1 000 euros. Alors on fait une multiplication : 100 actions, à 1 000 euros chacune. La boulangerie vaut 100 000 euros.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "doux",
-     "elements": [
-      {
-       "t": "boutique",
-       "x": 540,
-       "y": 1250,
-       "e": 1.2
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "grille100",
-       "x": 190,
-       "y": 620,
-       "cote": 700
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1410,
-       "txt": "100 ACTIONS",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 50,
-       "delai": 0.5
-      }
-     ],
-     "au": "découpée"
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "grille100",
-       "x": 190,
-       "y": 620,
-       "cote": 700,
-       "surligne": 1,
-       "anime": false
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1410,
-       "txt": "LA DERNIÈRE VENDUE : 1 000 €",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 38
-      }
-     ],
-     "au": "La"
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "titre",
-       "x": 540,
-       "y": 780,
-       "lignes": [
-        "100 × 1 000 €"
-       ],
-       "taille": 110,
-       "couleur": "blanc",
-       "accent": -1
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1180,
-       "txt": "100 000 €",
-       "taille": 190,
-       "couleur": "blanc",
-       "bloc": "bleu",
-       "au": "vaut"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1340,
-       "txt": "LA BOULANGERIE ENTIÈRE",
-       "fond": "blanc",
-       "couleur": "encre",
-       "taille": 34,
-       "au": "vaut",
-       "delai": 0.3
-      }
-     ],
-     "impacts": [
-      "vaut"
-     ],
-     "au": "Donc"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
   {
    "id": "p4",
    "gabarit": "recit",
-   "texte": "Demain, une seule action se vend 1 100 euros. D'un coup, toute la boulangerie vaut 110 000 euros. Sans un pain vendu en plus. Et si elle tombe à 900 euros, la boulangerie ne vaut plus que 90 000 euros. En une seule vente.",
+   "texte": "Demain, une seule action se vend 1 100 euros. D'un coup, toute la boulangerie vaut 110 000 euros. Sans un pain vendu en plus. Et si la suivante part à 900 euros, la boulangerie ne vaut plus que 90 000 euros. En une seule vente.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "jeton",
-       "x": 540,
-       "y": 820,
-       "taille": 220
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1230,
-       "txt": "1 100 €",
-       "taille": 200,
-       "couleur": "bleu",
-       "au": "1"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1360,
-       "txt": "UNE SEULE ACTION VENDUE",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 34,
-       "au": "1",
-       "delai": 0.3
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "boutique",
-       "x": 540,
-       "y": 1480,
-       "e": 0.8
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 860,
-       "txt": "110 000 €",
-       "taille": 180,
-       "couleur": "blanc",
-       "bloc": "bleu",
-       "au": "vaut"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1000,
-       "txt": "SANS UN PAIN DE PLUS",
-       "fond": "blanc",
-       "couleur": "encre",
-       "taille": 40,
-       "au": "Sans"
-      }
-     ],
-     "impacts": [
-      "vaut"
-     ],
-     "au": "D'un"
-    },
-    {
-     "vue": "compo",
-     "fond": "doux",
-     "elements": [
-      {
-       "t": "jeton",
-       "x": 540,
-       "y": 820,
-       "taille": 220
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1230,
-       "txt": "900 €",
-       "taille": 200,
-       "couleur": "rouge",
-       "au": "900"
-      }
-     ],
-     "au": "Et"
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "boutique",
-       "x": 540,
-       "y": 1480,
-       "e": 0.8
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 860,
-       "txt": "90 000 €",
-       "taille": 180,
-       "couleur": "blanc",
-       "bloc": "rouge",
-       "au": "90"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1000,
-       "txt": "EN UNE SEULE VENTE",
-       "fond": "blanc",
-       "couleur": "encre",
-       "taille": 40,
-       "au": "vente"
-      }
-     ],
-     "impacts": [
-      "90"
-     ],
-     "au": "ne"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
   {
    "id": "p5",
    "gabarit": "recit",
-   "texte": "Ce chiffre a un nom : la capitalisation boursière. Ce n'est pas l'argent en caisse. Il oublie les dettes. Et il change à chaque échange.",
+   "texte": "Ce chiffre a un nom : la capitalisation boursière. Ce n'est pas l'argent dans la caisse. Et il oublie les dettes.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "bleu",
-     "elements": [
-      {
-       "t": "titre",
-       "x": 540,
-       "y": 900,
-       "lignes": [
-        "la capitalisation",
-        "boursière"
-       ],
-       "taille": 110,
-       "couleur": "blanc",
-       "accent": -1,
-       "au": "nom",
-       "delai": 0.15
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 700,
-       "txt": "CE CHIFFRE A UN NOM",
-       "fond": "blanc",
-       "couleur": "bleu",
-       "taille": 40
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 640,
-       "etiquette": "CE N’EST PAS",
-       "texte": "l’argent en caisse",
-       "coche": false,
-       "h": 190,
-       "taille": 60
-      },
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 880,
-       "etiquette": "IL OUBLIE",
-       "texte": "les dettes",
-       "au": "oublie",
-       "h": 190,
-       "taille": 60
-      },
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 1120,
-       "etiquette": "IL CHANGE",
-       "texte": "à chaque échange",
-       "au": "change",
-       "h": 190,
-       "taille": 60
-      }
-     ],
-     "au": "Ce~2"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -496,144 +103,8 @@
    "texte": "C'est un prix. Pas forcément une valeur. Certaines entreprises valent plus que leur prix en Bourse. D'autres, beaucoup moins. Les investisseurs passent leur vie à chercher la différence.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 860,
-       "txt": "UN PRIX",
-       "taille": 180,
-       "couleur": "blanc"
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1160,
-       "txt": "≠ UNE VALEUR",
-       "taille": 130,
-       "couleur": "blanc",
-       "bloc": "bleu",
-       "au": "Pas"
-      }
-     ],
-     "impacts": [
-      "Pas"
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "pilule",
-       "x": 250,
-       "y": 640,
-       "txt": "PRIX",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 34
-      },
-      {
-       "t": "barre",
-       "x": 140,
-       "y": 700,
-       "l": 800,
-       "h": 90,
-       "part": 0.5,
-       "couleur": "encre"
-      },
-      {
-       "t": "pilule",
-       "x": 250,
-       "y": 850,
-       "txt": "VALEUR",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 34
-      },
-      {
-       "t": "barre",
-       "x": 140,
-       "y": 910,
-       "l": 800,
-       "h": 90,
-       "part": 0.85
-      },
-      {
-       "t": "pilule",
-       "x": 250,
-       "y": 1100,
-       "txt": "PRIX",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 34,
-       "au": "D'autres"
-      },
-      {
-       "t": "barre",
-       "x": 140,
-       "y": 1160,
-       "l": 800,
-       "h": 90,
-       "part": 0.85,
-       "couleur": "encre",
-       "au": "D'autres"
-      },
-      {
-       "t": "pilule",
-       "x": 250,
-       "y": 1310,
-       "txt": "VALEUR",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 34,
-       "au": "D'autres"
-      },
-      {
-       "t": "barre",
-       "x": 140,
-       "y": 1370,
-       "l": 800,
-       "h": 90,
-       "part": 0.4,
-       "au": "D'autres"
-      }
-     ],
-     "au": "Certaines"
-    },
-    {
-     "vue": "compo",
-     "fond": "doux",
-     "elements": [
-      {
-       "t": "silhouette",
-       "x": 540,
-       "y": 1380,
-       "e": 1.0,
-       "couleur": "pale"
-      },
-      {
-       "t": "pin",
-       "x": 760,
-       "y": 1000,
-       "delai": 0.3
-      },
-      {
-       "t": "titre",
-       "x": 540,
-       "y": 700,
-       "lignes": [
-        "Chercher",
-        "la différence"
-       ],
-       "taille": 110,
-       "couleur": "encre",
-       "accent": 1
-      }
-     ],
-     "au": "Les"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -669,5 +140,398 @@
    "titre": "",
    "sous_titre": ""
   }
- ]
+ ],
+ "monde": {
+  "camera": [
+   {
+    "cx": 2040,
+    "cy": 1040,
+    "z": 1.0
+   },
+   {
+    "au": "p2:Pour",
+    "cx": 600,
+    "cy": 1440,
+    "z": 0.68,
+    "duree": 1.2
+   },
+   {
+    "au": "p3:Hier",
+    "cx": 700,
+    "cy": 1880,
+    "z": 0.8,
+    "duree": 1.0
+   },
+   {
+    "au": "p3:Alors",
+    "cx": 600,
+    "cy": 1440,
+    "z": 0.68,
+    "duree": 1.0
+   },
+   {
+    "au": "p4:Demain",
+    "cx": 700,
+    "cy": 1880,
+    "z": 0.8,
+    "duree": 1.0
+   },
+   {
+    "au": "p4:D'un",
+    "cx": 600,
+    "cy": 1440,
+    "z": 0.68,
+    "duree": 1.0
+   },
+   {
+    "au": "p4:Et",
+    "cx": 700,
+    "cy": 1880,
+    "z": 0.8,
+    "duree": 1.0
+   },
+   {
+    "au": "p4:boulangerie~2",
+    "cx": 600,
+    "cy": 1440,
+    "z": 0.68,
+    "duree": 1.0
+   },
+   {
+    "au": "p5:Ce",
+    "cx": 540,
+    "cy": 960,
+    "z": 1.0,
+    "duree": 1.0
+   },
+   {
+    "au": "p5:caisse",
+    "cx": 250,
+    "cy": 1400,
+    "z": 1.3,
+    "duree": 1.0
+   },
+   {
+    "au": "p5:Et",
+    "cx": 540,
+    "cy": 1350,
+    "z": 1.0,
+    "duree": 1.0
+   },
+   {
+    "au": "p6:C'est",
+    "cx": 540,
+    "cy": 960,
+    "z": 1.0,
+    "duree": 1.0
+   }
+  ],
+  "elements": [
+   {
+    "t": "document",
+    "x": 1660,
+    "y": 640,
+    "l": 760,
+    "h": 480,
+    "titre": "LE JOURNAL",
+    "lignes": [
+     "Cette entreprise vaut",
+     "*2 milliards d’euros",
+     "en Bourse."
+    ]
+   },
+   {
+    "t": "pieces",
+    "x": 1800,
+    "y": 1420,
+    "n": 5,
+    "e": 1.2,
+    "au": "p1:qui"
+   },
+   {
+    "t": "pieces",
+    "x": 2040,
+    "y": 1420,
+    "n": 8,
+    "e": 1.2,
+    "au": "p1:qui",
+    "delai": 0.12
+   },
+   {
+    "t": "pieces",
+    "x": 2280,
+    "y": 1420,
+    "n": 6,
+    "e": 1.2,
+    "au": "p1:qui",
+    "delai": 0.24
+   },
+   {
+    "t": "pin",
+    "x": 2040,
+    "y": 1190,
+    "au": "p1:compté"
+   },
+   {
+    "t": "gros",
+    "x": 2040,
+    "y": 1640,
+    "txt": "PERSONNE",
+    "taille": 150,
+    "couleur": "blanc",
+    "bloc": "bleu",
+    "au": "p1:Personne"
+   },
+   {
+    "t": "boutique",
+    "x": 540,
+    "y": 1000,
+    "e": 1.15
+   },
+   {
+    "t": "caisse",
+    "x": 250,
+    "y": 1520,
+    "e": 1.0,
+    "v0": 8000
+   },
+   {
+    "t": "parts",
+    "x": 190,
+    "y": 1600,
+    "cote": 700,
+    "au": "p2:découpée"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 2370,
+    "txt": "100 ACTIONS",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 70,
+    "au": "p2:100",
+    "jusqu_a": "p3:Hier"
+   },
+   {
+    "t": "silhouette",
+    "x": 1080,
+    "y": 2150,
+    "e": 0.8,
+    "couleur": "doux",
+    "au": "p3:Hier"
+   },
+   {
+    "t": "pilule",
+    "x": 1080,
+    "y": 2230,
+    "txt": "UN ACHETEUR",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 34,
+    "au": "p3:Hier"
+   },
+   {
+    "t": "jeton",
+    "x": 645,
+    "y": 1845,
+    "taille": 64,
+    "au": "p3:vendue",
+    "vol": {
+     "a": [
+      1080,
+      1830
+     ],
+     "au": "p3:vendue",
+     "duree": 0.9,
+     "arc": 160
+    },
+    "jusqu_a": "p4:Demain"
+   },
+   {
+    "t": "billet",
+    "x": 1080,
+    "y": 1900,
+    "e": 0.6,
+    "valeur": "1000",
+    "au": "p3:vendue",
+    "delai": 0.5,
+    "vol": {
+     "a": [
+      645,
+      1845
+     ],
+     "au": "p3:vendue",
+     "delai": 0.5,
+     "duree": 0.9,
+     "arc": -120,
+     "disparait": true
+    }
+   },
+   {
+    "t": "jeton",
+    "x": 715,
+    "y": 1845,
+    "taille": 64,
+    "au": "p4:se",
+    "vol": {
+     "a": [
+      1080,
+      1830
+     ],
+     "au": "p4:se",
+     "duree": 0.9,
+     "arc": 160
+    },
+    "jusqu_a": "p4:Et"
+   },
+   {
+    "t": "jeton",
+    "x": 785,
+    "y": 1845,
+    "taille": 64,
+    "au": "p4:part",
+    "vol": {
+     "a": [
+      1080,
+      1830
+     ],
+     "au": "p4:part",
+     "duree": 0.9,
+     "arc": 160
+    }
+   },
+   {
+    "t": "prix",
+    "x": 1080,
+    "y": 1640,
+    "v0": 1000,
+    "taille": 60,
+    "au": "p3:1",
+    "valeurs": [
+     {
+      "au": "p4:1",
+      "v": 1100
+     },
+     {
+      "au": "p4:900",
+      "v": 900
+     }
+    ]
+   },
+   {
+    "t": "pilule",
+    "x": 740,
+    "y": 1400,
+    "txt": "100 × 1 000 €",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 56,
+    "au": "p3:multiplication",
+    "jusqu_a": "p4:Demain"
+   },
+   {
+    "t": "prix",
+    "x": 540,
+    "y": 1095,
+    "v0": 100000,
+    "taille": 84,
+    "au": "p3:vaut",
+    "valeurs": [
+     {
+      "au": "p4:110",
+      "v": 110000
+     },
+     {
+      "au": "p4:90",
+      "v": 90000
+     }
+    ]
+   },
+   {
+    "t": "pilule",
+    "x": 760,
+    "y": 1260,
+    "txt": "CAPITALISATION BOURSIÈRE",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 30,
+    "au": "p5:capitalisation",
+    "jusqu_a": "p5:caisse"
+   },
+   {
+    "t": "coche",
+    "x": 440,
+    "y": 1260,
+    "ok": false,
+    "au": "p5:caisse",
+    "delai": 0.5,
+    "jusqu_a": "p6:C'est"
+   },
+   {
+    "t": "document",
+    "x": 520,
+    "y": 1220,
+    "l": 520,
+    "h": 320,
+    "titre": "EMPRUNT",
+    "lignes": [
+     "À rembourser :",
+     "*30 000 €"
+    ],
+    "au": "p5:dettes",
+    "delai": -0.3,
+    "jusqu_a": "p6:C'est"
+   },
+   {
+    "t": "coche",
+    "x": 1030,
+    "y": 1230,
+    "ok": false,
+    "au": "p5:dettes",
+    "delai": 0.3,
+    "jusqu_a": "p6:C'est"
+   },
+   {
+    "t": "pilule",
+    "x": 780,
+    "y": 1250,
+    "txt": "UN PRIX",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 44,
+    "au": "p6:prix"
+   },
+   {
+    "t": "pilule",
+    "x": 780,
+    "y": 1350,
+    "txt": "SA VRAIE VALEUR ?",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 36,
+    "au": "p6:valeur"
+   },
+   {
+    "t": "pilule",
+    "x": 660,
+    "y": 1455,
+    "txt": "PLUS ?",
+    "fond": "vert",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p6:plus"
+   },
+   {
+    "t": "pilule",
+    "x": 900,
+    "y": 1455,
+    "txt": "MOINS ?",
+    "fond": "rouge",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p6:moins"
+   }
+  ]
+ }
 }
