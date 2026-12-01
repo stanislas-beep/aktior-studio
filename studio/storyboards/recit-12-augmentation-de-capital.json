@@ -1,0 +1,609 @@
+{
+ "format": "recit",
+ "respiration": 0.45,
+ "serie": "RÉCIT",
+ "episode": 12,
+ "collection": "recit",
+ "titre": "La boulangerie crée 25 actions : ta part rétrécit",
+ "voix": {
+  "moteur": "kyutai",
+  "locuteur": "unmute-prod-website/developpeuse-3.wav",
+  "temperature": 0.75,
+  "cfg": 2.0,
+  "post": "claire",
+  "genre": "f",
+  "chaine": 2,
+  "tempo": 1.08
+ },
+ "couverture": {
+  "titre": [
+   "ELLE CRÉE 25 ACTIONS",
+   "TA PART RÉTRÉCIT ?"
+  ],
+  "promesse": "LA DILUTION, EN VRAI",
+  "au": "debut",
+  "delai": 0.9
+ },
+ "sources": [
+  "Exemple fictif (boulangerie de 100 000 €, 100 actions de 1 000 € ; 25 actions nouvelles vendues 1 000 € ; 8 000 € en caisse) : aucun chiffre réel. Calculs : 100 000 + 25 000 = 125 000 € ; 125 000 / 125 = 1 000 € ; 1 / 125 = 0,8 %.",
+  "AMF, Épargne Info Service, « Les augmentations de capital » : émission d'actions nouvelles pour lever des fonds ; l'actionnaire qui ne participe pas voit sa part du capital diminuer (dilution).",
+  "Code de commerce, art. L. 225-129 (décision de l'assemblée générale extraordinaire) et L. 225-132 (droit préférentiel de souscription). Simplification assumée : le droit préférentiel de souscription des actionnaires existants n'est pas évoqué ; l'effet sur la valeur dépend du prix d'émission (dit au plan 6)."
+ ],
+ "publication": {
+  "accroche": "Ta boulangerie crée 25 nouvelles actions. Ta part passe de 1 % à 0,8 %. As-tu perdu de l'argent ? Pas forcément : voilà ce qu'est une augmentation de capital.",
+  "lien": "https://www.aktior.com/apprendre",
+  "mots_cles": [
+   "augmentation de capital",
+   "dilution",
+   "action",
+   "actionnaire",
+   "Bourse"
+  ],
+  "couverture_t": 1.2
+ },
+ "plans": [
+  {
+   "id": "p1",
+   "gabarit": "recit",
+   "texte": "La boulangerie veut ouvrir une deuxième boutique. Il lui faut 25 000 euros. Elle ne va pas à la banque : elle crée de nouvelles actions.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "gabarit": "recit",
+   "texte": "Aujourd'hui, elle est découpée en 100 actions. Une est à toi : tu possèdes 1 % de la boulangerie.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "gabarit": "recit",
+   "texte": "Elle en crée 25 de plus, et les vend 1 000 euros chacune à de nouveaux actionnaires. 25 000 euros entrent dans la caisse.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "gabarit": "recit",
+   "texte": "Maintenant, il y a 125 actions. Tu en as toujours une. Mais ta part est passée de 1 % à 0,8 %. C'est la dilution.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "gabarit": "recit",
+   "texte": "Tu as perdu de l'argent ? Pas forcément. La boulangerie vaut 25 000 euros de plus : ton action vaut toujours 1 000 euros.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "gabarit": "recit",
+   "texte": "Tout dépend de ce que rapportera la deuxième boutique. Et du prix auquel les nouvelles actions sont vendues. C'est ça, une augmentation de capital.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "gabarit": "recit",
+   "texte": "Envoie cette vidéo à celui qui a peur du mot dilution. Et abonne-toi pour la suite.",
+   "vues": [
+    {
+     "vue": "envoie",
+     "fond": "clair",
+     "envoi_au": "peur",
+     "lignes": [
+      "Une part plus petite",
+      "d’un gâteau",
+      "plus gros."
+     ],
+     "vignette": "0,8 %"
+    },
+    {
+     "vue": "abonne",
+     "fond": "nuit",
+     "suite": "À SUIVRE : EMPRUNTER À LA BANQUE",
+     "bascule": 0.55,
+     "au": "Et"
+    }
+   ]
+  },
+  {
+   "id": "fin",
+   "gabarit": "fin",
+   "duree": 1.0,
+   "titre": "",
+   "sous_titre": ""
+  }
+ ],
+ "monde": {
+  "camera": [
+   {
+    "cx": 900,
+    "cy": 1090,
+    "z": 0.68
+   },
+   {
+    "au": "p2:Aujourd'hui",
+    "cx": 600,
+    "cy": 1440,
+    "z": 0.68,
+    "duree": 1.1
+   },
+   {
+    "au": "p3:Elle",
+    "cx": 760,
+    "cy": 1720,
+    "z": 0.6,
+    "duree": 1.0
+   },
+   {
+    "au": "p5:Tu",
+    "cx": 760,
+    "cy": 1380,
+    "z": 0.62,
+    "duree": 1.0
+   },
+   {
+    "au": "p6:Tout",
+    "cx": 900,
+    "cy": 1090,
+    "z": 0.68,
+    "duree": 1.1
+   }
+  ],
+  "elements": [
+   {
+    "t": "boutique",
+    "x": 540,
+    "y": 1000,
+    "e": 1.15
+   },
+   {
+    "t": "boutique",
+    "x": 1330,
+    "y": 1000,
+    "e": 0.8,
+    "enseigne": "BOUTIQUE N° 2",
+    "opacite": 0.3,
+    "au": "p1:deuxième",
+    "jusqu_a": "p6:deuxième"
+   },
+   {
+    "t": "pin",
+    "x": 1330,
+    "y": 520,
+    "au": "p1:deuxième",
+    "jusqu_a": "p2:Aujourd'hui"
+   },
+   {
+    "t": "boutique",
+    "x": 1330,
+    "y": 1000,
+    "e": 0.8,
+    "enseigne": "BOUTIQUE N° 2",
+    "au": "p6:deuxième"
+   },
+   {
+    "t": "pin",
+    "x": 1330,
+    "y": 520,
+    "au": "p6:rapportera"
+   },
+   {
+    "t": "pilule",
+    "x": 1330,
+    "y": 1090,
+    "txt": "IL FAUT 25 000 €",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p1:faut",
+    "jusqu_a": "p2:Aujourd'hui"
+   },
+   {
+    "t": "caisse",
+    "x": 250,
+    "y": 1520,
+    "v0": 8000,
+    "valeurs": [
+     {
+      "au": "p3:entrent",
+      "v": 33000,
+      "duree": 1.6
+     }
+    ]
+   },
+   {
+    "t": "parts",
+    "x": 190,
+    "y": 1600,
+    "cote": 700,
+    "au": "p2:découpée",
+    "tienne": 36,
+    "tienne_au": "p2:Une"
+   },
+   {
+    "t": "prix",
+    "x": 540,
+    "y": 1095,
+    "v0": 100000,
+    "taille": 84,
+    "au": "p2:Aujourd'hui",
+    "valeurs": [
+     {
+      "au": "p3:entrent",
+      "delai": 1.2,
+      "v": 125000
+     }
+    ]
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 2370,
+    "txt": "100 ACTIONS",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 70,
+    "au": "p2:100",
+    "jusqu_a": "p4:Maintenant"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 2490,
+    "txt": "TA PART : 1 %",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 64,
+    "au": "p2:possèdes",
+    "jusqu_a": "p4:passée"
+   },
+   {
+    "t": "jeton",
+    "x": 990,
+    "y": 1635,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.0
+   },
+   {
+    "t": "jeton",
+    "x": 1060,
+    "y": 1635,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.04
+   },
+   {
+    "t": "jeton",
+    "x": 1130,
+    "y": 1635,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.08
+   },
+   {
+    "t": "jeton",
+    "x": 1200,
+    "y": 1635,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.12
+   },
+   {
+    "t": "jeton",
+    "x": 1270,
+    "y": 1635,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.16
+   },
+   {
+    "t": "jeton",
+    "x": 990,
+    "y": 1705,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.2
+   },
+   {
+    "t": "jeton",
+    "x": 1060,
+    "y": 1705,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.24
+   },
+   {
+    "t": "jeton",
+    "x": 1130,
+    "y": 1705,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.28
+   },
+   {
+    "t": "jeton",
+    "x": 1200,
+    "y": 1705,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.32
+   },
+   {
+    "t": "jeton",
+    "x": 1270,
+    "y": 1705,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.36
+   },
+   {
+    "t": "jeton",
+    "x": 990,
+    "y": 1775,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.4
+   },
+   {
+    "t": "jeton",
+    "x": 1060,
+    "y": 1775,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.44
+   },
+   {
+    "t": "jeton",
+    "x": 1130,
+    "y": 1775,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.48
+   },
+   {
+    "t": "jeton",
+    "x": 1200,
+    "y": 1775,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.52
+   },
+   {
+    "t": "jeton",
+    "x": 1270,
+    "y": 1775,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.56
+   },
+   {
+    "t": "jeton",
+    "x": 990,
+    "y": 1845,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.6
+   },
+   {
+    "t": "jeton",
+    "x": 1060,
+    "y": 1845,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.64
+   },
+   {
+    "t": "jeton",
+    "x": 1130,
+    "y": 1845,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.68
+   },
+   {
+    "t": "jeton",
+    "x": 1200,
+    "y": 1845,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.72
+   },
+   {
+    "t": "jeton",
+    "x": 1270,
+    "y": 1845,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.76
+   },
+   {
+    "t": "jeton",
+    "x": 990,
+    "y": 1915,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.8
+   },
+   {
+    "t": "jeton",
+    "x": 1060,
+    "y": 1915,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.84
+   },
+   {
+    "t": "jeton",
+    "x": 1130,
+    "y": 1915,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.88
+   },
+   {
+    "t": "jeton",
+    "x": 1200,
+    "y": 1915,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.92
+   },
+   {
+    "t": "jeton",
+    "x": 1270,
+    "y": 1915,
+    "taille": 60,
+    "au": "p3:crée",
+    "delai": 0.96
+   },
+   {
+    "t": "pilule",
+    "x": 1130,
+    "y": 2030,
+    "txt": "25 NOUVELLES ACTIONS",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 44,
+    "au": "p3:crée",
+    "jusqu_a": "p4:Maintenant"
+   },
+   {
+    "t": "silhouette",
+    "x": 1480,
+    "y": 1700,
+    "e": 0.42,
+    "couleur": "pale",
+    "au": "p3:nouveaux",
+    "delai": 0.0
+   },
+   {
+    "t": "silhouette",
+    "x": 1480,
+    "y": 1890,
+    "e": 0.42,
+    "couleur": "pale",
+    "au": "p3:nouveaux",
+    "delai": 0.1
+   },
+   {
+    "t": "silhouette",
+    "x": 1480,
+    "y": 2080,
+    "e": 0.42,
+    "couleur": "pale",
+    "au": "p3:nouveaux",
+    "delai": 0.2
+   },
+   {
+    "t": "flux",
+    "de": [
+     1480,
+     1750
+    ],
+    "a": [
+     250,
+     1330
+    ],
+    "n": 25,
+    "duree": 1.6,
+    "vol": 0.7,
+    "arc": 260,
+    "r": 22,
+    "au": "p3:entrent"
+   },
+   {
+    "t": "pilule",
+    "x": 250,
+    "y": 1570,
+    "txt": "+ 25 000 €",
+    "fond": "vert",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p3:entrent",
+    "delai": 1.2,
+    "jusqu_a": "p4:Maintenant"
+   },
+   {
+    "t": "pilule",
+    "x": 700,
+    "y": 2370,
+    "txt": "125 ACTIONS",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 70,
+    "au": "p4:Maintenant"
+   },
+   {
+    "t": "pilule",
+    "x": 700,
+    "y": 2490,
+    "txt": "TA PART : 0,8 %",
+    "fond": "rouge",
+    "couleur": "blanc",
+    "taille": 64,
+    "au": "p4:passée",
+    "jusqu_a": "p5:Tu"
+   },
+   {
+    "t": "pilule",
+    "x": 1160,
+    "y": 1560,
+    "txt": "LA DILUTION",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 60,
+    "au": "p4:dilution",
+    "jusqu_a": "p5:Tu"
+   },
+   {
+    "t": "pilule",
+    "x": 700,
+    "y": 2490,
+    "txt": "TON ACTION : TOUJOURS 1 000 €",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 54,
+    "au": "p5:toujours"
+   },
+   {
+    "t": "pilule",
+    "x": 900,
+    "y": 1330,
+    "txt": "AUGMENTATION DE CAPITAL",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 56,
+    "au": "p6:augmentation"
+   }
+  ]
+ }
+}

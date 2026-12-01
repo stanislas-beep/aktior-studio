@@ -1,0 +1,471 @@
+{
+ "format": "recit",
+ "respiration": 0.45,
+ "serie": "RÉCIT",
+ "episode": 11,
+ "collection": "recit",
+ "titre": "Ton ordre d'achat ne passe pas : voilà pourquoi",
+ "voix": {
+  "moteur": "kyutai",
+  "locuteur": "unmute-prod-website/developpeuse-3.wav",
+  "temperature": 0.75,
+  "cfg": 2.0,
+  "post": "claire",
+  "genre": "f",
+  "chaine": 2,
+  "tempo": 1.08
+ },
+ "couverture": {
+  "titre": [
+   "TON ORDRE D’ACHAT",
+   "NE PASSE PAS ?"
+  ],
+  "promesse": "DEUX LISTES, UN PRIX",
+  "au": "debut",
+  "delai": 0.9
+ },
+ "sources": [
+  "Exemple fictif (action de la boulangerie ; acheteurs à 990, 980, 970 € ; vendeurs à 1 000, 1 010, 1 020 €) : aucun chiffre réel.",
+  "AMF, Épargne Info Service, « Passer un ordre de Bourse » : un ordre à cours limité n'est exécuté que si le marché atteint le prix fixé ; le carnet d'ordres recense les ordres d'achat et de vente en attente, classés par prix.",
+  "Euronext, règles de marché (livre I) : en continu, une transaction a lieu quand un ordre d'achat et un ordre de vente sont à des prix compatibles ; le cours affiché est celui de la dernière transaction."
+ ],
+ "publication": {
+  "accroche": "Tu proposes 990 € pour une action. Il ne se passe rien. En Bourse, il n'y a pas de vendeur officiel : juste deux listes, et un prix quand elles se croisent.",
+  "lien": "https://www.aktior.com/apprendre",
+  "mots_cles": [
+   "carnet d'ordres",
+   "cours de Bourse",
+   "ordre d'achat",
+   "action",
+   "débuter en Bourse"
+  ],
+  "couverture_t": 1.2
+ },
+ "plans": [
+  {
+   "id": "p1",
+   "gabarit": "recit",
+   "texte": "Tu veux acheter une action de la boulangerie. Tu proposes 990 euros. Et il ne se passe rien. Pourquoi ?",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "gabarit": "recit",
+   "texte": "Parce qu'en Bourse, il n'y a pas de vendeur officiel. Juste deux listes. D'un côté, les acheteurs, avec le prix qu'ils sont prêts à payer.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "gabarit": "recit",
+   "texte": "De l'autre, les vendeurs, avec le prix qu'ils demandent. Le moins cher veut 1 000 euros. Toi, tu offres 990. Vos prix ne se croisent pas : pas d'échange.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "gabarit": "recit",
+   "texte": "Deux solutions. Tu attends qu'un vendeur accepte ton prix. Ou tu montes à 1 000 euros. Là, l'échange se fait tout de suite.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "gabarit": "recit",
+   "texte": "Et ce prix, 1 000 euros, devient le prix affiché de l'action. Celui que tout le monde voit.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "gabarit": "recit",
+   "texte": "Ces deux listes ont un nom : le carnet d'ordres. Le cours de Bourse, c'est simplement le prix du dernier échange.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "gabarit": "recit",
+   "texte": "Envoie cette vidéo à celui qui croit que la Bourse fixe les prix. Et abonne-toi pour la suite.",
+   "vues": [
+    {
+     "vue": "envoie",
+     "fond": "clair",
+     "envoi_au": "croit",
+     "lignes": [
+      "Personne ne fixe",
+      "le prix. Il sort",
+      "du carnet d’ordres."
+     ],
+     "vignette": "1 000 €"
+    },
+    {
+     "vue": "abonne",
+     "fond": "nuit",
+     "suite": "À SUIVRE : CRÉER DES ACTIONS",
+     "bascule": 0.55,
+     "au": "Et"
+    }
+   ]
+  },
+  {
+   "id": "fin",
+   "gabarit": "fin",
+   "duree": 1.0,
+   "titre": "",
+   "sous_titre": ""
+  }
+ ],
+ "monde": {
+  "camera": [
+   {
+    "cx": 540,
+    "cy": 1040,
+    "z": 1.0
+   }
+  ],
+  "elements": [
+   {
+    "t": "jeton",
+    "x": 540,
+    "y": 615,
+    "taille": 110
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 715,
+    "txt": "1 ACTION DE LA BOULANGERIE",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 28,
+    "jusqu_a": "p5:Et"
+   },
+   {
+    "t": "silhouette",
+    "x": 110,
+    "y": 1102,
+    "e": 0.32,
+    "couleur": "bleu",
+    "au": "p1:Tu"
+   },
+   {
+    "t": "pilule",
+    "x": 110,
+    "y": 928,
+    "txt": "TOI",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 26,
+    "au": "p1:Tu"
+   },
+   {
+    "t": "prix",
+    "x": 330,
+    "y": 1040,
+    "v0": 990,
+    "taille": 46,
+    "au": "p1:proposes",
+    "fond": "bleu",
+    "valeurs": [
+     {
+      "au": "p4:montes",
+      "v": 1000
+     }
+    ]
+   },
+   {
+    "t": "pin",
+    "x": 760,
+    "y": 1040,
+    "au": "p1:rien",
+    "jusqu_a": "p2:Parce"
+   },
+   {
+    "t": "pilule",
+    "x": 270,
+    "y": 925,
+    "txt": "ACHETEURS",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p2:acheteurs"
+   },
+   {
+    "t": "silhouette",
+    "x": 110,
+    "y": 1282,
+    "e": 0.32,
+    "couleur": "pale",
+    "au": "p2:acheteurs",
+    "delai": 0.15
+   },
+   {
+    "t": "prix",
+    "x": 330,
+    "y": 1220,
+    "v0": 980,
+    "taille": 46,
+    "au": "p2:acheteurs",
+    "delai": 0.15
+   },
+   {
+    "t": "silhouette",
+    "x": 110,
+    "y": 1462,
+    "e": 0.32,
+    "couleur": "pale",
+    "au": "p2:acheteurs",
+    "delai": 0.3
+   },
+   {
+    "t": "prix",
+    "x": 330,
+    "y": 1400,
+    "v0": 970,
+    "taille": 46,
+    "au": "p2:acheteurs",
+    "delai": 0.3
+   },
+   {
+    "t": "pilule",
+    "x": 270,
+    "y": 850,
+    "txt": "LE PRIX QU’ILS OFFRENT",
+    "fond": "blanc",
+    "couleur": "encre",
+    "taille": 26,
+    "au": "p2:prêts",
+    "jusqu_a": "p4:Deux"
+   },
+   {
+    "t": "pilule",
+    "x": 810,
+    "y": 925,
+    "txt": "VENDEURS",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p3:vendeurs"
+   },
+   {
+    "t": "silhouette",
+    "x": 970,
+    "y": 1102,
+    "e": 0.32,
+    "couleur": "blanc",
+    "au": "p3:vendeurs",
+    "delai": 0.1,
+    "jusqu_a": "p5:Et"
+   },
+   {
+    "t": "prix",
+    "x": 750,
+    "y": 1040,
+    "v0": 1000,
+    "taille": 46,
+    "au": "p3:vendeurs",
+    "delai": 0.1,
+    "jusqu_a": "p5:Et"
+   },
+   {
+    "t": "silhouette",
+    "x": 970,
+    "y": 1282,
+    "e": 0.32,
+    "couleur": "blanc",
+    "au": "p3:vendeurs",
+    "delai": 0.25
+   },
+   {
+    "t": "prix",
+    "x": 750,
+    "y": 1220,
+    "v0": 1010,
+    "taille": 46,
+    "au": "p3:vendeurs",
+    "delai": 0.25
+   },
+   {
+    "t": "silhouette",
+    "x": 970,
+    "y": 1462,
+    "e": 0.32,
+    "couleur": "blanc",
+    "au": "p3:vendeurs",
+    "delai": 0.4
+   },
+   {
+    "t": "prix",
+    "x": 750,
+    "y": 1400,
+    "v0": 1020,
+    "taille": 46,
+    "au": "p3:vendeurs",
+    "delai": 0.4
+   },
+   {
+    "t": "pilule",
+    "x": 810,
+    "y": 850,
+    "txt": "LE PRIX QU’ILS DEMANDENT",
+    "fond": "blanc",
+    "couleur": "encre",
+    "taille": 26,
+    "au": "p3:demandent",
+    "jusqu_a": "p4:Deux"
+   },
+   {
+    "t": "coche",
+    "x": 540,
+    "y": 1040,
+    "ok": false,
+    "r": 44,
+    "au": "p3:croisent",
+    "jusqu_a": "p4:Deux"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1126,
+    "txt": "PAS D’ÉCHANGE",
+    "fond": "rouge",
+    "couleur": "blanc",
+    "taille": 30,
+    "au": "p3:pas~2",
+    "jusqu_a": "p4:Deux"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1540,
+    "txt": "1. ATTENDRE",
+    "fond": "blanc",
+    "couleur": "encre",
+    "taille": 34,
+    "au": "p4:attends",
+    "jusqu_a": "p5:Et"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1540,
+    "txt": "2. MONTER À 1 000 €",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 34,
+    "au": "p4:montes",
+    "jusqu_a": "p5:Et"
+   },
+   {
+    "t": "coche",
+    "x": 540,
+    "y": 1040,
+    "ok": true,
+    "r": 44,
+    "au": "p4:l'échange",
+    "jusqu_a": "p5:Et"
+   },
+   {
+    "t": "jeton",
+    "x": 900,
+    "y": 950,
+    "taille": 60,
+    "au": "p4:l'échange",
+    "vol": {
+     "a": [
+      180,
+      950
+     ],
+     "au": "p4:l'échange",
+     "duree": 0.9,
+     "arc": 140
+    },
+    "jusqu_a": "p5:Et"
+   },
+   {
+    "t": "billet",
+    "x": 250,
+    "y": 1130,
+    "e": 0.5,
+    "valeur": "1000",
+    "au": "p4:l'échange",
+    "vol": {
+     "a": [
+      860,
+      1130
+     ],
+     "au": "p4:l'échange",
+     "duree": 0.9,
+     "arc": -120,
+     "disparait": true
+    }
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1540,
+    "txt": "DERNIER ÉCHANGE",
+    "fond": "vert",
+    "couleur": "blanc",
+    "taille": 34,
+    "au": "p5:Et",
+    "jusqu_a": "p6:Ces"
+   },
+   {
+    "t": "prix",
+    "x": 540,
+    "y": 755,
+    "v0": 1000,
+    "taille": 60,
+    "au": "p5:prix~2",
+    "fond": "bleu"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 838,
+    "txt": "PRIX AFFICHÉ",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 28,
+    "au": "p5:affiché"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1540,
+    "txt": "LE CARNET D’ORDRES",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 50,
+    "au": "p6:carnet"
+   }
+  ]
+ }
+}

@@ -1,0 +1,508 @@
+{
+ "format": "recit",
+ "respiration": 0.45,
+ "serie": "RÉCIT",
+ "episode": 14,
+ "collection": "recit",
+ "titre": "200 000 € de ventes : combien reste-t-il à la fin ?",
+ "voix": {
+  "moteur": "kyutai",
+  "locuteur": "unmute-prod-website/developpeuse-3.wav",
+  "temperature": 0.75,
+  "cfg": 2.0,
+  "post": "claire",
+  "genre": "f",
+  "chaine": 2,
+  "tempo": 1.08
+ },
+ "couverture": {
+  "titre": [
+   "200 000 € DE VENTES",
+   "ELLE EST RICHE ?"
+  ],
+  "promesse": "CE QUI RESTE À LA FIN",
+  "au": "debut",
+  "delai": 0.9
+ },
+ "sources": [
+  "Exemple fictif (boulangerie : 200 000 € de ventes ; 60 000 € de matières, 80 000 € de salaires, 40 000 € de loyer, énergie et impôts ; bénéfice 20 000 €) : aucun chiffre réel. Calculs : 60 000 + 80 000 + 40 000 = 180 000 ; 200 000 − 180 000 = 20 000 ; 20 000 / 200 000 = 10 %. À l'image, la « boutique B » (mêmes ventes, marge de 1 %, soit 2 000 €) est également fictive.",
+  "Insee, définitions : « Chiffre d'affaires » (montant des ventes de biens et services sur la période).",
+  "Marge nette = résultat net / chiffre d'affaires (Vernimmen, lexique ; La finance pour tous, « Lire un compte de résultat »). Le bénéfice de l'exemple est un résultat net (impôts déduits)."
+ ],
+ "publication": {
+  "accroche": "La boulangerie vend pour 200 000 € de pain. Une fois tout payé, il lui en reste 20 000. Chiffre d'affaires, bénéfice, marge : la différence en une minute.",
+  "lien": "https://www.aktior.com/apprendre",
+  "mots_cles": [
+   "chiffre d'affaires",
+   "bénéfice",
+   "marge",
+   "comptes",
+   "Bourse"
+  ],
+  "couverture_t": 1.2
+ },
+ "plans": [
+  {
+   "id": "p1",
+   "gabarit": "recit",
+   "texte": "La boulangerie a vendu pour 200 000 euros de pain cette année. Elle est riche ? Pas si vite.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "gabarit": "recit",
+   "texte": "200 000 euros, c'est ce que les clients ont payé. Ça s'appelle le chiffre d'affaires. Mais avant de garder un euro, la boulangère doit tout payer.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "gabarit": "recit",
+   "texte": "La farine et le beurre : 60 000 euros. Les salaires : 80 000 euros. Le loyer, l'électricité, les impôts : 40 000 euros.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "gabarit": "recit",
+   "texte": "Ce qui reste à la fin : 20 000 euros. Ça, c'est le bénéfice. Sur une baguette vendue un euro, la boulangerie garde dix centimes.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "gabarit": "recit",
+   "texte": "Ce rapport a un nom : la marge. Ici, 10 %. Deux entreprises peuvent vendre autant, et ne pas gagner du tout la même chose.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "gabarit": "recit",
+   "texte": "Alors quand on te dit qu'une entreprise fait des milliards de ventes, pose la vraie question : combien il en reste à la fin ?",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "gabarit": "recit",
+   "texte": "Envoie cette vidéo à celui qui confond ventes et bénéfice. Et abonne-toi pour la suite.",
+   "vues": [
+    {
+     "vue": "envoie",
+     "fond": "clair",
+     "envoi_au": "confond",
+     "lignes": [
+      "Vendre beaucoup,",
+      "ce n’est pas",
+      "gagner beaucoup."
+     ],
+     "vignette": "10 %"
+    },
+    {
+     "vue": "abonne",
+     "fond": "nuit",
+     "suite": "À SUIVRE : CHER OU PAS CHER ?",
+     "bascule": 0.55,
+     "au": "Et"
+    }
+   ]
+  },
+  {
+   "id": "fin",
+   "gabarit": "fin",
+   "duree": 1.0,
+   "titre": "",
+   "sous_titre": ""
+  }
+ ],
+ "monde": {
+  "camera": [
+   {
+    "cx": 540,
+    "cy": 1180,
+    "z": 0.85
+   },
+   {
+    "au": "p3:La",
+    "cx": 540,
+    "cy": 1740,
+    "z": 0.8,
+    "duree": 1.0
+   },
+   {
+    "au": "p5:Deux",
+    "cx": 2600,
+    "cy": 1040,
+    "z": 1.0,
+    "duree": 1.1
+   }
+  ],
+  "elements": [
+   {
+    "t": "boutique",
+    "x": 540,
+    "y": 1000,
+    "e": 1.15
+   },
+   {
+    "t": "silhouette",
+    "x": 150,
+    "y": 1500,
+    "e": 0.5,
+    "couleur": "pale",
+    "au": "p1:vendu",
+    "delai": 0.0,
+    "jusqu_a": "p3:La"
+   },
+   {
+    "t": "silhouette",
+    "x": 280,
+    "y": 1500,
+    "e": 0.5,
+    "couleur": "pale",
+    "au": "p1:vendu",
+    "delai": 0.1,
+    "jusqu_a": "p3:La"
+   },
+   {
+    "t": "silhouette",
+    "x": 410,
+    "y": 1500,
+    "e": 0.5,
+    "couleur": "pale",
+    "au": "p1:vendu",
+    "delai": 0.2,
+    "jusqu_a": "p3:La"
+   },
+   {
+    "t": "pilule",
+    "x": 280,
+    "y": 1560,
+    "txt": "LES CLIENTS",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 34,
+    "au": "p1:vendu",
+    "jusqu_a": "p3:La"
+   },
+   {
+    "t": "flux",
+    "de": [
+     280,
+     1300
+    ],
+    "a": [
+     800,
+     1260
+    ],
+    "n": 12,
+    "duree": 1.4,
+    "vol": 0.6,
+    "arc": 150,
+    "au": "p1:vendu"
+   },
+   {
+    "t": "caisse",
+    "x": 800,
+    "y": 1450,
+    "v0": 0,
+    "valeurs": [
+     {
+      "au": "p1:vendu",
+      "v": 200000,
+      "duree": 1.6
+     },
+     {
+      "au": "p3:farine",
+      "v": 140000
+     },
+     {
+      "au": "p3:salaires",
+      "v": 60000
+     },
+     {
+      "au": "p3:loyer",
+      "v": 20000
+     }
+    ]
+   },
+   {
+    "t": "pin",
+    "x": 980,
+    "y": 1100,
+    "au": "p1:riche",
+    "jusqu_a": "p2:200"
+   },
+   {
+    "t": "pilule",
+    "x": 800,
+    "y": 1510,
+    "txt": "CHIFFRE D’AFFAIRES",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p2:chiffre",
+    "jusqu_a": "p3:La"
+   },
+   {
+    "t": "flux",
+    "de": [
+     800,
+     1260
+    ],
+    "a": [
+     200,
+     1830
+    ],
+    "n": 6,
+    "duree": 0.7,
+    "vol": 0.6,
+    "arc": 120,
+    "au": "p3:farine"
+   },
+   {
+    "t": "prix",
+    "x": 200,
+    "y": 1790,
+    "v0": 60000,
+    "taille": 34,
+    "au": "p3:farine",
+    "delai": 0.5,
+    "prefixe": "− "
+   },
+   {
+    "t": "pilule",
+    "x": 200,
+    "y": 1880,
+    "txt": "FARINE, BEURRE",
+    "fond": "blanc",
+    "couleur": "encre",
+    "taille": 27,
+    "au": "p3:farine",
+    "delai": 0.5
+   },
+   {
+    "t": "flux",
+    "de": [
+     800,
+     1260
+    ],
+    "a": [
+     540,
+     1830
+    ],
+    "n": 8,
+    "duree": 0.7,
+    "vol": 0.6,
+    "arc": 120,
+    "au": "p3:salaires"
+   },
+   {
+    "t": "prix",
+    "x": 540,
+    "y": 1790,
+    "v0": 80000,
+    "taille": 34,
+    "au": "p3:salaires",
+    "delai": 0.5,
+    "prefixe": "− "
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1880,
+    "txt": "SALAIRES",
+    "fond": "blanc",
+    "couleur": "encre",
+    "taille": 27,
+    "au": "p3:salaires",
+    "delai": 0.5
+   },
+   {
+    "t": "flux",
+    "de": [
+     800,
+     1260
+    ],
+    "a": [
+     880,
+     1830
+    ],
+    "n": 4,
+    "duree": 0.7,
+    "vol": 0.6,
+    "arc": 120,
+    "au": "p3:loyer"
+   },
+   {
+    "t": "prix",
+    "x": 880,
+    "y": 1790,
+    "v0": 40000,
+    "taille": 34,
+    "au": "p3:loyer",
+    "delai": 0.5,
+    "prefixe": "− "
+   },
+   {
+    "t": "pilule",
+    "x": 880,
+    "y": 1880,
+    "txt": "LOYER, ÉLEC., IMPÔTS",
+    "fond": "blanc",
+    "couleur": "encre",
+    "taille": 27,
+    "au": "p3:loyer",
+    "delai": 0.5
+   },
+   {
+    "t": "pilule",
+    "x": 800,
+    "y": 1510,
+    "txt": "LE BÉNÉFICE",
+    "fond": "vert",
+    "couleur": "blanc",
+    "taille": 44,
+    "au": "p4:bénéfice"
+   },
+   {
+    "t": "barre",
+    "x": 140,
+    "y": 2060,
+    "l": 800,
+    "h": 110,
+    "part": 0.1,
+    "txt": "10 c",
+    "au": "p4:baguette"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 2000,
+    "txt": "1 BAGUETTE = 1 €",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 36,
+    "au": "p4:baguette"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 2240,
+    "txt": "10 CENTIMES GARDÉS",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p4:garde"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 2330,
+    "txt": "LA MARGE : 10 %",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 56,
+    "au": "p5:marge"
+   },
+   {
+    "t": "boutique",
+    "x": 2330,
+    "y": 1150,
+    "e": 0.68,
+    "enseigne": "BOUTIQUE A"
+   },
+   {
+    "t": "boutique",
+    "x": 2870,
+    "y": 1150,
+    "e": 0.68,
+    "enseigne": "BOUTIQUE B"
+   },
+   {
+    "t": "pilule",
+    "x": 2600,
+    "y": 760,
+    "txt": "MÊMES VENTES : 200 000 €",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p5:autant"
+   },
+   {
+    "t": "pilule",
+    "x": 2330,
+    "y": 1250,
+    "txt": "MARGE 10 %",
+    "fond": "vert",
+    "couleur": "blanc",
+    "taille": 38,
+    "au": "p5:gagner"
+   },
+   {
+    "t": "prix",
+    "x": 2330,
+    "y": 1350,
+    "v0": 20000,
+    "taille": 48,
+    "au": "p5:gagner"
+   },
+   {
+    "t": "pilule",
+    "x": 2870,
+    "y": 1250,
+    "txt": "MARGE 1 %",
+    "fond": "rouge",
+    "couleur": "blanc",
+    "taille": 38,
+    "au": "p5:gagner",
+    "delai": 0.3
+   },
+   {
+    "t": "prix",
+    "x": 2870,
+    "y": 1350,
+    "v0": 2000,
+    "taille": 48,
+    "au": "p5:gagner",
+    "delai": 0.3
+   },
+   {
+    "t": "gros",
+    "x": 2600,
+    "y": 1530,
+    "txt": "ET À LA FIN ?",
+    "taille": 100,
+    "couleur": "blanc",
+    "bloc": "bleu",
+    "au": "p6:combien"
+   }
+  ]
+ }
+}

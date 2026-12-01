@@ -1,0 +1,518 @@
+{
+ "format": "recit",
+ "respiration": 0.45,
+ "serie": "RÉCIT",
+ "episode": 13,
+ "collection": "recit",
+ "titre": "La boulangerie emprunte : le banquier passe avant toi",
+ "voix": {
+  "moteur": "kyutai",
+  "locuteur": "unmute-prod-website/developpeuse-3.wav",
+  "temperature": 0.75,
+  "cfg": 2.0,
+  "post": "claire",
+  "genre": "f",
+  "chaine": 2,
+  "tempo": 1.08
+ },
+ "couverture": {
+  "titre": [
+   "ELLE EMPRUNTE 30 000 €",
+   "ET TOI, L’ACTIONNAIRE ?"
+  ],
+  "promesse": "LE BANQUIER PASSE AVANT",
+  "au": "debut",
+  "delai": 0.9
+ },
+ "sources": [
+  "Exemple fictif (emprunt de 30 000 € au taux de 5 %, soit 1 500 € d'intérêts par an ; résultat avant intérêts de 20 000 € puis de 1 500 €) : aucun chiffre réel. Calcul : 20 000 − 1 500 = 18 500 €. Simplifications assumées : remboursement du capital et impôt non évoqués ; « revient aux actionnaires » = bénéfice qui leur appartient, qu'il soit distribué ou non.",
+  "Les intérêts d'un emprunt sont dus quel que soit le résultat de l'entreprise ; le prêteur ne reçoit que les intérêts et le remboursement prévus au contrat (Code civil, art. 1892 et 1905 ; Banque de France, ABC de l'économie, « Le financement des entreprises »).",
+  "AMF, « Les actions » : l'actionnaire n'a droit qu'à ce qui reste après paiement des créanciers ; en cas de liquidation il est remboursé en dernier. D'où un risque plus élevé pour les actionnaires d'une entreprise endettée (effet de levier : Vernimmen, lexique)."
+ ],
+ "publication": {
+  "accroche": "La boulangerie emprunte 30 000 € pour un four. Bonne ou mauvaise année, le banquier touche ses intérêts. L'actionnaire, lui, prend ce qui reste.",
+  "lien": "https://www.aktior.com/apprendre",
+  "mots_cles": [
+   "dette",
+   "intérêts",
+   "actionnaire",
+   "risque",
+   "Bourse"
+  ],
+  "couverture_t": 1.2
+ },
+ "plans": [
+  {
+   "id": "p1",
+   "gabarit": "recit",
+   "texte": "La boulangerie a besoin d'un nouveau four : 30 000 euros. Cette fois, elle emprunte à la banque. Pour toi, l'actionnaire, ça change quoi ?",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "gabarit": "recit",
+   "texte": "Le banquier ne devient pas propriétaire. Il prête, et chaque année il touche des intérêts : ici, 1 500 euros. Que la boulangerie gagne beaucoup, ou presque rien.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "gabarit": "recit",
+   "texte": "Bonne année : avant de payer la banque, la boulangerie a gagné 20 000 euros. Le banquier prend ses intérêts. Le reste, 18 500 euros, revient aux actionnaires.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "gabarit": "recit",
+   "texte": "Mauvaise année : elle n'a gagné que 1 500 euros. Le banquier les prend quand même. Pour les actionnaires : zéro.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "gabarit": "recit",
+   "texte": "C'est la règle : le prêteur est payé en premier, l'actionnaire en dernier. En échange, le banquier ne gagnera jamais plus que ses intérêts. Toi, si.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "gabarit": "recit",
+   "texte": "Voilà pourquoi une entreprise très endettée est plus risquée pour ses actionnaires. Et pourquoi les investisseurs regardent toujours la dette.",
+   "vues": [
+    {
+     "vue": "monde",
+     "fond": "clair"
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "gabarit": "recit",
+   "texte": "Envoie cette vidéo à celui qui ne regarde que les bénéfices. Et abonne-toi pour la suite.",
+   "vues": [
+    {
+     "vue": "envoie",
+     "fond": "clair",
+     "envoi_au": "regarde",
+     "lignes": [
+      "Le banquier",
+      "est payé",
+      "avant toi."
+     ],
+     "vignette": "30 000 €"
+    },
+    {
+     "vue": "abonne",
+     "fond": "nuit",
+     "suite": "À SUIVRE : VENTES OU BÉNÉFICES ?",
+     "bascule": 0.55,
+     "au": "Et"
+    }
+   ]
+  },
+  {
+   "id": "fin",
+   "gabarit": "fin",
+   "duree": 1.0,
+   "titre": "",
+   "sous_titre": ""
+  }
+ ],
+ "monde": {
+  "camera": [
+   {
+    "cx": 540,
+    "cy": 1180,
+    "z": 0.85
+   },
+   {
+    "au": "p2:Le",
+    "cx": 540,
+    "cy": 1740,
+    "z": 0.8,
+    "duree": 1.0
+   },
+   {
+    "au": "p6:Voilà",
+    "cx": 540,
+    "cy": 1180,
+    "z": 0.85,
+    "duree": 1.1
+   }
+  ],
+  "elements": [
+   {
+    "t": "boutique",
+    "x": 540,
+    "y": 1000,
+    "e": 1.15
+   },
+   {
+    "t": "four",
+    "x": 270,
+    "y": 1450,
+    "au": "p1:four"
+   },
+   {
+    "t": "pilule",
+    "x": 270,
+    "y": 1510,
+    "txt": "30 000 €",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p1:four",
+    "delai": 0.4,
+    "jusqu_a": "p2:Le"
+   },
+   {
+    "t": "document",
+    "x": 560,
+    "y": 1130,
+    "l": 480,
+    "h": 300,
+    "titre": "EMPRUNT",
+    "lignes": [
+     "À la banque :",
+     "*30 000 €"
+    ],
+    "au": "p1:emprunte",
+    "jusqu_a": "p2:Le"
+   },
+   {
+    "t": "pin",
+    "x": 900,
+    "y": 700,
+    "au": "p1:quoi",
+    "jusqu_a": "p2:Le"
+   },
+   {
+    "t": "caisse",
+    "x": 800,
+    "y": 1450,
+    "v0": 0,
+    "au": "p2:Le",
+    "valeurs": [
+     {
+      "au": "p3:gagné",
+      "v": 20000
+     },
+     {
+      "au": "p3:prend",
+      "v": 18500
+     },
+     {
+      "au": "p3:revient",
+      "v": 0,
+      "duree": 1.2
+     },
+     {
+      "au": "p4:gagné",
+      "v": 1500
+     },
+     {
+      "au": "p4:prend",
+      "v": 0
+     }
+    ]
+   },
+   {
+    "t": "pilule",
+    "x": 800,
+    "y": 1510,
+    "txt": "GAGNÉ CETTE ANNÉE",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 34,
+    "au": "p3:Bonne",
+    "jusqu_a": "p5:C'est"
+   },
+   {
+    "t": "silhouette",
+    "x": 250,
+    "y": 2140,
+    "e": 0.8,
+    "couleur": "blanc",
+    "mallette": true,
+    "au": "p2:banquier"
+   },
+   {
+    "t": "pilule",
+    "x": 250,
+    "y": 2210,
+    "txt": "LE BANQUIER",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 44,
+    "au": "p2:banquier"
+   },
+   {
+    "t": "pilule",
+    "x": 250,
+    "y": 1735,
+    "txt": "PAS PROPRIÉTAIRE",
+    "fond": "blanc",
+    "couleur": "encre",
+    "taille": 36,
+    "au": "p2:propriétaire",
+    "jusqu_a": "p3:Bonne"
+   },
+   {
+    "t": "prix",
+    "x": 250,
+    "y": 1640,
+    "v0": 1500,
+    "signe": true,
+    "taille": 50,
+    "au": "p2:intérêts",
+    "valeurs": [
+     {
+      "au": "p3:prend",
+      "v": 1500.001
+     },
+     {
+      "au": "p4:prend",
+      "v": 1500.002
+     }
+    ],
+    "jusqu_a": "p6:Voilà"
+   },
+   {
+    "t": "pilule",
+    "x": 250,
+    "y": 1550,
+    "txt": "CHAQUE ANNÉE",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 38,
+    "au": "p2:chaque",
+    "jusqu_a": "p3:Bonne"
+   },
+   {
+    "t": "silhouette",
+    "x": 680,
+    "y": 2140,
+    "e": 0.62,
+    "couleur": "pale",
+    "au": "p3:Bonne"
+   },
+   {
+    "t": "silhouette",
+    "x": 830,
+    "y": 2140,
+    "e": 0.62,
+    "couleur": "bleu",
+    "au": "p3:Bonne"
+   },
+   {
+    "t": "silhouette",
+    "x": 980,
+    "y": 2140,
+    "e": 0.62,
+    "couleur": "pale",
+    "au": "p3:Bonne"
+   },
+   {
+    "t": "pilule",
+    "x": 830,
+    "y": 2210,
+    "txt": "LES ACTIONNAIRES",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 44,
+    "au": "p3:Bonne"
+   },
+   {
+    "t": "prix",
+    "x": 830,
+    "y": 1640,
+    "v0": 0,
+    "signe": true,
+    "taille": 50,
+    "au": "p3:revient",
+    "valeurs": [
+     {
+      "au": "p3:revient",
+      "delai": 0.3,
+      "v": 18500,
+      "duree": 1.0
+     },
+     {
+      "au": "p4:Mauvaise",
+      "v": 0
+     }
+    ],
+    "jusqu_a": "p6:Voilà"
+   },
+   {
+    "t": "coche",
+    "x": 1030,
+    "y": 1640,
+    "ok": false,
+    "r": 40,
+    "au": "p4:zéro",
+    "jusqu_a": "p5:C'est"
+   },
+   {
+    "t": "flux",
+    "de": [
+     800,
+     1260
+    ],
+    "a": [
+     250,
+     1700
+    ],
+    "n": 3,
+    "duree": 0.5,
+    "vol": 0.7,
+    "arc": 160,
+    "au": "p3:prend"
+   },
+   {
+    "t": "flux",
+    "de": [
+     800,
+     1260
+    ],
+    "a": [
+     830,
+     1700
+    ],
+    "n": 14,
+    "duree": 1.1,
+    "vol": 0.7,
+    "arc": -160,
+    "au": "p3:revient"
+   },
+   {
+    "t": "flux",
+    "de": [
+     800,
+     1260
+    ],
+    "a": [
+     250,
+     1700
+    ],
+    "n": 3,
+    "duree": 0.5,
+    "vol": 0.7,
+    "arc": 160,
+    "au": "p4:prend"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 2310,
+    "txt": "BONNE ANNÉE",
+    "fond": "vert",
+    "couleur": "blanc",
+    "taille": 50,
+    "au": "p3:Bonne",
+    "jusqu_a": "p4:Mauvaise"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 2310,
+    "txt": "MAUVAISE ANNÉE",
+    "fond": "rouge",
+    "couleur": "blanc",
+    "taille": 50,
+    "au": "p4:Mauvaise",
+    "jusqu_a": "p5:C'est"
+   },
+   {
+    "t": "pilule",
+    "x": 250,
+    "y": 1550,
+    "txt": "PAYÉ EN PREMIER",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 38,
+    "au": "p5:premier",
+    "jusqu_a": "p6:Voilà"
+   },
+   {
+    "t": "pilule",
+    "x": 830,
+    "y": 1550,
+    "txt": "PAYÉ EN DERNIER",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 38,
+    "au": "p5:dernier",
+    "jusqu_a": "p6:Voilà"
+   },
+   {
+    "t": "pilule",
+    "x": 250,
+    "y": 2310,
+    "txt": "SES INTÉRÊTS, PAS PLUS",
+    "fond": "blanc",
+    "couleur": "encre",
+    "taille": 34,
+    "au": "p5:jamais",
+    "jusqu_a": "p6:Voilà"
+   },
+   {
+    "t": "pilule",
+    "x": 830,
+    "y": 2310,
+    "txt": "PAS DE PLAFOND",
+    "fond": "vert",
+    "couleur": "blanc",
+    "taille": 38,
+    "au": "p5:Toi",
+    "jusqu_a": "p6:Voilà"
+   },
+   {
+    "t": "document",
+    "x": 560,
+    "y": 1130,
+    "l": 480,
+    "h": 300,
+    "titre": "DETTE",
+    "lignes": [
+     "À rembourser :",
+     "*30 000 €"
+    ],
+    "au": "p6:endettée"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1570,
+    "txt": "PLUS DE DETTE = PLUS DE RISQUE",
+    "fond": "rouge",
+    "couleur": "blanc",
+    "taille": 44,
+    "au": "p6:risquée"
+   }
+  ]
+ }
+}

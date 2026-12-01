@@ -23,3 +23,16 @@ def ecrire(slug, base_slug, plans, monde, voix, sources=None, **maj):
     print(slug, "ok —", sum(len(p.get("texte", "").split()) for p in plans), "mots")
 def appel(o_slug):
     o = json.loads((SB / f"{o_slug}.json").read_text()); return [p for p in o["plans"] if any(v["vue"] in ("envoie", "abonne") for v in p.get("vues", []))][-1]
+
+# ---- nouveaux récits (à partir du 11) : pas d'ancienne version à reprendre, on crée la base ici
+FIN = {"id": "fin", "gabarit": "fin", "duree": 1.0, "titre": "", "sous_titre": ""}
+def nouveau(slug, episode, titre, couv, promesse, accroche, mots_cles):
+    """Crée la base d'un nouveau récit (titre, couverture, publication) ; ecrire(slug, slug, …) la complète ensuite."""
+    base = {"format": "recit", "respiration": 0.45, "serie": "RÉCIT", "episode": episode, "collection": "recit", "titre": titre, "voix": ESTELLE,
+            "couverture": {"titre": couv, "promesse": promesse, "au": "debut", "delai": 0.9}, "sources": [],
+            "publication": {"accroche": accroche, "lien": "https://www.aktior.com/apprendre", "mots_cles": mots_cles, "couverture_t": 1.2}, "plans": [FIN]}
+    (SB / f"{slug}.json").write_text(json.dumps(base, ensure_ascii=False, indent=1))
+def dernier(i, texte, envoi_au, lignes, vignette, suite):
+    """Plan d'appel final : « Envoie cette vidéo à … Et abonne-toi … »."""
+    return {"id": f"p{i}", "gabarit": "recit", "texte": texte, "vues": [{"vue": "envoie", "fond": "clair", "envoi_au": envoi_au, "lignes": lignes, "vignette": vignette},
+                                                                          {"vue": "abonne", "fond": "nuit", "suite": suite, "bascule": 0.55, "au": "Et"}]}
