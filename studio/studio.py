@@ -235,7 +235,10 @@ def _mots(s):
     s = re.sub(r"(\d+),(\d+)", lambda m: m.group(1) + " virgule " + m.group(2), s)
     s = re.sub(r"\b(\d+)\b", lambda m: num2words(int(m.group(1)), lang="fr"), s)
     s = unicodedata.normalize("NFD", s.lower()); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
-    return re.sub(r"[^a-z0-9 ]", " ", s.replace("-", " ")).split()
+    # homophones du français : l'élision est recollée (« l'une » = « lune ») et le pluriel muet retiré (« elles » = « elle »),
+    # sinon une transcription correcte à l'oreille bloque le rendu (cas du 01/12/2026). Les nombres restent contrôlés à part (nombres_ok).
+    mots = re.sub(r"[^a-z0-9 ]", " ", s.replace("'", "").replace("’", "").replace("-", " ")).split()
+    return [re.sub(r"(s|x)$", "", m) if len(m) > 3 else m for m in mots]
 
 # ================================================================== timeline
 class Timeline:
