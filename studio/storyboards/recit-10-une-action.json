@@ -6,9 +6,14 @@
  "collection": "recit",
  "titre": "1 000 € pour un morceau de boulangerie : tu achètes quoi ?",
  "voix": {
-  "moteur": "pocket",
-  "locuteur": "estelle",
-  "temperature": 0.7
+  "moteur": "kyutai",
+  "locuteur": "unmute-prod-website/developpeuse-3.wav",
+  "temperature": 0.75,
+  "cfg": 2.0,
+  "post": "claire",
+  "genre": "f",
+  "chaine": 2,
+  "tempo": 1.08
  },
  "couverture": {
   "titre": [
@@ -22,7 +27,8 @@
  "sources": [
   "Exemple fictif (boulangerie de 100 000 €, 100 parts) : aucun chiffre réel.",
   "AMF, « Les actions » (amf-france.org) : une action est un titre de propriété d'une part du capital ; droits au dividende et de vote en assemblée générale ; aucune garantie de capital.",
-  "Code de commerce, art. L. 225-122 et L. 22-10-46 : en principe une action = une voix ; droits de vote double possibles (d'où « en général »)."
+  "Code de commerce, art. L. 225-122 et L. 22-10-46 : en principe une action = une voix ; droits de vote double possibles (d'où « en général »).",
+  "Exemple fictif complété : 8 000 € en caisse ; baisse de valeur illustrée par 100 000 → 80 000 € (part de 1 000 → 800 €), chiffres d'illustration."
  ],
  "publication": {
   "accroche": "Ta boulangère te propose un morceau de sa boutique pour 1 000 €. Ce que tu achètes vraiment : une action, deux droits, zéro garantie.",
@@ -43,55 +49,8 @@
    "texte": "La boulangère de ton quartier te propose un marché : 1 000 euros, et un morceau de sa boutique est à toi. Tu achètes quoi, exactement ?",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "doux",
-     "elements": [
-      {
-       "t": "boutique",
-       "x": 540,
-       "y": 1300,
-       "e": 1.2
-      },
-      {
-       "t": "billet",
-       "x": 540,
-       "y": 650,
-       "valeur": "1 000",
-       "e": 1.4,
-       "au": "1"
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "boutique",
-       "x": 540,
-       "y": 1480,
-       "e": 0.85
-      },
-      {
-       "t": "titre",
-       "x": 540,
-       "y": 700,
-       "lignes": [
-        "Tu achètes",
-        "quoi ?"
-       ],
-       "taille": 140,
-       "couleur": "blanc",
-       "accent": 1
-      },
-      {
-       "t": "pin",
-       "x": 860,
-       "y": 900,
-       "delai": 0.3
-      }
-     ],
-     "au": "Tu"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -101,76 +60,8 @@
    "texte": "Imagine la boutique découpée en 100 parts égales. Elle vaut 100 000 euros. Chaque part : 1 000 euros.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "grille100",
-       "x": 190,
-       "y": 620,
-       "cote": 700
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1410,
-       "txt": "100 PARTS ÉGALES",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 50,
-       "au": "100"
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 720,
-       "txt": "LA BOUTIQUE ENTIÈRE",
-       "fond": "blanc",
-       "couleur": "encre",
-       "taille": 44
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1120,
-       "txt": "100 000 €",
-       "taille": 190,
-       "couleur": "blanc",
-       "bloc": "bleu",
-       "delai": 0.2
-      }
-     ],
-     "au": "Elle"
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "grille100",
-       "x": 190,
-       "y": 620,
-       "cote": 700,
-       "surligne": 1,
-       "anime": false
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1410,
-       "txt": "1 PART = 1 000 €",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 50
-      }
-     ],
-     "au": "Chaque"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -180,115 +71,8 @@
    "texte": "Une de ces parts, c'est une action. Tu en achètes une. Tu deviens actionnaire : propriétaire d'un centième de la boulangerie. Ce n'est pas un prêt, ni un ticket de loterie : c'est un vrai titre de propriété.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "bleu",
-     "elements": [
-      {
-       "t": "jeton",
-       "x": 540,
-       "y": 820,
-       "taille": 320
-      },
-      {
-       "t": "titre",
-       "x": 540,
-       "y": 1200,
-       "lignes": [
-        "1 part =",
-        "1 action"
-       ],
-       "taille": 120,
-       "couleur": "blanc",
-       "accent": -1
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "silhouette",
-       "x": 540,
-       "y": 1400,
-       "e": 1.1,
-       "couleur": "blanc"
-      },
-      {
-       "t": "jeton",
-       "x": 900,
-       "y": 760,
-       "taille": 170,
-       "vol": {
-        "a": [
-         540,
-         1010
-        ],
-        "au": "achètes",
-        "duree": 0.8
-       }
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 640,
-       "txt": "ACTIONNAIRE",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 60,
-       "au": "actionnaire"
-      },
-      {
-       "t": "gros",
-       "x": 820,
-       "y": 1250,
-       "txt": "1 %",
-       "taille": 190,
-       "couleur": "bleu",
-       "au": "centième"
-      }
-     ],
-     "au": "Tu"
-    },
-    {
-     "vue": "compo",
-     "fond": "doux",
-     "elements": [
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 640,
-       "etiquette": "CE N’EST PAS",
-       "texte": "un prêt",
-       "coche": false,
-       "h": 190,
-       "taille": 64
-      },
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 880,
-       "etiquette": "NI",
-       "texte": "un ticket de loterie",
-       "coche": false,
-       "au": "ni",
-       "h": 190,
-       "taille": 60
-      },
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 1120,
-       "etiquette": "C’EST",
-       "texte": "un titre de propriété",
-       "coche": true,
-       "au": "vrai",
-       "h": 190,
-       "taille": 60,
-       "couleur": "bleu"
-      }
-     ],
-     "au": "n'est"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -298,108 +82,8 @@
    "texte": "Premier droit : une part des bénéfices. Si la boutique distribue 5 000 euros, tu touches 50 euros. C'est le dividende.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 700,
-       "txt": "PREMIER DROIT",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 50
-      },
-      {
-       "t": "titre",
-       "x": 540,
-       "y": 960,
-       "lignes": [
-        "Une part",
-        "des bénéfices"
-       ],
-       "taille": 120,
-       "couleur": "blanc",
-       "accent": 1,
-       "delai": 0.2
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "boutique",
-       "x": 300,
-       "y": 1400,
-       "e": 0.7
-      },
-      {
-       "t": "gros",
-       "x": 300,
-       "y": 900,
-       "txt": "5 000 €",
-       "taille": 110,
-       "couleur": "encre",
-       "au": "5"
-      },
-      {
-       "t": "silhouette",
-       "x": 820,
-       "y": 1400,
-       "e": 0.9,
-       "couleur": "blanc"
-      },
-      {
-       "t": "billet",
-       "x": 300,
-       "y": 1050,
-       "valeur": "50",
-       "vol": {
-        "a": [
-         820,
-         1000
-        ],
-        "au": "touches",
-        "duree": 0.8
-       },
-       "au": "touches",
-       "delai": -0.2
-      },
-      {
-       "t": "pilule",
-       "x": 820,
-       "y": 880,
-       "txt": "TOI : 50 €",
-       "fond": "vert",
-       "couleur": "blanc",
-       "taille": 40,
-       "au": "50"
-      }
-     ],
-     "au": "Si"
-    },
-    {
-     "vue": "compo",
-     "fond": "bleu",
-     "elements": [
-      {
-       "t": "titre",
-       "x": 540,
-       "y": 1000,
-       "lignes": [
-        "le dividende"
-       ],
-       "taille": 140,
-       "couleur": "blanc",
-       "accent": -1
-      }
-     ],
-     "impacts": [
-      "C'est"
-     ],
-     "au": "C'est"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -409,119 +93,8 @@
    "texte": "Deuxième droit : une voix. Une fois par an, les actionnaires votent en assemblée générale. En général, une action, une voix.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 700,
-       "txt": "DEUXIÈME DROIT",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 50
-      },
-      {
-       "t": "titre",
-       "x": 540,
-       "y": 1000,
-       "lignes": [
-        "Une voix"
-       ],
-       "taille": 190,
-       "couleur": "blanc",
-       "accent": -1,
-       "delai": 0.2
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "silhouette",
-       "x": 170,
-       "y": 1250,
-       "e": 0.72,
-       "couleur": "blanc"
-      },
-      {
-       "t": "silhouette",
-       "x": 417,
-       "y": 1250,
-       "e": 0.72,
-       "couleur": "doux"
-      },
-      {
-       "t": "silhouette",
-       "x": 664,
-       "y": 1250,
-       "e": 0.72,
-       "couleur": "pale"
-      },
-      {
-       "t": "silhouette",
-       "x": 911,
-       "y": 1250,
-       "e": 0.72,
-       "couleur": "blanc"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 700,
-       "txt": "UNE FOIS PAR AN",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 40
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1400,
-       "txt": "ASSEMBLÉE GÉNÉRALE",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 46,
-       "au": "assemblée"
-      }
-     ],
-     "au": "fois"
-    },
-    {
-     "vue": "compo",
-     "fond": "doux",
-     "elements": [
-      {
-       "t": "jeton",
-       "x": 540,
-       "y": 800,
-       "taille": 220
-      },
-      {
-       "t": "titre",
-       "x": 540,
-       "y": 1160,
-       "lignes": [
-        "1 action",
-        "= 1 voix"
-       ],
-       "taille": 130,
-       "couleur": "encre",
-       "accent": 1
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1460,
-       "txt": "EN GÉNÉRAL",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 36
-      }
-     ],
-     "au": "En~2"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -531,69 +104,8 @@
    "texte": "Mais rien n'est garanti. Si la boulangerie va mal, ta part peut perdre de la valeur. Et personne ne te la remboursera.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "titre",
-       "x": 540,
-       "y": 900,
-       "lignes": [
-        "Rien n’est",
-        "garanti"
-       ],
-       "taille": 150,
-       "couleur": "blanc",
-       "accent": 1
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "boutique",
-       "x": 540,
-       "y": 1480,
-       "e": 0.75
-      },
-      {
-       "t": "courbe",
-       "x": 100,
-       "y": 620,
-       "l": 880,
-       "h": 420,
-       "sens": "baisse",
-       "couleur": "rouge",
-       "titre": "LA VALEUR DE TA PART"
-      }
-     ],
-     "au": "Si"
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "jeton",
-       "x": 540,
-       "y": 880,
-       "taille": 260,
-       "opacite": 0.45
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1240,
-       "txt": "PERSONNE NE REMBOURSE",
-       "fond": "rouge",
-       "couleur": "blanc",
-       "taille": 44,
-       "delai": 0.2
-      }
-     ],
-     "au": "Et"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -684,5 +196,322 @@
    "titre": "",
    "sous_titre": ""
   }
- ]
+ ],
+ "monde": {
+  "camera": [
+   {
+    "cx": 540,
+    "cy": 1010,
+    "z": 1.0
+   },
+   {
+    "au": "p2:Imagine",
+    "cx": 600,
+    "cy": 1440,
+    "z": 0.68,
+    "duree": 1.0
+   },
+   {
+    "au": "p3:Une",
+    "cx": 700,
+    "cy": 1880,
+    "z": 0.8,
+    "duree": 1.0
+   },
+   {
+    "au": "p4:Premier",
+    "cx": 540,
+    "cy": 1749,
+    "z": 0.95,
+    "duree": 1.0
+   },
+   {
+    "au": "p5:Deuxième",
+    "cx": -960,
+    "cy": 1040,
+    "z": 1.0,
+    "duree": 1.1
+   },
+   {
+    "au": "p6:Mais",
+    "cx": 540,
+    "cy": 1010,
+    "z": 1.0,
+    "duree": 1.1
+   }
+  ],
+  "elements": [
+   {
+    "t": "boutique",
+    "x": 540,
+    "y": 1000,
+    "e": 1.15
+   },
+   {
+    "t": "billet",
+    "x": 800,
+    "y": 1290,
+    "e": 1.1,
+    "valeur": "1000",
+    "au": "p1:1",
+    "jusqu_a": "p2:Imagine"
+   },
+   {
+    "t": "pin",
+    "x": 880,
+    "y": 700,
+    "au": "p1:quoi",
+    "jusqu_a": "p2:Imagine"
+   },
+   {
+    "t": "caisse",
+    "x": 250,
+    "y": 1520,
+    "v0": 8000,
+    "valeurs": [
+     {
+      "au": "p4:distribue",
+      "v": 3000,
+      "duree": 1.6
+     }
+    ]
+   },
+   {
+    "t": "parts",
+    "x": 190,
+    "y": 1600,
+    "cote": 700,
+    "au": "p2:découpée",
+    "tienne": 36,
+    "tienne_au": "p3:achètes"
+   },
+   {
+    "t": "prix",
+    "x": 540,
+    "y": 1095,
+    "v0": 100000,
+    "taille": 84,
+    "au": "p2:vaut",
+    "valeurs": [
+     {
+      "au": "p6:perdre",
+      "v": 80000
+     }
+    ]
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 2370,
+    "txt": "CHAQUE PART : 1 000 €",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 50,
+    "au": "p2:Chaque",
+    "jusqu_a": "p3:Une"
+   },
+   {
+    "t": "silhouette",
+    "x": 1080,
+    "y": 2150,
+    "e": 0.8,
+    "couleur": "bleu",
+    "au": "p3:Tu"
+   },
+   {
+    "t": "pilule",
+    "x": 1080,
+    "y": 2230,
+    "txt": "TOI",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 38,
+    "au": "p3:Tu"
+   },
+   {
+    "t": "billet",
+    "x": 1080,
+    "y": 1900,
+    "e": 0.6,
+    "valeur": "1000",
+    "au": "p3:achètes",
+    "vol": {
+     "a": [
+      645,
+      1845
+     ],
+     "au": "p3:achètes",
+     "duree": 0.9,
+     "arc": -120,
+     "disparait": true
+    }
+   },
+   {
+    "t": "jeton",
+    "x": 645,
+    "y": 1845,
+    "taille": 64,
+    "au": "p3:achètes",
+    "delai": 0.5,
+    "vol": {
+     "a": [
+      1080,
+      1810
+     ],
+     "au": "p3:achètes",
+     "delai": 0.5,
+     "duree": 0.9,
+     "arc": 160
+    },
+    "jusqu_a": "p4:Premier"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 2370,
+    "txt": "1 % DE LA BOULANGERIE",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 46,
+    "au": "p3:centième",
+    "jusqu_a": "p4:Premier"
+   },
+   {
+    "t": "pilule",
+    "x": 1020,
+    "y": 1650,
+    "txt": "TITRE DE PROPRIÉTÉ",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 30,
+    "au": "p3:titre",
+    "jusqu_a": "p4:Premier"
+   },
+   {
+    "t": "flux",
+    "de": [
+     250,
+     1330
+    ],
+    "vers_grille": {
+     "x": 190,
+     "y": 1600,
+     "cote": 700
+    },
+    "n": 100,
+    "duree": 1.7,
+    "vol": 0.55,
+    "au": "p4:distribue",
+    "r": 20,
+    "reste": true,
+    "jusqu_a": "p5:Deuxième"
+   },
+   {
+    "t": "prix",
+    "x": 795,
+    "y": 1775,
+    "v0": 50,
+    "signe": true,
+    "taille": 40,
+    "au": "p4:50",
+    "jusqu_a": "p5:Deuxième"
+   },
+   {
+    "t": "pilule",
+    "x": 645,
+    "y": 1935,
+    "txt": "LE DIVIDENDE",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 30,
+    "au": "p4:dividende",
+    "jusqu_a": "p5:Deuxième"
+   },
+   {
+    "t": "votant",
+    "x": -1330,
+    "y": 1420,
+    "e": 0.72,
+    "couleur": "blanc",
+    "leve_au": "p5:votent"
+   },
+   {
+    "t": "votant",
+    "x": -1083,
+    "y": 1420,
+    "e": 0.72,
+    "couleur": "bleu",
+    "leve_au": "p5:votent",
+    "leve_delai": 0.12
+   },
+   {
+    "t": "votant",
+    "x": -837,
+    "y": 1420,
+    "e": 0.72,
+    "couleur": "pale",
+    "leve_au": "p5:votent",
+    "leve_delai": 0.24
+   },
+   {
+    "t": "votant",
+    "x": -590,
+    "y": 1420,
+    "e": 0.72,
+    "couleur": "blanc",
+    "leve_au": "p5:votent",
+    "leve_delai": 0.36
+   },
+   {
+    "t": "pilule",
+    "x": -1083,
+    "y": 1500,
+    "txt": "TOI",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 36
+   },
+   {
+    "t": "document",
+    "x": -1340,
+    "y": 580,
+    "l": 760,
+    "h": 330,
+    "titre": "ASSEMBLÉE GÉNÉRALE",
+    "lignes": [
+     "Une fois par an"
+    ],
+    "au": "p5:assemblée",
+    "delai": -0.3
+   },
+   {
+    "t": "pilule",
+    "x": -960,
+    "y": 1610,
+    "txt": "1 ACTION = 1 VOIX",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 54,
+    "au": "p5:voix~2"
+   },
+   {
+    "t": "pilule",
+    "x": 770,
+    "y": 1260,
+    "txt": "TA PART : 800 €",
+    "fond": "rouge",
+    "couleur": "blanc",
+    "taille": 50,
+    "au": "p6:valeur"
+   },
+   {
+    "t": "coche",
+    "x": 770,
+    "y": 1400,
+    "ok": false,
+    "r": 60,
+    "au": "p6:remboursera"
+   }
+  ]
+ }
 }

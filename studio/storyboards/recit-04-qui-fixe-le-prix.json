@@ -6,9 +6,14 @@
  "collection": "recit",
  "titre": "Ton action a pris 3 € cette nuit : qui a changé le prix ?",
  "voix": {
-  "moteur": "pocket",
-  "locuteur": "estelle",
-  "temperature": 0.7
+  "moteur": "kyutai",
+  "locuteur": "unmute-prod-website/developpeuse-3.wav",
+  "temperature": 0.75,
+  "cfg": 2.0,
+  "post": "claire",
+  "genre": "f",
+  "chaine": 2,
+  "tempo": 1.08
  },
  "couverture": {
   "titre": [
@@ -43,77 +48,8 @@
    "texte": "Hier soir, ton action coûtait 50 euros. Ce matin, 53. L'entreprise, elle, a dormi toute la nuit.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "telephone",
-       "x": 540,
-       "y": 1040,
-       "lignes": [
-        "50 €",
-        "hier soir"
-       ]
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "telephone",
-       "x": 540,
-       "y": 1040,
-       "lignes": [
-        "53 €",
-        "ce matin"
-       ]
-      },
-      {
-       "t": "gros",
-       "x": 830,
-       "y": 720,
-       "txt": "+ 3 €",
-       "taille": 110,
-       "couleur": "blanc",
-       "bloc": "bleu",
-       "au": "53"
-      }
-     ],
-     "impacts": [
-      "53"
-     ],
-     "au": "Ce"
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "immeuble",
-       "x": 540,
-       "y": 1460,
-       "terne": true
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 640,
-       "txt": "ELLE A DORMI TOUTE LA NUIT",
-       "fond": "blanc",
-       "couleur": "encre",
-       "taille": 36,
-       "delai": 0.3
-      },
-      {
-       "t": "pin",
-       "x": 800,
-       "y": 800,
-       "delai": 0.5
-      }
-     ],
-     "au": "L'entreprise"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -123,114 +59,8 @@
    "texte": "Alors qui a changé le prix ? Personne ne le fixe. Ni l'entreprise, ni la Bourse. Il sort d'une file d'attente.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1000,
-       "txt": "QUI ?",
-       "taille": 300,
-       "couleur": "encre"
-      },
-      {
-       "t": "pin",
-       "x": 830,
-       "y": 720,
-       "delai": 0.2
-      }
-     ],
-     "jusqu": null
-    },
-    {
-     "vue": "compo",
-     "fond": "doux",
-     "elements": [
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 700,
-       "etiquette": "PAS",
-       "texte": "l’entreprise",
-       "coche": false,
-       "au": "Ni",
-       "h": 190,
-       "taille": 64
-      },
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 950,
-       "etiquette": "PAS",
-       "texte": "la Bourse",
-       "coche": false,
-       "au": "ni~2",
-       "h": 190,
-       "taille": 64
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 620,
-       "txt": "PERSONNE NE LE FIXE",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 34
-      }
-     ],
-     "au": "Personne"
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "silhouette",
-       "x": 170,
-       "y": 1250,
-       "e": 0.62,
-       "couleur": "blanc"
-      },
-      {
-       "t": "silhouette",
-       "x": 355,
-       "y": 1250,
-       "e": 0.62,
-       "couleur": "blanc"
-      },
-      {
-       "t": "silhouette",
-       "x": 540,
-       "y": 1250,
-       "e": 0.62,
-       "couleur": "blanc"
-      },
-      {
-       "t": "silhouette",
-       "x": 725,
-       "y": 1250,
-       "e": 0.62,
-       "couleur": "blanc"
-      },
-      {
-       "t": "silhouette",
-       "x": 910,
-       "y": 1250,
-       "e": 0.62,
-       "couleur": "blanc"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 700,
-       "txt": "UNE FILE D’ATTENTE",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 50
-      }
-     ],
-     "au": "Il"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -240,148 +70,8 @@
    "texte": "D'un côté, ceux qui veulent acheter. De l'autre, ceux qui veulent vendre. Plus d'acheteurs que de vendeurs : le prix monte.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "silhouette",
-       "x": 160,
-       "y": 1150,
-       "e": 0.7,
-       "couleur": "bleu"
-      },
-      {
-       "t": "silhouette",
-       "x": 350,
-       "y": 1150,
-       "e": 0.7,
-       "couleur": "bleu"
-      },
-      {
-       "t": "pilule",
-       "x": 255,
-       "y": 1250,
-       "txt": "ACHETEURS",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 34
-      },
-      {
-       "t": "silhouette",
-       "x": 730,
-       "y": 1150,
-       "e": 0.7,
-       "couleur": "blanc",
-       "au": "De"
-      },
-      {
-       "t": "silhouette",
-       "x": 920,
-       "y": 1150,
-       "e": 0.7,
-       "couleur": "blanc",
-       "au": "De"
-      },
-      {
-       "t": "pilule",
-       "x": 825,
-       "y": 1250,
-       "txt": "VENDEURS",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 34,
-       "au": "De"
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1000,
-       "txt": "↔",
-       "taille": 120,
-       "couleur": "encre",
-       "au": "De"
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "doux",
-     "elements": [
-      {
-       "t": "silhouette",
-       "x": 110,
-       "y": 900,
-       "e": 0.42,
-       "couleur": "bleu"
-      },
-      {
-       "t": "silhouette",
-       "x": 235,
-       "y": 900,
-       "e": 0.42,
-       "couleur": "bleu"
-      },
-      {
-       "t": "silhouette",
-       "x": 360,
-       "y": 900,
-       "e": 0.42,
-       "couleur": "bleu"
-      },
-      {
-       "t": "silhouette",
-       "x": 485,
-       "y": 900,
-       "e": 0.42,
-       "couleur": "bleu"
-      },
-      {
-       "t": "silhouette",
-       "x": 900,
-       "y": 900,
-       "e": 0.42,
-       "couleur": "blanc"
-      },
-      {
-       "t": "pilule",
-       "x": 300,
-       "y": 960,
-       "txt": "4 ACHETEURS",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 30
-      },
-      {
-       "t": "pilule",
-       "x": 900,
-       "y": 960,
-       "txt": "1 VENDEUR",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 30
-      },
-      {
-       "t": "courbe",
-       "x": 100,
-       "y": 1030,
-       "l": 880,
-       "h": 360,
-       "sens": "hausse",
-       "couleur": "vert",
-       "titre": "LE PRIX"
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1500,
-       "txt": "LE PRIX MONTE",
-       "taille": 84,
-       "couleur": "vert",
-       "au": "prix",
-       "delai": -0.1
-      }
-     ],
-     "au": "Plus"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -391,106 +81,8 @@
    "texte": "Plus de vendeurs que d'acheteurs : le prix baisse. Comme sur n'importe quel marché.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "silhouette",
-       "x": 180,
-       "y": 900,
-       "e": 0.42,
-       "couleur": "bleu"
-      },
-      {
-       "t": "silhouette",
-       "x": 560,
-       "y": 900,
-       "e": 0.42,
-       "couleur": "blanc"
-      },
-      {
-       "t": "silhouette",
-       "x": 685,
-       "y": 900,
-       "e": 0.42,
-       "couleur": "blanc"
-      },
-      {
-       "t": "silhouette",
-       "x": 810,
-       "y": 900,
-       "e": 0.42,
-       "couleur": "blanc"
-      },
-      {
-       "t": "silhouette",
-       "x": 935,
-       "y": 900,
-       "e": 0.42,
-       "couleur": "blanc"
-      },
-      {
-       "t": "pilule",
-       "x": 180,
-       "y": 960,
-       "txt": "1 ACHETEUR",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 30
-      },
-      {
-       "t": "pilule",
-       "x": 750,
-       "y": 960,
-       "txt": "4 VENDEURS",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 30
-      },
-      {
-       "t": "courbe",
-       "x": 100,
-       "y": 1030,
-       "l": 880,
-       "h": 360,
-       "sens": "baisse",
-       "couleur": "rouge",
-       "titre": "LE PRIX"
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1500,
-       "txt": "LE PRIX BAISSE",
-       "taille": 84,
-       "couleur": "rouge",
-       "au": "prix",
-       "delai": -0.1
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "doux",
-     "elements": [
-      {
-       "t": "boutique",
-       "x": 540,
-       "y": 1300,
-       "e": 1.2,
-       "enseigne": "MARCHÉ"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 640,
-       "txt": "COMME PARTOUT",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 44
-      }
-     ],
-     "au": "Comme"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -500,80 +92,8 @@
    "texte": "Et pourquoi veulent-ils acheter ou vendre ? Les résultats de l'entreprise. Une annonce. Les taux d'intérêt. Et parfois, juste l'humeur du jour.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1000,
-       "txt": "POURQUOI ?",
-       "taille": 150,
-       "couleur": "blanc"
-      },
-      {
-       "t": "pin",
-       "x": 540,
-       "y": 740,
-       "delai": 0.2
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 620,
-       "etiquette": "1",
-       "texte": "Les résultats",
-       "h": 170,
-       "taille": 64
-      },
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 820,
-       "etiquette": "2",
-       "texte": "Une annonce",
-       "au": "Une",
-       "h": 170,
-       "taille": 64
-      },
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 1020,
-       "etiquette": "3",
-       "texte": "Les taux d’intérêt",
-       "au": "taux",
-       "h": 170,
-       "taille": 64
-      }
-     ],
-     "au": "Les"
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "titre",
-       "x": 540,
-       "y": 900,
-       "lignes": [
-        "Et parfois…",
-        "l’humeur",
-        "du jour"
-       ],
-       "taille": 110,
-       "couleur": "blanc",
-       "accent": 1
-      }
-     ],
-     "au": "Et~2"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -583,90 +103,8 @@
    "texte": "Sur un jour, le prix n'est donc qu'un avis. Sur des années, il a tendance à suivre les bénéfices. Mais quand on multiplie ce prix par toutes les actions, on obtient un chiffre énorme. C'est la partie deux.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "courbe",
-       "x": 100,
-       "y": 640,
-       "sens": "zigzag",
-       "titre": "SUR UN JOUR"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1260,
-       "txt": "UN AVIS, RIEN DE PLUS",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 40,
-       "au": "avis"
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "doux",
-     "elements": [
-      {
-       "t": "courbe",
-       "x": 100,
-       "y": 640,
-       "sens": "hausse",
-       "titre": "SUR DES ANNÉES"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1260,
-       "txt": "LE PRIX SUIT LES BÉNÉFICES",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 38,
-       "au": "bénéfices"
-      }
-     ],
-     "au": "Sur~2"
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "titre",
-       "x": 540,
-       "y": 820,
-       "lignes": [
-        "ce prix ×",
-        "toutes les actions"
-       ],
-       "taille": 90,
-       "couleur": "blanc",
-       "accent": -1
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1260,
-       "txt": "= ?",
-       "taille": 240,
-       "couleur": "blanc",
-       "bloc": "bleu",
-       "au": "chiffre"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1440,
-       "txt": "PARTIE 2",
-       "fond": "blanc",
-       "couleur": "bleu",
-       "taille": 56,
-       "au": "partie"
-      }
-     ],
-     "au": "Mais"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -703,5 +141,294 @@
    "titre": "",
    "sous_titre": ""
   }
- ]
+ ],
+ "monde": {
+  "camera": [
+   {
+    "cx": 540,
+    "cy": 1400,
+    "z": 0.92
+   },
+   {
+    "au": "p6:Sur",
+    "cx": 2040,
+    "cy": 1040,
+    "z": 1.0,
+    "duree": 1.1
+   }
+  ],
+  "elements": [
+   {
+    "t": "immeuble",
+    "x": 540,
+    "y": 1030,
+    "e": 0.3
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1075,
+    "txt": "ELLE DORT",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 30,
+    "au": "p1:dormi",
+    "jusqu_a": "p2:Alors"
+   },
+   {
+    "t": "coche",
+    "x": 680,
+    "y": 920,
+    "ok": false,
+    "au": "p2:Ni",
+    "jusqu_a": "p3:D'un"
+   },
+   {
+    "t": "jeton",
+    "x": 540,
+    "y": 1215,
+    "taille": 150
+   },
+   {
+    "t": "prix",
+    "x": 540,
+    "y": 1400,
+    "v0": 50,
+    "taille": 90,
+    "valeurs": [
+     {
+      "au": "p1:53",
+      "v": 53
+     },
+     {
+      "au": "p3:monte",
+      "v": 56
+     },
+     {
+      "au": "p4:baisse",
+      "v": 49
+     },
+     {
+      "au": "p5:résultats",
+      "v": 52
+     },
+     {
+      "au": "p5:annonce",
+      "v": 47
+     },
+     {
+      "au": "p5:taux",
+      "v": 50
+     },
+     {
+      "au": "p5:l'humeur",
+      "v": 54
+     }
+    ]
+   },
+   {
+    "t": "pin",
+    "x": 760,
+    "y": 1300,
+    "au": "p2:qui",
+    "jusqu_a": "p3:D'un"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1540,
+    "txt": "UNE FILE D’ATTENTE",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 44,
+    "au": "p2:file",
+    "jusqu_a": "p3:D'un"
+   },
+   {
+    "t": "silhouette",
+    "x": 110,
+    "y": 1620,
+    "e": 0.5,
+    "couleur": "bleu",
+    "au": "p3:D'un",
+    "delai": 0.0
+   },
+   {
+    "t": "silhouette",
+    "x": 250,
+    "y": 1620,
+    "e": 0.5,
+    "couleur": "bleu",
+    "au": "p3:D'un",
+    "delai": 0.08
+   },
+   {
+    "t": "silhouette",
+    "x": 390,
+    "y": 1620,
+    "e": 0.5,
+    "couleur": "bleu",
+    "au": "p3:D'un",
+    "delai": 0.16,
+    "jusqu_a": "p4:Plus"
+   },
+   {
+    "t": "silhouette",
+    "x": 110,
+    "y": 1850,
+    "e": 0.5,
+    "couleur": "bleu",
+    "au": "p3:D'un",
+    "delai": 0.24,
+    "jusqu_a": "p4:Plus"
+   },
+   {
+    "t": "silhouette",
+    "x": 250,
+    "y": 1850,
+    "e": 0.5,
+    "couleur": "bleu",
+    "au": "p3:D'un",
+    "delai": 0.32,
+    "jusqu_a": "p4:Plus"
+   },
+   {
+    "t": "pilule",
+    "x": 250,
+    "y": 1925,
+    "txt": "ACHETEURS",
+    "fond": "bleu",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p3:acheter"
+   },
+   {
+    "t": "silhouette",
+    "x": 690,
+    "y": 1620,
+    "e": 0.5,
+    "couleur": "blanc",
+    "au": "p3:De",
+    "delai": 0.0
+   },
+   {
+    "t": "silhouette",
+    "x": 830,
+    "y": 1620,
+    "e": 0.5,
+    "couleur": "blanc",
+    "au": "p3:De",
+    "delai": 0.08
+   },
+   {
+    "t": "silhouette",
+    "x": 970,
+    "y": 1620,
+    "e": 0.5,
+    "couleur": "blanc",
+    "au": "p4:vendeurs",
+    "delai": 0.16
+   },
+   {
+    "t": "silhouette",
+    "x": 690,
+    "y": 1850,
+    "e": 0.5,
+    "couleur": "blanc",
+    "au": "p4:vendeurs",
+    "delai": 0.24
+   },
+   {
+    "t": "silhouette",
+    "x": 830,
+    "y": 1850,
+    "e": 0.5,
+    "couleur": "blanc",
+    "au": "p4:vendeurs",
+    "delai": 0.32
+   },
+   {
+    "t": "pilule",
+    "x": 830,
+    "y": 1925,
+    "txt": "VENDEURS",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 40,
+    "au": "p3:vendre"
+   },
+   {
+    "t": "pilule",
+    "x": 220,
+    "y": 900,
+    "txt": "LES RÉSULTATS",
+    "fond": "blanc",
+    "couleur": "encre",
+    "taille": 30,
+    "au": "p5:résultats"
+   },
+   {
+    "t": "pilule",
+    "x": 860,
+    "y": 900,
+    "txt": "UNE ANNONCE",
+    "fond": "blanc",
+    "couleur": "encre",
+    "taille": 30,
+    "au": "p5:annonce"
+   },
+   {
+    "t": "pilule",
+    "x": 220,
+    "y": 985,
+    "txt": "LES TAUX",
+    "fond": "blanc",
+    "couleur": "encre",
+    "taille": 30,
+    "au": "p5:taux"
+   },
+   {
+    "t": "pilule",
+    "x": 860,
+    "y": 985,
+    "txt": "L’HUMEUR DU JOUR",
+    "fond": "blanc",
+    "couleur": "encre",
+    "taille": 30,
+    "au": "p5:l'humeur"
+   },
+   {
+    "t": "courbe",
+    "x": 1600,
+    "y": 600,
+    "l": 880,
+    "h": 400,
+    "sens": "zigzag",
+    "titre": "SUR UN JOUR : UN AVIS",
+    "au": "p6:Sur",
+    "duree": 1.2
+   },
+   {
+    "t": "courbe",
+    "x": 1600,
+    "y": 1050,
+    "l": 880,
+    "h": 400,
+    "sens": "hausse",
+    "titre": "SUR DES ANNÉES : LES BÉNÉFICES",
+    "au": "p6:années",
+    "duree": 1.5
+   },
+   {
+    "t": "gros",
+    "x": 2040,
+    "y": 1640,
+    "txt": "PARTIE 2",
+    "taille": 150,
+    "couleur": "blanc",
+    "bloc": "bleu",
+    "au": "p6:partie"
+   }
+  ]
+ }
 }
