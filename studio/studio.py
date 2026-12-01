@@ -222,8 +222,21 @@ def _nombres(s):
 
 def nombres_ok(ref, hyp):
     """Les grands nombres écrits en chiffres dans le texte doivent être entendus à l'identique (180 000 ≠ 280 000)."""
-    r = _nombres(ref)
-    return not r or r == _nombres(hyp)
+    r = _nombres(ref); h = _nombres(hyp)
+    if not r or r == h: return True
+    # la transcription écrit parfois un nombre en lettres (« cent actions » pour « 100 actions », cas du 01/12/2026) : on l'accepte
+    # s'il est entendu en toutes lettres, isolé (ni précédé ni suivi d'un autre mot de nombre), et si aucun autre nombre en chiffres ne s'ajoute.
+    if any(x not in r for x in h): return False
+    mh = _mots(re.sub(r"\d+", " ", hyp)); reste = list(r)
+    for x in h: reste.remove(x)
+    for n in reste:
+        t = _mots(str(n)); ok = False
+        for i in range(len(mh) - len(t) + 1):
+            if mh[i:i + len(t)] == t and (i == 0 or mh[i - 1] not in _MOTS_NOMBRE) and (i + len(t) == len(mh) or mh[i + len(t)] not in _MOTS_NOMBRE): ok = True; break
+        if not ok: return False
+    return True
+_MOTS_NOMBRE = {"un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize", "vingt", "trente", "quarante",
+                "cinquante", "soixante", "cent", "mille", "million", "milliard"}
 
 def _mots(s):
     from num2words import num2words
