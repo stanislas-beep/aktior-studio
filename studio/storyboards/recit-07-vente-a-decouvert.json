@@ -6,9 +6,14 @@
  "collection": "recit",
  "titre": "Vendre une action que tu n'as pas : la vente à découvert",
  "voix": {
-  "moteur": "pocket",
-  "locuteur": "estelle",
-  "temperature": 0.7
+  "moteur": "kyutai",
+  "locuteur": "unmute-prod-website/developpeuse-3.wav",
+  "temperature": 0.75,
+  "cfg": 2.0,
+  "post": "claire",
+  "genre": "f",
+  "chaine": 2,
+  "tempo": 1.08
  },
  "couverture": {
   "titre": [
@@ -43,527 +48,41 @@
    "texte": "Tu penses qu'une action va baisser. Tu peux gagner de l'argent quand même. Comment ? En vendant une action que tu n'as pas.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "courbe",
-       "x": 100,
-       "y": 660,
-       "sens": "baisse",
-       "couleur": "rouge"
-      },
-      {
-       "t": "pin",
-       "x": 880,
-       "y": 1000,
-       "delai": 1.0
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "billet",
-       "x": 540,
-       "y": 960,
-       "e": 2.0
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1260,
-       "txt": "GAGNER QUAND ÇA BAISSE",
-       "fond": "blanc",
-       "couleur": "encre",
-       "taille": 42,
-       "delai": 0.2
-      }
-     ],
-     "au": "Tu~2"
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "jeton",
-       "x": 540,
-       "y": 940,
-       "taille": 300,
-       "opacite": 0.3
-      },
-      {
-       "t": "pin",
-       "x": 700,
-       "y": 780,
-       "delai": 0.2
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1260,
-       "txt": "UNE ACTION QUE TU N’AS PAS",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 40,
-       "delai": 0.3
-      }
-     ],
-     "au": "En"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
   {
    "id": "p2",
    "gabarit": "recit",
-   "texte": "Ça s'appelle la vente à découvert. Quatre gestes. Tu empruntes l'action à un autre investisseur. Tu la vends tout de suite. Plus tard, tu la rachètes. Et tu la rends à son propriétaire.",
+   "texte": "Ça s'appelle la vente à découvert. Tu empruntes une action à un autre investisseur. Tu la vends tout de suite, 100 euros.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "bleu",
-     "elements": [
-      {
-       "t": "titre",
-       "x": 540,
-       "y": 940,
-       "lignes": [
-        "la vente",
-        "à découvert"
-       ],
-       "taille": 130,
-       "couleur": "blanc",
-       "accent": -1
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 640,
-       "txt": "1 · TU EMPRUNTES",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 46
-      },
-      {
-       "t": "silhouette",
-       "x": 250,
-       "y": 1400,
-       "e": 1.0,
-       "couleur": "blanc"
-      },
-      {
-       "t": "pilule",
-       "x": 250,
-       "y": 1490,
-       "txt": "TOI",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 30
-      },
-      {
-       "t": "silhouette",
-       "x": 830,
-       "y": 1400,
-       "e": 1.0,
-       "couleur": "pale"
-      },
-      {
-       "t": "pilule",
-       "x": 830,
-       "y": 1490,
-       "txt": "LE PRÊTEUR",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 30
-      },
-      {
-       "t": "jeton",
-       "x": 830,
-       "y": 960,
-       "taille": 150,
-       "vol": {
-        "a": [
-         250,
-         960
-        ],
-        "au": "empruntes",
-        "duree": 0.8
-       }
-      }
-     ],
-     "au": "Quatre"
-    },
-    {
-     "vue": "compo",
-     "fond": "doux",
-     "elements": [
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 640,
-       "txt": "2 · TU VENDS",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 46
-      },
-      {
-       "t": "silhouette",
-       "x": 250,
-       "y": 1400,
-       "e": 1.0,
-       "couleur": "blanc"
-      },
-      {
-       "t": "pilule",
-       "x": 250,
-       "y": 1490,
-       "txt": "TOI",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 30
-      },
-      {
-       "t": "silhouette",
-       "x": 830,
-       "y": 1400,
-       "e": 1.0,
-       "couleur": "bleu"
-      },
-      {
-       "t": "pilule",
-       "x": 830,
-       "y": 1490,
-       "txt": "UN ACHETEUR",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 30
-      },
-      {
-       "t": "jeton",
-       "x": 250,
-       "y": 960,
-       "taille": 150,
-       "vol": {
-        "a": [
-         830,
-         960
-        ],
-        "au": "vends",
-        "duree": 0.8
-       }
-      },
-      {
-       "t": "billet",
-       "x": 830,
-       "y": 960,
-       "valeur": "100",
-       "vol": {
-        "a": [
-         250,
-         960
-        ],
-        "au": "vends",
-        "delai": 0.5,
-        "duree": 0.8,
-        "arc": -120
-       },
-       "au": "vends",
-       "delai": 0.45
-      }
-     ],
-     "delai": -0.5,
-     "au": "vends"
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 640,
-       "txt": "3 · TU RACHÈTES",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 46
-      },
-      {
-       "t": "silhouette",
-       "x": 250,
-       "y": 1400,
-       "e": 1.0,
-       "couleur": "blanc"
-      },
-      {
-       "t": "pilule",
-       "x": 250,
-       "y": 1490,
-       "txt": "TOI",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 30
-      },
-      {
-       "t": "silhouette",
-       "x": 830,
-       "y": 1400,
-       "e": 1.0,
-       "couleur": "bleu"
-      },
-      {
-       "t": "pilule",
-       "x": 830,
-       "y": 1490,
-       "txt": "UN VENDEUR",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 30
-      },
-      {
-       "t": "jeton",
-       "x": 830,
-       "y": 960,
-       "taille": 150,
-       "vol": {
-        "a": [
-         250,
-         960
-        ],
-        "au": "rachètes",
-        "duree": 0.8
-       }
-      },
-      {
-       "t": "billet",
-       "x": 250,
-       "y": 960,
-       "valeur": "70",
-       "vol": {
-        "a": [
-         830,
-         960
-        ],
-        "au": "rachètes",
-        "delai": 0.1,
-        "duree": 0.8,
-        "arc": -120,
-        "disparait": false
-       },
-       "jusqu_a": null
-      }
-     ],
-     "au": "Plus"
-    },
-    {
-     "vue": "compo",
-     "fond": "doux",
-     "elements": [
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 640,
-       "txt": "4 · TU RENDS",
-       "fond": "bleu",
-       "couleur": "blanc",
-       "taille": 46
-      },
-      {
-       "t": "silhouette",
-       "x": 250,
-       "y": 1400,
-       "e": 1.0,
-       "couleur": "blanc"
-      },
-      {
-       "t": "pilule",
-       "x": 250,
-       "y": 1490,
-       "txt": "TOI",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 30
-      },
-      {
-       "t": "silhouette",
-       "x": 830,
-       "y": 1400,
-       "e": 1.0,
-       "couleur": "pale"
-      },
-      {
-       "t": "pilule",
-       "x": 830,
-       "y": 1490,
-       "txt": "LE PRÊTEUR",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 30
-      },
-      {
-       "t": "jeton",
-       "x": 250,
-       "y": 960,
-       "taille": 150,
-       "vol": {
-        "a": [
-         830,
-         960
-        ],
-        "au": "rends",
-        "duree": 0.8
-       }
-      },
-      {
-       "t": "coche",
-       "x": 830,
-       "y": 780,
-       "au": "rends",
-       "delai": 0.9
-      }
-     ],
-     "au": "Et"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
   {
    "id": "p3",
    "gabarit": "recit",
-   "texte": "Si le prix a baissé, c'est gagné. Prix de vente : 100 euros. Prix de rachat : 70 euros. Tu gardes 30 euros, moins les frais d'emprunt.",
+   "texte": "Plus tard, le prix a baissé. Tu rachètes la même action, 70 euros. Tu la rends à son propriétaire. Et tu gardes la différence : 30 euros, moins les frais d'emprunt.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 640,
-       "txt": "SI LE PRIX BAISSE",
-       "fond": "vert",
-       "couleur": "blanc",
-       "taille": 46
-      },
-      {
-       "t": "courbe",
-       "x": 100,
-       "y": 720,
-       "l": 880,
-       "h": 440,
-       "sens": "baisse",
-       "couleur": "vert",
-       "titre": "LE PRIX",
-       "duree": 0.9,
-       "jusqu_a": "Prix"
-      },
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 760,
-       "etiquette": "PRIX DE VENTE",
-       "texte": "100 €",
-       "au": "vente",
-       "h": 190,
-       "taille": 76
-      },
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 1000,
-       "etiquette": "PRIX DE RACHAT",
-       "texte": "70 €",
-       "au": "rachat",
-       "h": 190,
-       "taille": 76
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1440,
-       "txt": "+ 30 €",
-       "taille": 200,
-       "couleur": "blanc",
-       "bloc": "vert",
-       "au": "30"
-      }
-     ],
-     "impacts": [
-      "30"
-     ]
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
   {
    "id": "p4",
    "gabarit": "recit",
-   "texte": "Mais si le prix monte, tu dois racheter quand même. Prix de vente : 100 euros. Prix de rachat : 150 euros. Tu perds 50 euros.",
+   "texte": "Mais si le prix monte, tu dois racheter quand même. Tu avais vendu 100 euros. Tu rachètes 150. Tu perds 50 euros.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 640,
-       "txt": "SI LE PRIX MONTE",
-       "fond": "rouge",
-       "couleur": "blanc",
-       "taille": 46
-      },
-      {
-       "t": "courbe",
-       "x": 100,
-       "y": 720,
-       "l": 880,
-       "h": 440,
-       "sens": "hausse",
-       "couleur": "rouge",
-       "titre": "LE PRIX",
-       "duree": 0.9,
-       "jusqu_a": "Prix"
-      },
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 760,
-       "etiquette": "PRIX DE VENTE",
-       "texte": "100 €",
-       "au": "vente",
-       "h": 190,
-       "taille": 76
-      },
-      {
-       "t": "carte",
-       "x": 100,
-       "y": 1000,
-       "etiquette": "PRIX DE RACHAT",
-       "texte": "150 €",
-       "au": "rachat",
-       "h": 190,
-       "taille": 76
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1440,
-       "txt": "− 50 €",
-       "taille": 200,
-       "couleur": "blanc",
-       "bloc": "rouge",
-       "au": "perds"
-      }
-     ],
-     "impacts": [
-      "perds"
-     ]
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -573,117 +92,8 @@
    "texte": "Et voilà le piège. Une action ne peut pas tomber sous zéro : ton gain est limité. Mais elle peut monter sans limite. Ta perte aussi.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1000,
-       "txt": "LE PIÈGE",
-       "taille": 200,
-       "couleur": "blanc",
-       "bloc": "rouge"
-      }
-     ],
-     "impacts": [
-      "piège"
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "clair",
-     "elements": [
-      {
-       "t": "courbe",
-       "x": 100,
-       "y": 640,
-       "pts": [
-        0.2,
-        0.3,
-        0.28,
-        0.45,
-        0.5,
-        0.65,
-        0.7,
-        0.85,
-        0.92,
-        1.0
-       ],
-       "couleur": "encre",
-       "titre": "ELLE NE DESCEND PAS SOUS 0 €"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1240,
-       "txt": "PLANCHER : 0 €",
-       "fond": "encre",
-       "couleur": "blanc",
-       "taille": 44,
-       "au": "zéro"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1360,
-       "txt": "TON GAIN EST LIMITÉ",
-       "fond": "vert",
-       "couleur": "blanc",
-       "taille": 44,
-       "au": "gain"
-      }
-     ],
-     "au": "Une"
-    },
-    {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "courbe",
-       "x": 100,
-       "y": 640,
-       "pts": [
-        0.95,
-        0.9,
-        0.85,
-        0.75,
-        0.7,
-        0.55,
-        0.45,
-        0.3,
-        0.15,
-        0
-       ],
-       "couleur": "rouge",
-       "titre": "ELLE PEUT MONTER SANS LIMITE"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1240,
-       "txt": "PAS DE PLAFOND",
-       "fond": "blanc",
-       "couleur": "encre",
-       "taille": 44,
-       "au": "sans"
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1440,
-       "txt": "TA PERTE AUSSI",
-       "taille": 100,
-       "couleur": "blanc",
-       "bloc": "rouge",
-       "au": "perte"
-      }
-     ],
-     "impacts": [
-      "perte"
-     ],
-     "au": "Mais"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -693,59 +103,8 @@
    "texte": "En octobre 2008, des fonds d'investissement l'ont appris en deux jours, sur une seule action : Volkswagen. C'est la partie deux.",
    "vues": [
     {
-     "vue": "compo",
-     "fond": "nuit",
-     "elements": [
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1080,
-       "txt": "2008",
-       "taille": 340,
-       "couleur": "blanc"
-      }
-     ]
-    },
-    {
-     "vue": "compo",
-     "fond": "bleu",
-     "elements": [
-      {
-       "t": "voiture",
-       "x": 540,
-       "y": 1150,
-       "e": 1.3
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 660,
-       "txt": "UNE SEULE ACTION",
-       "fond": "blanc",
-       "couleur": "bleu",
-       "taille": 44
-      },
-      {
-       "t": "gros",
-       "x": 540,
-       "y": 1400,
-       "txt": "Volkswagen",
-       "taille": 130,
-       "couleur": "blanc",
-       "au": "Volkswagen"
-      },
-      {
-       "t": "pilule",
-       "x": 540,
-       "y": 1500,
-       "txt": "PARTIE 2",
-       "fond": "blanc",
-       "couleur": "bleu",
-       "taille": 50,
-       "au": "partie"
-      }
-     ],
-     "au": "sur"
+     "vue": "monde",
+     "fond": "clair"
     }
    ]
   },
@@ -782,5 +141,351 @@
    "titre": "",
    "sous_titre": ""
   }
- ]
+ ],
+ "monde": {
+  "camera": [
+   {
+    "cx": 540,
+    "cy": 1200,
+    "z": 1.02
+   },
+   {
+    "au": "p6:En",
+    "cx": 2040,
+    "cy": 1010,
+    "z": 1.0,
+    "duree": 1.1
+   }
+  ],
+  "elements": [
+   {
+    "t": "immeuble",
+    "x": 880,
+    "y": 1300,
+    "e": 0.45,
+    "enseigne": "LA BOURSE"
+   },
+   {
+    "t": "prix",
+    "x": 840,
+    "y": 900,
+    "v0": 100,
+    "taille": 70,
+    "valeurs": [
+     {
+      "au": "p3:baissé",
+      "v": 70
+     },
+     {
+      "au": "p4:Mais",
+      "v": 100,
+      "duree": 0.3
+     },
+     {
+      "au": "p4:monte",
+      "v": 150
+     },
+     {
+      "au": "p5:zéro",
+      "v": 0,
+      "duree": 1.2
+     },
+     {
+      "au": "p5:monter",
+      "v": 1000,
+      "duree": 2.6
+     }
+    ]
+   },
+   {
+    "t": "silhouette",
+    "x": 540,
+    "y": 1300,
+    "e": 0.75,
+    "couleur": "bleu"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1375,
+    "txt": "TOI",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 40
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1480,
+    "txt": "TU N’AS PAS L’ACTION",
+    "fond": "blanc",
+    "couleur": "encre",
+    "taille": 32,
+    "au": "p1:n'as",
+    "jusqu_a": "p2:Ça"
+   },
+   {
+    "t": "silhouette",
+    "x": 200,
+    "y": 1300,
+    "e": 0.75,
+    "couleur": "doux",
+    "au": "p2:empruntes",
+    "delai": -0.5
+   },
+   {
+    "t": "pilule",
+    "x": 200,
+    "y": 1375,
+    "txt": "IL TE PRÊTE",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 30,
+    "au": "p2:empruntes",
+    "delai": -0.5
+   },
+   {
+    "t": "jeton",
+    "x": 200,
+    "y": 920,
+    "taille": 130,
+    "au": "p2:empruntes",
+    "delai": -0.5,
+    "vol": {
+     "a": [
+      540,
+      920
+     ],
+     "au": "p2:empruntes",
+     "delai": -0.5,
+     "duree": 0.9,
+     "arc": 170
+    },
+    "jusqu_a": "p2:vends"
+   },
+   {
+    "t": "jeton",
+    "x": 540,
+    "y": 920,
+    "taille": 130,
+    "au": "p2:vends",
+    "delai": 0,
+    "vol": {
+     "a": [
+      880,
+      1040
+     ],
+     "au": "p2:vends",
+     "delai": 0,
+     "duree": 0.9,
+     "arc": 170,
+     "disparait": true
+    }
+   },
+   {
+    "t": "billet",
+    "x": 880,
+    "y": 1040,
+    "e": 0.62,
+    "valeur": "100",
+    "au": "p2:vends",
+    "delai": 0.4,
+    "vol": {
+     "a": [
+      540,
+      1215
+     ],
+     "au": "p2:vends",
+     "delai": 0.4,
+     "duree": 0.9,
+     "arc": -150
+    },
+    "jusqu_a": "p3:rachètes"
+   },
+   {
+    "t": "billet",
+    "x": 540,
+    "y": 1215,
+    "e": 0.62,
+    "valeur": "70",
+    "au": "p3:rachètes",
+    "delai": 0,
+    "vol": {
+     "a": [
+      880,
+      1040
+     ],
+     "au": "p3:rachètes",
+     "delai": 0,
+     "duree": 0.9,
+     "arc": -150,
+     "disparait": true
+    }
+   },
+   {
+    "t": "billet",
+    "x": 540,
+    "y": 1215,
+    "e": 0.62,
+    "valeur": "30",
+    "au": "p3:rachètes",
+    "delai": 0.5,
+    "jusqu_a": "p4:Mais"
+   },
+   {
+    "t": "jeton",
+    "x": 880,
+    "y": 1040,
+    "taille": 130,
+    "au": "p3:rachètes",
+    "delai": 0.3,
+    "vol": {
+     "a": [
+      540,
+      920
+     ],
+     "au": "p3:rachètes",
+     "delai": 0.3,
+     "duree": 0.9,
+     "arc": 170
+    },
+    "jusqu_a": "p3:rends"
+   },
+   {
+    "t": "jeton",
+    "x": 540,
+    "y": 920,
+    "taille": 130,
+    "au": "p3:rends",
+    "delai": 0,
+    "vol": {
+     "a": [
+      200,
+      920
+     ],
+     "au": "p3:rends",
+     "delai": 0,
+     "duree": 0.9,
+     "arc": 170
+    },
+    "jusqu_a": "p4:Mais"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1480,
+    "txt": "TU GARDES 30 €",
+    "fond": "vert",
+    "couleur": "blanc",
+    "taille": 44,
+    "au": "p3:30",
+    "jusqu_a": "p4:Mais"
+   },
+   {
+    "t": "billet",
+    "x": 540,
+    "y": 1215,
+    "e": 0.62,
+    "valeur": "100",
+    "au": "p4:Mais",
+    "delai": 0,
+    "jusqu_a": "p4:rachètes"
+   },
+   {
+    "t": "billet",
+    "x": 540,
+    "y": 1215,
+    "e": 0.62,
+    "valeur": "150",
+    "au": "p4:rachètes",
+    "delai": 0,
+    "vol": {
+     "a": [
+      880,
+      1040
+     ],
+     "au": "p4:rachètes",
+     "delai": 0,
+     "duree": 0.9,
+     "arc": -150,
+     "disparait": true
+    }
+   },
+   {
+    "t": "jeton",
+    "x": 880,
+    "y": 1040,
+    "taille": 130,
+    "au": "p4:rachètes",
+    "delai": 0.3,
+    "vol": {
+     "a": [
+      540,
+      920
+     ],
+     "au": "p4:rachètes",
+     "delai": 0.3,
+     "duree": 0.9,
+     "arc": 170
+    },
+    "jusqu_a": "p5:Et"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1480,
+    "txt": "TU PERDS 50 €",
+    "fond": "rouge",
+    "couleur": "blanc",
+    "taille": 44,
+    "au": "p4:perds",
+    "jusqu_a": "p5:Et"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1480,
+    "txt": "TON GAIN : 100 € AU PLUS",
+    "fond": "vert",
+    "couleur": "blanc",
+    "taille": 34,
+    "au": "p5:gain"
+   },
+   {
+    "t": "pilule",
+    "x": 540,
+    "y": 1570,
+    "txt": "TA PERTE : SANS LIMITE",
+    "fond": "rouge",
+    "couleur": "blanc",
+    "taille": 34,
+    "au": "p5:perte"
+   },
+   {
+    "t": "voiture",
+    "x": 2040,
+    "y": 1180,
+    "e": 1.1
+   },
+   {
+    "t": "pilule",
+    "x": 2040,
+    "y": 700,
+    "txt": "OCTOBRE 2008",
+    "fond": "encre",
+    "couleur": "blanc",
+    "taille": 50
+   },
+   {
+    "t": "gros",
+    "x": 2040,
+    "y": 1420,
+    "txt": "PARTIE 2",
+    "taille": 150,
+    "couleur": "blanc",
+    "bloc": "bleu",
+    "au": "p6:partie"
+   }
+  ]
+ }
 }
