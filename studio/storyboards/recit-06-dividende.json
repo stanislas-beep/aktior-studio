@@ -13,7 +13,8 @@
   "post": "claire",
   "genre": "f",
   "chaine": 2,
-  "tempo": 1.08
+  "tempo": 1.08,
+  "graine": 4
  },
  "couverture": {
   "titre": [
