@@ -144,9 +144,9 @@
  "monde": {
   "camera": [
    {
-    "cx": 900,
+    "cx": 860,
     "cy": 1090,
-    "z": 0.68
+    "z": 0.64
    },
    {
     "au": "p2:Aujourd'hui",
@@ -171,9 +171,9 @@
    },
    {
     "au": "p6:Tout",
-    "cx": 900,
+    "cx": 860,
     "cy": 1090,
-    "z": 0.68,
+    "z": 0.64,
     "duree": 1.1
    }
   ],
@@ -192,7 +192,7 @@
     "enseigne": "BOUTIQUE N° 2",
     "opacite": 0.3,
     "au": "p1:deuxième",
-    "jusqu_a": "p6:deuxième"
+    "jusqu_a": "p2:Aujourd'hui"
    },
    {
     "t": "pin",
@@ -207,7 +207,7 @@
     "y": 1000,
     "e": 0.8,
     "enseigne": "BOUTIQUE N° 2",
-    "au": "p6:deuxième"
+    "au": "p6:Tout"
    },
    {
     "t": "pin",

@@ -1,7 +1,7 @@
 from monde_kit import *
 A = "recit-10-une-action"
 toi = (1080, 2150)
-monde = {"camera": [{"cx": 540, "cy": 1010, "z": 1.0}, cam("p2:Imagine", 600, 1440, .68), cam("p3:Une", 700, 1880, .8), cam("p4:Premier", 540, 1749, .95), cam("p5:Deuxième", -960, 1040, 1.0, 1.1), cam("p6:Mais", 540, 1010, 1.0, 1.1)],
+monde = {"camera": [{"cx": 540, "cy": 1010, "z": 1.0}, cam("p2:Imagine", 600, 1440, .68), cam("p3:Une", 700, 1880, .8), cam("p4:Premier", 640, 1800, .8), cam("p5:Deuxième", -960, 1040, 1.0, 1.1), cam("p6:Mais", 540, 1010, 1.0, 1.1)],
  "elements": [
   {"t": "boutique", "x": 540, "y": 1000, "e": 1.15},
   {"t": "billet", "x": 800, "y": 1290, "e": 1.1, "valeur": "1000", "au": "p1:1", "jusqu_a": "p2:Imagine"}, {"t": "pin", "x": 880, "y": 700, "au": "p1:quoi", "jusqu_a": "p2:Imagine"},
@@ -15,7 +15,7 @@ monde = {"camera": [{"cx": 540, "cy": 1010, "z": 1.0}, cam("p2:Imagine", 600, 14
   pil(540, 2370, "1 % DE LA BOULANGERIE", "p3:centième", fond="bleu", taille=46, jusqu_a="p4:Premier"),
   pil(toi[0] - 60, 1650, "TITRE DE PROPRIÉTÉ", "p3:titre", taille=30, jusqu_a="p4:Premier"),
   {"t": "flux", "de": [250, 1330], "vers_grille": G, "n": 100, "duree": 1.7, "vol": .55, "au": "p4:distribue", "r": 20, "reste": True, "jusqu_a": "p5:Deuxième"},
-  {"t": "prix", "x": CXM + 150, "y": CYM - 70, "v0": 50, "signe": True, "taille": 40, "au": "p4:50", "jusqu_a": "p5:Deuxième"},
+  {"t": "prix", "x": toi[0], "y": 1720, "v0": 50, "signe": True, "taille": 44, "au": "p4:50", "jusqu_a": "p5:Deuxième"},
   pil(CXM, CYM + 90, "LE DIVIDENDE", "p4:dividende", fond="bleu", taille=30, jusqu_a="p5:Deuxième"),
   {"t": "votant", "x": -1330, "y": 1420, "e": .72, "couleur": "blanc", "leve_au": "p5:votent"}, {"t": "votant", "x": -1083, "y": 1420, "e": .72, "couleur": "bleu", "leve_au": "p5:votent", "leve_delai": .12},
   {"t": "votant", "x": -837, "y": 1420, "e": .72, "couleur": "pale", "leve_au": "p5:votent", "leve_delai": .24}, {"t": "votant", "x": -590, "y": 1420, "e": .72, "couleur": "blanc", "leve_au": "p5:votent", "leve_delai": .36},

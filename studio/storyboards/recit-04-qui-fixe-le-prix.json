@@ -209,6 +209,10 @@
       "v": 49
      },
      {
+      "au": "p5:Et",
+      "v": 50
+     },
+     {
       "au": "p5:résultats",
       "v": 52
      },
@@ -293,14 +297,61 @@
     "jusqu_a": "p4:Plus"
    },
    {
-    "t": "pilule",
+    "t": "silhouette",
+    "x": 390,
+    "y": 1700,
+    "e": 0.5,
+    "couleur": "bleu",
+    "au": "p5:Et",
+    "delai": 0.16,
+    "jusqu_a": "p5:annonce"
+   },
+   {
+    "t": "silhouette",
+    "x": 110,
+    "y": 1930,
+    "e": 0.5,
+    "couleur": "bleu",
+    "au": "p5:Et",
+    "delai": 0.24,
+    "jusqu_a": "p5:annonce"
+   },
+   {
+    "t": "silhouette",
     "x": 250,
-    "y": 2005,
-    "txt": "ACHETEURS",
-    "fond": "bleu",
-    "couleur": "blanc",
-    "taille": 40,
-    "au": "p3:acheter"
+    "y": 1930,
+    "e": 0.5,
+    "couleur": "bleu",
+    "au": "p5:Et",
+    "delai": 0.32,
+    "jusqu_a": "p5:annonce"
+   },
+   {
+    "t": "silhouette",
+    "x": 390,
+    "y": 1700,
+    "e": 0.5,
+    "couleur": "bleu",
+    "au": "p5:taux",
+    "delai": 0.16
+   },
+   {
+    "t": "silhouette",
+    "x": 110,
+    "y": 1930,
+    "e": 0.5,
+    "couleur": "bleu",
+    "au": "p5:taux",
+    "delai": 0.24
+   },
+   {
+    "t": "silhouette",
+    "x": 250,
+    "y": 1930,
+    "e": 0.5,
+    "couleur": "bleu",
+    "au": "p5:taux",
+    "delai": 0.32
    },
    {
     "t": "silhouette",

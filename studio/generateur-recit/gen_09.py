@@ -1,9 +1,9 @@
 from monde_kit import *
 A = "recit-09-pagesjaunes"
 HUGO_C = dict(HUGO, cfg=3.0, post="narrative")
-pile = [820, 1040]; bq = (-90, 2150); a1, a2 = (1110, 1950), (1110, 2330)
-OV = (610, 1540, .7)
-monde = {"camera": [{"cx": 540, "cy": 1010, "z": 1.0}, cam("p3:Deux", *OV, 1.2), cam("p6:Pour", 700, 1960, .8)],
+pile = [820, 1040]; bq = (-90, 2150); a1, a2 = (1065, 1860), (1065, 2120)
+OV = (590, 1540, .66)
+monde = {"camera": [{"cx": 540, "cy": 1010, "z": 1.0}, cam("p3:Deux", *OV, .7), cam("p6:Pour", 700, 1960, .8)],
  "elements": [
   {"t": "annuaire", "x": 500, "y": 900, "e": .62}, pil(500, 1230, "PAGESJAUNES", "p2:PagesJaunes", taille=36),
   {"t": "flux", "de": [60, 1000], "a": pile, "n": 9, "duree": 1.4, "au": "p2:paient", "r": 26, "reste": True, "pile": True, "jusqu_a": "p5:distribue"},
@@ -11,9 +11,9 @@ monde = {"camera": [{"cx": 540, "cy": 1010, "z": 1.0}, cam("p3:Deux", *OV, 1.2),
   {"t": "parts", "x": 190, "y": 1600, "cote": 700, "au": "p3:Deux", "zones": [{"de": 0, "a": 53, "couleur": "gris"}, {"de": 0, "a": 53, "couleur": "bleu", "au": "p4:vend", "pas": .02}]},
   pil(540, 1540, "LES ACTIONS DE PAGESJAUNES", "p3:Deux", taille=32),
   {"t": "silhouette", "x": a1[0], "y": a1[1], "e": .62, "couleur": "bleu", "mallette": True, "au": "p3:Deux"}, {"t": "silhouette", "x": a2[0], "y": a2[1], "e": .62, "couleur": "bleu", "mallette": True, "au": "p3:Deux", "delai": .15},
-  pil(1110, 1660, "LES DEUX ACHETEURS", "p3:acheteurs", fond="bleu", taille=30),
+  pil(1085, 2200, "LES 2 ACHETEURS", "p3:acheteurs", fond="bleu", taille=28),
   pil(540, 2360, "FRANCE TÉLÉCOM VEND 54 %", "p4:France", taille=36, jusqu_a="p5:Un"),
-  {"t": "flux", "de": [a1[0], 1750], "a": [-120, 1950], "n": 8, "duree": 1.2, "au": "p4:vend", "r": 24, "arc": 200},
+  {"t": "flux", "de": [a1[0], 1680], "a": [-120, 1950], "n": 8, "duree": 1.2, "au": "p4:vend", "r": 24, "arc": 200},
   {"t": "prix", "x": 540, "y": 1420, "v0": 22, "taille": 60, "prefixe": "prix par action : ", "au": "p4:22", "jusqu_a": "p5:Un"},
   {"t": "flux", "de": pile, "vers_grille": G, "n": 100, "duree": 1.6, "vol": .55, "au": "p5:distribue", "r": 20, "reste": True},
   {"t": "prix", "x": 540, "y": 1420, "v0": 9, "signe": True, "taille": 60, "prefixe": "dividende : ", "au": "p5:9", "jusqu_a": "p6:Pour"},

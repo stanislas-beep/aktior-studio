@@ -3,7 +3,7 @@ asset de release GitHub (URL publique stable), extrait 4 images clés pour la re
 
 Usage (GitHub Actions) : python -m distribution.rendu [--video SLUG]
 """
-import argparse, json, os, pathlib, re, subprocess, sys
+import time, argparse, json, os, pathlib, re, subprocess, sys
 from .etat import Airtable, T_VIDEOS
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
@@ -64,8 +64,9 @@ def main(argv=None):
         urls = gh_release(slug, [mp4, *images])
         bon = all(rapport.get(k) for k in ("duree_ok", "format_ok", "lufs_ok", "crete_ok"))
         at.maj(T_VIDEOS, v["id"], {"Statut": "Finalisée" if bon else "Bloquée QC", "Fichier vidéo": urls[mp4.name],
-                                   "Images clés": [{"url": urls[i.name]} for i in images], "DA": "À faire",
-                                   "Storyboard JSON": sbf.read_text(), "Rapport technique": json.dumps(rapport, ensure_ascii=False, indent=1)[:90000], "Durée (s)": dur,
+                                   "Images clés": [{"url": f"{urls[i.name]}?v={int(time.time())}"} for i in images], "DA": "À faire",
+                                   **({} if "allégée" in (f.get("Storyboard JSON") or "") else {"Storyboard JSON": sbf.read_text()}),      # version allégée : on la laisse, le dépôt fait foi au prochain rendu
+                                   "Rapport technique": json.dumps(rapport, ensure_ascii=False, indent=1)[:90000], "Durée (s)": dur,
                                    "Coût (€)": 0, "Erreurs": "" if bon else "contrôle technique du rendu en échec (voir rapport)"})
         print(f"✓ {slug} : {urls[mp4.name]}"); echecs += 0 if bon else 1
     return 1 if echecs else 0
