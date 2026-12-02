@@ -6,11 +6,11 @@ nouveau(A, 12, "La boulangerie crée 25 actions : ta part rétrécit", ["ELLE CR
 BX, BY = 990, 1635                                   # bloc des 25 nouvelles actions (5 × 5), à droite de la grille
 def nv(i): r, c = divmod(i, 5); return BX + c * 70, BY + r * 70
 LARGE = (760, 1720, .6)
-monde = {"camera": [{"cx": 900, "cy": 1090, "z": .68}, cam("p2:Aujourd'hui", 600, 1440, .68, 1.1), cam("p3:Elle", *LARGE), cam("p5:Tu", 760, 1380, .62), cam("p6:Tout", 900, 1090, .68, 1.1)],
+monde = {"camera": [{"cx": 860, "cy": 1090, "z": .64}, cam("p2:Aujourd'hui", 600, 1440, .68, 1.1), cam("p3:Elle", *LARGE), cam("p5:Tu", 760, 1380, .62), cam("p6:Tout", 860, 1090, .64, 1.1)],
  "elements": [
   {"t": "boutique", "x": 540, "y": 1000, "e": 1.15},
-  {"t": "boutique", "x": 1330, "y": 1000, "e": .8, "enseigne": "BOUTIQUE N° 2", "opacite": .3, "au": "p1:deuxième", "jusqu_a": "p6:deuxième"}, {"t": "pin", "x": 1330, "y": 520, "au": "p1:deuxième", "jusqu_a": "p2:Aujourd'hui"},
-  {"t": "boutique", "x": 1330, "y": 1000, "e": .8, "enseigne": "BOUTIQUE N° 2", "au": "p6:deuxième"}, {"t": "pin", "x": 1330, "y": 520, "au": "p6:rapportera"},
+  {"t": "boutique", "x": 1330, "y": 1000, "e": .8, "enseigne": "BOUTIQUE N° 2", "opacite": .3, "au": "p1:deuxième", "jusqu_a": "p2:Aujourd'hui"}, {"t": "pin", "x": 1330, "y": 520, "au": "p1:deuxième", "jusqu_a": "p2:Aujourd'hui"},
+  {"t": "boutique", "x": 1330, "y": 1000, "e": .8, "enseigne": "BOUTIQUE N° 2", "au": "p6:Tout"}, {"t": "pin", "x": 1330, "y": 520, "au": "p6:rapportera"},
   pil(1330, 1090, "IL FAUT 25 000 €", "p1:faut", fond="bleu", taille=40, jusqu_a="p2:Aujourd'hui"),
   {"t": "caisse", "x": 250, "y": 1520, "v0": 8000, "valeurs": [{"au": "p3:entrent", "v": 33000, "duree": 1.6}]},
   {"t": "parts", "x": 190, "y": 1600, "cote": 700, "au": "p2:découpée", "tienne": MOI, "tienne_au": "p2:Une"},
