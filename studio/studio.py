@@ -83,6 +83,8 @@ def texte_pour_voix(t):
     t = re.sub(r"\b(\d+)\b", lambda m: num2words(int(m.group(1)), lang="fr"), t)
     return t
 
+GRAINES = {("recit", 6): 4}     # (format, épisode) -> graine du tirage de voix ; changer le nombre pour retirer toutes les prises d'une vidéo
+
 def voix_v2(v):
     """Chaîne voix v2 (validée le 30/11/2026) : tout storyboard rendu à partir de cette date passe sur les réglages validés,
     même s'il a été écrit avant. Les vidéos déjà produites ne sont pas re-rendues. STUDIO_CHAINE=1 force l'ancienne chaîne."""
@@ -92,8 +94,6 @@ def voix_v2(v):
     if v.get("moteur") == "kyutai" and "928_486" in v.get("locuteur", ""):
         return {"moteur": "kyutai", "locuteur": v["locuteur"], "temperature": 0.75, "cfg": v.get("cfg", 1.5), "post": v.get("post", "chaleureuse"), "chaine": 2, "tempo": 1.10, "pauses": 0.8}
     return v
-
-GRAINES = {("recit", 6): 4}     # (format, épisode) -> graine du tirage de voix ; changer le nombre pour retirer toutes les prises d'une vidéo
 
 def produire_voix(sb, dossier):
     """Voix par plan avec cache (hash du texte) et transcription de contrôle."""
