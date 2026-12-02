@@ -29,7 +29,7 @@ monde = {"camera": [{"cx": 540, "cy": 1040, "z": 1.0}],
  ]}
 T = ["Tu veux acheter une action de la boulangerie. Tu proposes 990 euros. Et il ne se passe rien. Pourquoi ?",
  "Parce qu'en Bourse, il n'y a pas de vendeur officiel. Juste deux listes. D'un côté, les acheteurs, avec le prix qu'ils sont prêts à payer.",
- "De l'autre, les vendeurs, avec le prix qu'ils demandent. Le moins cher veut 1 000 euros. Toi, tu offres 990. Vos prix ne se croisent pas : pas d'échange.",
+ "De l'autre, les vendeurs, avec le prix qu'ils demandent. Le moins cher veut 1 000 euros. Toi, tu offres 990 euros. Vos prix ne se croisent pas : pas d'échange.",
  "Deux solutions. Tu attends qu'un vendeur accepte ton prix. Ou tu montes à 1 000 euros. Là, l'échange se fait tout de suite.",
  "Et ce prix, 1 000 euros, devient le prix affiché de l'action. Celui que tout le monde voit.",
  "Ces deux listes ont un nom : le carnet d'ordres. Le cours de Bourse, c'est simplement le prix du dernier échange."]

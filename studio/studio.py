@@ -217,7 +217,7 @@ def _pcm16k(f):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout
     return np.frombuffer(raw, np.float32)
 def _nombres(s):
-    s = re.sub(r"(\d)[\u202f\u00a0 ](?=\d{3}\b)", r"\1", s)
+    s = re.sub(r"(\d)[\u202f\u00a0 .](?=\d{3}\b)", r"\1", s)      # « 1 100 », « 1.100 » (la transcription écrit parfois le point des milliers)
     return sorted(int(x) for x in re.findall(r"(?<![\d,])\d{3,}(?![\d,])", s))
 
 def nombres_ok(ref, hyp):
@@ -244,7 +244,7 @@ def _mots(s):
         s = s.replace(nom, f" np{i} ")
         s = re.sub(motif, f" np{i} ", s, flags=re.I)
     s = s.replace("€", " euros ").replace("%", " pour cent ")
-    s = re.sub(r"(\d)[\u202f\u00a0 ](\d{3})\b", r"\1\2", s)
+    s = re.sub(r"(\d)[\u202f\u00a0 .](\d{3})\b", r"\1\2", s)
     s = re.sub(r"(\d+),(\d+)", lambda m: m.group(1) + " virgule " + m.group(2), s)
     s = re.sub(r"\b(\d+)\b", lambda m: num2words(int(m.group(1)), lang="fr"), s)
     s = unicodedata.normalize("NFD", s.lower()); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
@@ -1495,9 +1495,9 @@ def produire(chemin, still=None):
                                     "-of", "json", str(mp4)], capture_output=True, text=True).stdout)
     ebu = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(mp4), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
     lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", ebu)[-1]); peak = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", ebu)[-1])
-    if not -16 <= lufs <= -13.5:        # recalage du volume vers -14,8 LUFS (les formats denses sortent plus bas)
+    if not -16 <= lufs <= -13.5 or peak > -0.6:        # recalage du volume vers -14,8 LUFS, ou crête trop haute après encodage (récit 07, 01/12/2026)
         tmp = dossier / "_vol.mp4"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-c:v", "copy", "-af", f"volume={-14.8 - lufs:.1f}dB,alimiter=limit=0.84:level=disabled",
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-c:v", "copy", "-af", f"volume={-14.8 - lufs:.1f}dB,alimiter=limit=0.8:level=disabled",
                         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(tmp)], check=True)
         tmp.replace(mp4)
         ebu = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(mp4), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
