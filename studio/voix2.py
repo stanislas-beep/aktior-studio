@@ -126,12 +126,13 @@ def plan(S, p, v, journal=None):
             prises = mem["prises"]; retenue = dict(prises[mem["retenue"] - 1], a=z["a"], mots=[tuple(m) for m in mem["mots"]])
             prises[mem["retenue"] - 1] = retenue
         k = -1
-        while not fc.exists() and (len(prises) < n_prises or (min(x["ecart"] for x in prises) > 0.12 and len(prises) < n_prises + 3)):   # jusqu'à 3 prises de plus si aucune n'est juste
+        while not fc.exists() and (len(prises) < n_prises or (min(x["ecart"] for x in prises) > 0.001 and len(prises) < n_prises + 4)):   # jusqu'à 4 prises de plus tant qu'aucune n'est retranscrite mot pour mot
             k += 1
             a, sr = _generer(S, tv, v, k); a = _rogner(a, sr)
             hyp, mots = _transcrire(a, sr)
             ecart = 1 - difflib.SequenceMatcher(None, ref, S._mots(hyp)).ratio()
             if not S.nombres_ok(ph, hyp): ecart = max(ecart, 0.5)       # chiffre faux : prise écartée
+            if S._hesitation(ph, hyp): ecart = max(ecart, 0.5)         # « euh » ajouté par la voix : prise écartée
             et, rel, sil = _vivacite(a, sr, feminin)
             prises.append({"a": a, "ecart": round(ecart, 3), "hyp": hyp, "mots": mots, "etendue": round(et, 2), "relief": round(rel, 2), "silence": round(sil, 2), "duree": len(a) / sr})
             if journal: journal(f"  {p['id']} phrase {i + 1} prise {k + 1} : écart {ecart:.2f}, mélodie {et:.1f} dt, relief {rel:.1f} dB, {len(a) / sr:.1f} s — {hyp}")

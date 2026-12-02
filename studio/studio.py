@@ -143,6 +143,7 @@ def produire_voix(sb, dossier):
             hyp = " ".join(s.text for s in segs)
             ecart = 1 - difflib.SequenceMatcher(None, _mots(p["texte"]), _mots(hyp)).ratio()
             if not nombres_ok(p["texte"], hyp): ecart = max(ecart, 0.5)       # un chiffre faux est toujours bloquant
+            if _hesitation(p["texte"], hyp): ecart = max(ecart, 0.5)          # un « euh » ajouté par la voix est bloquant
             if meilleur is None or ecart < meilleur[0]: meilleur = (ecart, a.copy(), sr, x, segs, hyp, essai)
             if ecart <= seuil: break
         ecart, a, sr, x, segs, hyp, _ = meilleur; sf.write(str(wav), a, sr)      # on garde le meilleur essai
@@ -219,6 +220,12 @@ def _pcm16k(f):
 def _nombres(s):
     s = re.sub(r"(\d)[\u202f\u00a0 .](?=\d{3}\b)", r"\1", s)      # « 1 100 », « 1.100 » (la transcription écrit parfois le point des milliers)
     return sorted(int(x) for x in re.findall(r"(?<![\d,])\d{3,}(?![\d,])", s))
+
+def _hesitation(ref, hyp):
+    """Vrai si la transcription contient une hésitation (« euh », « hum »…) absente du texte."""
+    h = {"euh", "heu", "hum", "hmm", "ben", "bah"}
+    r = set(_mots(ref))
+    return any(m in h and m not in r for m in _mots(hyp))
 
 def nombres_ok(ref, hyp):
     """Les grands nombres écrits en chiffres dans le texte doivent être entendus à l'identique (180 000 ≠ 280 000)."""
