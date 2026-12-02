@@ -28,6 +28,7 @@
   "Exemple fictif (boulangerie de 100 000 €, 100 parts) : aucun chiffre réel.",
   "AMF, « Les actions » (amf-france.org) : une action est un titre de propriété d'une part du capital ; droits au dividende et de vote en assemblée générale ; aucune garantie de capital.",
   "Code de commerce, art. L. 225-122 et L. 22-10-46 : en principe une action = une voix ; droits de vote double possibles (d'où « en général »).",
+  "Exemple fictif complété : 8 000 € en caisse ; baisse de valeur illustrée par 100 000 → 80 000 € (part de 1 000 → 800 €), chiffres d'illustration.",
   "Exemple fictif complété : 8 000 € en caisse ; baisse de valeur illustrée par 100 000 → 80 000 € (part de 1 000 → 800 €), chiffres d'illustration."
  ],
  "publication": {
@@ -220,9 +221,9 @@
    },
    {
     "au": "p4:Premier",
-    "cx": 540,
-    "cy": 1749,
-    "z": 0.95,
+    "cx": 640,
+    "cy": 1800,
+    "z": 0.8,
     "duree": 1.0
    },
    {
@@ -408,11 +409,11 @@
    },
    {
     "t": "prix",
-    "x": 795,
-    "y": 1775,
+    "x": 1080,
+    "y": 1720,
     "v0": 50,
     "signe": true,
-    "taille": 40,
+    "taille": 44,
     "au": "p4:50",
     "jusqu_a": "p5:Deuxième"
    },

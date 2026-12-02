@@ -173,9 +173,9 @@
    },
    {
     "au": "p3:Deux",
-    "cx": 610,
+    "cx": 560,
     "cy": 1540,
-    "z": 0.7,
+    "z": 0.66,
     "duree": 1.2
    },
    {
@@ -265,8 +265,8 @@
    },
    {
     "t": "silhouette",
-    "x": 1110,
-    "y": 1950,
+    "x": 1010,
+    "y": 1860,
     "e": 0.62,
     "couleur": "bleu",
     "mallette": true,
@@ -274,8 +274,8 @@
    },
    {
     "t": "silhouette",
-    "x": 1110,
-    "y": 2330,
+    "x": 1010,
+    "y": 2120,
     "e": 0.62,
     "couleur": "bleu",
     "mallette": true,
@@ -284,12 +284,12 @@
    },
    {
     "t": "pilule",
-    "x": 1110,
-    "y": 1660,
-    "txt": "LES DEUX ACHETEURS",
+    "x": 1010,
+    "y": 2195,
+    "txt": "LES 2 ACHETEURS",
     "fond": "bleu",
     "couleur": "blanc",
-    "taille": 30,
+    "taille": 28,
     "au": "p3:acheteurs"
    },
    {
@@ -306,8 +306,8 @@
    {
     "t": "flux",
     "de": [
-     1110,
-     1750
+     1010,
+     1680
     ],
     "a": [
      -120,

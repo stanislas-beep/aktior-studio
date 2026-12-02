@@ -150,11 +150,11 @@
     "z": 0.8
    },
    {
-    "au": "p5:Tu",
+    "au": "p5:Il",
     "cx": -960,
     "cy": 1040,
     "z": 1.0,
-    "duree": 1.1
+    "duree": 1.0
    }
   ],
   "elements": [
@@ -383,7 +383,8 @@
     "lignes": [
      "*26 € par action"
     ],
-    "au": "p5:prix"
+    "au": "p5:Il",
+    "delai": 0.5
    },
    {
     "t": "immeuble",
