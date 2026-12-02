@@ -93,6 +93,8 @@ def voix_v2(v):
         return {"moteur": "kyutai", "locuteur": v["locuteur"], "temperature": 0.75, "cfg": v.get("cfg", 1.5), "post": v.get("post", "chaleureuse"), "chaine": 2, "tempo": 1.10, "pauses": 0.8}
     return v
 
+GRAINES = {("recit", 6): 4}     # (format, épisode) -> graine du tirage de voix ; changer le nombre pour retirer toutes les prises d'une vidéo
+
 def produire_voix(sb, dossier):
     """Voix par plan avec cache (hash du texte) et transcription de contrôle."""
     from kokoro_onnx import Kokoro
@@ -101,6 +103,7 @@ def produire_voix(sb, dossier):
     k = asr = None
     rapport = []
     v = sb["voix"] = voix_v2(sb.get("voix", {}))
+    v.setdefault("graine", GRAINES.get((sb.get("format"), sb.get("episode")), 3))      # nouveau tirage de voix pour une vidéo donnée
     for p in sb["plans"]:
         if p["gabarit"] == "fin": continue
         tv = texte_pour_voix(p["texte"])
