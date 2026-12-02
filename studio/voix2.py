@@ -106,6 +106,9 @@ RADIO = {   # le timbre des variantes B (chaleureuse) et C (narrative) est conse
 
 def _generer(S, tv, v, k):
     t = v.get("temperature", 0.7) + (0, 0.05, -0.05, 0.1, 0.0)[k % 5]
+    try:      # tirage propre à chaque phrase et à chaque prise (sans cela, deux rendus redonnent exactement les mêmes prises) ; « graine » dans la voix du storyboard pour retirer
+        import torch; torch.manual_seed(int(hashlib.sha1(f'{tv}|{k}|{v.get("graine", 3)}'.encode()).hexdigest()[:8], 16))
+    except Exception: pass
     if v.get("moteur") == "kyutai":
         return S._kyutai(tv, v["locuteur"], t, v.get("cfg", 2.0))
     return S._pocket(tv, v.get("locuteur", "estelle"), round(t, 2))
@@ -119,7 +122,7 @@ def plan(S, p, v, journal=None):
         d = diction_auto(ph, i, len(phs)); d.update({k: x for k, x in (dic[i] if i < len(dic) else {}).items() if x is not None})
         tv = S.texte_pour_voix(ph); ref = S._mots(ph); prises = []
         # cache par phrase : la prise retenue est gardée ; changer un tempo, une pause ou un appui ne régénère rien
-        cle = hashlib.sha1(f'{tv}|{v.get("moteur")}|{v.get("locuteur")}|{v.get("temperature")}|{v.get("cfg")}|{n_prises}'.encode()).hexdigest()[:16]
+        cle = hashlib.sha1(f'{tv}|{v.get("moteur")}|{v.get("locuteur")}|{v.get("temperature")}|{v.get("cfg")}|{n_prises}|g{v.get("graine", 3)}'.encode()).hexdigest()[:16]
         fc = CACHE / f"{cle}.npz"
         if fc.exists():
             z = np.load(fc, allow_pickle=True); sr = int(z["sr"]); mem = json.loads(str(z["meta"]))
