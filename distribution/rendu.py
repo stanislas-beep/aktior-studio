@@ -61,7 +61,10 @@ def main(argv=None):
             im = dossier / f"{slug}-cle-{i + 1}.jpg"
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(mp4), "-frames:v", "1", "-q:v", "3", str(im)], check=True)
             images.append(im)
-        urls = gh_release(slug, [mp4, *images])
+        couv = dossier / f"aktior-{slug}-couverture.jpg"            # vignette titrée publiée avec la vidéo (cover_url Instagram, miniature YouTube)
+        if (dossier / "couverture.png").exists():
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(dossier / "couverture.png"), "-q:v", "2", str(couv)], check=True)
+        urls = gh_release(slug, [mp4, *images, *([couv] if couv.exists() else [])])
         bon = all(rapport.get(k) for k in ("duree_ok", "format_ok", "lufs_ok", "crete_ok"))
         at.maj(T_VIDEOS, v["id"], {"Statut": "Finalisée" if bon else "Bloquée QC", "Fichier vidéo": urls[mp4.name],
                                    "Images clés": [{"url": f"{urls[i.name]}?v={int(time.time())}"} for i in images], "DA": "À faire",
