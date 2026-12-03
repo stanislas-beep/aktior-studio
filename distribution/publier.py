@@ -32,10 +32,26 @@ def telecharger(url, dossier):
         else: urllib.request.urlretrieve(url, f)
     return f
 
-def couverture(video, t, dossier):
+DEPOT = "stanislas-beep/aktior-studio"
+
+def url_couverture(slug):
+    """URL publique de la vignette titrée : asset de la release de la vidéo, sinon fichier couvertures/<slug>.jpg du dépôt."""
+    for url in (f"https://github.com/{DEPOT}/releases/download/video-{slug}/aktior-{slug}-couverture.jpg",
+                f"https://raw.githubusercontent.com/{DEPOT}/main/couvertures/{slug}.jpg"):
+        try:
+            if urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30).status == 200: return url
+        except Exception: pass
+    return None
+
+def couverture(video, t, dossier, slug=None):
+    """Vignette titrée si elle existe (même image sur tous les réseaux), sinon une image tirée de la vidéo."""
     out = pathlib.Path(dossier) / (pathlib.Path(video).stem + "-couverture.jpg")
+    url = url_couverture(slug) if slug else None
+    if url:
+        try: urllib.request.urlretrieve(url, out); return out, url
+        except Exception: pass
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", str(video), "-frames:v", "1", "-q:v", "2", str(out)], check=True)
-    return out
+    return out, None
 
 def autorisee(f, mode):
     if f.get("Suspendre"): return False, "suspendue"
@@ -110,7 +126,7 @@ def executer(at, pil, maintenant, dossier):
         sb = json.loads(vf["Storyboard JSON"]); meta = metadonnees.generer(sb, vf["Slug"])
         meta.update({"slug": vf["Slug"], "couverture_t": sb.get("publication", {}).get("couverture_t", 2.0),
                      "alt": f"Vidéo Aktior : {sb['titre']}"})
-        video = telecharger(vf["Fichier vidéo"], dossier); cov = couverture(video, meta["couverture_t"], dossier)
+        video = telecharger(vf["Fichier vidéo"], dossier); cov, meta["cover_url"] = couverture(video, meta["couverture_t"], dossier, vf["Slug"])
         quand = iso(prevue) if prevue and prevue > maintenant + dt.timedelta(minutes=3) else None
         if p == "x" and not quand: quand = iso(maintenant + dt.timedelta(minutes=10))   # jamais « maintenant »
         at.maj(T_PUBLIS, pb["id"], {"Statut": "En cours"})
