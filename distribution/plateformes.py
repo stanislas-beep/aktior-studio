@@ -61,9 +61,15 @@ class YouTube:
 
 # ------------------------------------------------------------------ Instagram (Instagram API with Instagram Login)
 class Instagram:
-    nom = "instagram"; BASE = "https://graph.instagram.com/v25.0"
-    def __init__(self, cfg): self.cfg = cfg
+    """Deux modes d'accès. 1) Connexion unifiée (Meta Business, depuis le 03/12/2026) : jeton d'utilisateur système
+    sans expiration dans le secret IG_ACCESS_TOKEN, API graph.facebook.com. 2) Ancien mode Instagram Login : jeton
+    long dans le coffre chiffré, prolongé automatiquement, API graph.instagram.com."""
+    nom = "instagram"
+    def __init__(self, cfg):
+        self.cfg = cfg; self.unifie = bool(os.environ.get("IG_ACCESS_TOKEN"))
+        self.BASE = "https://graph.facebook.com/v25.0" if self.unifie else "https://graph.instagram.com/v25.0"
     def jeton(self):
+        if self.unifie: return os.environ["IG_ACCESS_TOKEN"]
         j = coffre.lire().get("instagram", {})
         if not j.get("access_token"): raise ErreurPlateforme("auth", "jeton Instagram absent du coffre")
         # le jeton long dure 60 jours : on le prolonge s'il a plus de 7 jours
@@ -74,8 +80,10 @@ class Instagram:
         return j["access_token"]
     def publier(self, video, couverture, meta, quand):
         ig, tok = _env("IG_USER_ID"), self.jeton()
-        q = urllib.parse.urlencode({"media_type": "REELS", "upload_type": "resumable", "caption": meta["instagram"]["legende"],
-                                    "share_to_feed": "true", "thumb_offset": str(int(meta.get("couverture_t", 2.0) * 1000))})
+        params = {"media_type": "REELS", "upload_type": "resumable", "caption": meta["instagram"]["legende"], "share_to_feed": "true"}
+        if meta.get("cover_url"): params["cover_url"] = meta["cover_url"]          # vignette titrée (image publique)
+        else: params["thumb_offset"] = str(int(meta.get("couverture_t", 2.0) * 1000))
+        q = urllib.parse.urlencode(params)
         _, d, _ = requete("POST", f"{self.BASE}/{ig}/media?{q}", headers={"Authorization": f"Bearer {tok}"})
         cont = d["id"]; octets = pathlib.Path(video).read_bytes()
         requete("POST", f"https://rupload.facebook.com/ig-api-upload/v25.0/{cont}", data=octets,
