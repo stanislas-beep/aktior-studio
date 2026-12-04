@@ -175,7 +175,7 @@ def boutique(enseigne="BOULANGERIE"):
     return f'''
       <rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{h}" fill="#FFFFFF" {T}/>
       <rect x="{x0 + 28}" y="{y0 + 38}" width="{x1 - x0 - 56}" height="56" rx="6" fill="{ENCRE}"/>
-      <text x="{(x0 + x1) / 2}" y="{y0 + 77}" text-anchor="middle" font-family="Geist" font-weight="700" font-size="34" fill="#FFFFFF" letter-spacing="6">{enseigne}</text>
+      <text x="{(x0 + x1) / 2}" y="{y0 + 77}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="34" fill="#FFFFFF" letter-spacing="6">{enseigne}</text>
       <path d="M{x0 - 20} {y0 + 110} H{x1 + 20} L{x1} {y0 + 170} H{x0} Z" fill="{BLEU}" {T}/>
       {stries.replace(str(y0 - 10), str(y0 + 110))}
       <rect x="{x0 + 40}" y="{y0 + 200}" width="250" height="230" rx="6" fill="{BLEU_D}" {T}/>
@@ -230,7 +230,7 @@ def jeton(taille=64, texte="1"):
     d = taille / 2
     return (f'<rect x="{-d}" y="{-d}" width="{taille}" height="{taille}" rx="{taille * .16:.1f}" fill="{BLEU}" {T}/>'
             f'<rect x="{-d + 8}" y="{-d + 8}" width="{taille - 16}" height="{taille - 16}" rx="{taille * .09:.1f}" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity=".55"/>'
-            f'<text x="0" y="{taille * .2:.1f}" text-anchor="middle" font-family="Geist" font-weight="700" font-size="{taille * .56:.0f}" fill="#FFFFFF">{texte}</text>')
+            f'<text x="0" y="{taille * .2:.1f}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="{taille * .56:.0f}" fill="#FFFFFF">{texte}</text>')
 
 
 def patronne(x, t=0.0, bras=0.0, sol=SOL, echelle=1.26, expr="sourire"):
@@ -269,7 +269,7 @@ def devanture(sol=1290, x0=380, enseigne="BOULANGERIE", porte_ouverte=1.0):
     return f'''
       <rect x="{x0}" y="{haut}" width="{1140 - x0}" height="730" fill="#FFFFFF" {T}/>
       <rect x="{x0 + 34}" y="{haut + 22}" width="{1020 - x0}" height="64" rx="6" fill="{ENCRE}"/>
-      <text x="{(x0 + 34 + 1054) / 2:.0f}" y="{haut + 68}" text-anchor="middle" font-family="Geist" font-weight="700" font-size="38" fill="#FFFFFF" letter-spacing="7">{enseigne}</text>
+      <text x="{(x0 + 34 + 1054) / 2:.0f}" y="{haut + 68}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="38" fill="#FFFFFF" letter-spacing="7">{enseigne}</text>
       <rect x="{x0 + 410}" y="{sol - 600}" width="200" height="600" fill="{BLEU_D}" {T}/>
       <rect x="{x0 + 40}" y="{sol - 530}" width="320" height="410" rx="6" fill="{BLEU_D}" {T}/>
       <path d="M{x0 + 40} {sol - 320} h320" stroke="{ENCRE}" stroke-width="{EP}"/>

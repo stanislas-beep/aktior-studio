@@ -8,11 +8,11 @@ bleu doux #EEF1FE (encadrés), gris #525A67 / #8A929F / #D5DAE2. Exceptions illu
 costume #262C36. Vert/rouge réservés à achat/cession, jamais décoratifs.
 
 ## Typographie
-Geist (titres 700, corps 400-600), Geist Mono 600 pour les étiquettes « [ … ] ». Rien sous 30 px à l'écran.
+Atkinson Hyperlegible Next (titres 700, corps 400-600), Atkinson Hyperlegible Mono 600 pour les étiquettes « [ … ] ». Rien sous 30 px à l'écran.
 Titres 64-110 px, chiffres clés 220-250 px, sous-titres 54 px.
 
 ## Logo et en-tête
-Logo [•] aktior en haut à gauche (y 250, hauteur 54) ; étiquette de série dessous en Geist Mono :
+Logo [•] aktior en haut à gauche (y 250, hauteur 54) ; étiquette de série dessous en Atkinson Hyperlegible Mono :
 « [ LES BASES · S1 ÉP. 3 ] », « [ LES GRANDES MANŒUVRES · PAGESJAUNES 1/3 ] », « [ … · INSOLITE ] ».
 Étiquette d'époque ou de rubrique au-dessus du titre : « [ FRANCFORT · OCTOBRE 2008 ] ». Carton final : logo centré, titre de l'épisode suivant, bouton bleu « aktior.com ».
 
