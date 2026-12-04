@@ -80,14 +80,19 @@ class Instagram:
         return j["access_token"]
     def publier(self, video, couverture, meta, quand):
         ig, tok = _env("IG_USER_ID"), self.jeton()
-        params = {"media_type": "REELS", "upload_type": "resumable", "caption": meta["instagram"]["legende"], "share_to_feed": "true"}
+        params = {"media_type": "REELS", "caption": meta["instagram"]["legende"], "share_to_feed": "true"}
+        par_url = self.unifie and meta.get("video_url")       # connexion unifiée : Meta va chercher la vidéo à son URL publique (release GitHub)
+        if par_url: params["video_url"] = meta["video_url"]
+        else: params["upload_type"] = "resumable"
         if meta.get("cover_url"): params["cover_url"] = meta["cover_url"]          # vignette titrée (image publique)
         else: params["thumb_offset"] = str(int(meta.get("couverture_t", 2.0) * 1000))
         q = urllib.parse.urlencode(params)
         _, d, _ = requete("POST", f"{self.BASE}/{ig}/media?{q}", headers={"Authorization": f"Bearer {tok}"})
-        cont = d["id"]; octets = pathlib.Path(video).read_bytes()
-        requete("POST", f"https://rupload.facebook.com/ig-api-upload/v25.0/{cont}", data=octets,
-                headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(octets))}, timeout=900)
+        cont = d["id"]
+        if not par_url:
+            octets = pathlib.Path(video).read_bytes()
+            requete("POST", f"https://rupload.facebook.com/ig-api-upload/v25.0/{cont}", data=octets,
+                    headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(octets))}, timeout=900)
         for _ in range(60):                                       # traitement côté Meta : jusqu'à ~10 min
             _, s, _ = requete("GET", f"{self.BASE}/{cont}?fields=status_code,status", headers={"Authorization": f"Bearer {tok}"})
             if s.get("status_code") == "FINISHED": break
