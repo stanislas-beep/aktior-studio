@@ -1,20 +1,20 @@
-# Bible audiovisuelle Aktior Studio (v2, 29/11/2026 — référence : « C'est quoi, une action ? »)
+# Bible audiovisuelle Aktior Studio (v3, 04/12/2026, retouche typographique ; v2 du 29/11/2026 — référence : « C'est quoi, une action ? »)
 
 Extension vidéo du design system du site (claude/design-system.md v1.1 §9 et §11). Aucune identité parallèle.
 
 ## Couleurs
-Fond blanc à grille légère (pas 48 px, encre à 5,5 %). Encre #0E1116, bleu Aktior #2447E6 (un seul accent par écran),
+Fond blanc uni, sans quadrillage (retouche « encre, papier, un bleu », 04/12/2026). Encre #0E1116, bleu Aktior #2447E6 (un seul accent par écran),
 bleu doux #EEF1FE (encadrés), gris #525A67 / #8A929F / #D5DAE2. Exceptions illustrations : peaux #F2D9C7 #D9A88A #8D5A3B,
 costume #262C36. Vert/rouge réservés à achat/cession, jamais décoratifs.
 
 ## Typographie
-Geist (titres 700, corps 400-600), Geist Mono 600 pour les étiquettes « [ … ] ». Rien sous 30 px à l'écran.
+Atkinson Hyperlegible Next partout (titres 700-800, corps 400-600, étiquettes 600-700), comme le site. Casse normale à l'écran : les storyboards peuvent écrire en capitales, `casse_ecran()` convertit au rendu en gardant sigles et noms propres ; enseignes et tampons restent en capitales (objets du décor). Pas de crochets autour des étiquettes. Rien sous 30 px à l'écran.
 Titres 64-110 px, chiffres clés 220-250 px, sous-titres 54 px.
 
 ## Logo et en-tête
-Logo [•] aktior en haut à gauche (y 250, hauteur 54) ; étiquette de série dessous en Geist Mono :
-« [ LES BASES · S1 ÉP. 3 ] », « [ LES GRANDES MANŒUVRES · PAGESJAUNES 1/3 ] », « [ … · INSOLITE ] ».
-Étiquette d'époque ou de rubrique au-dessus du titre : « [ FRANCFORT · OCTOBRE 2008 ] ». Carton final : logo centré, titre de l'épisode suivant, bouton bleu « aktior.com ».
+Logo [•] aktior en haut à gauche (y 250, hauteur 54) ; étiquette de série dessous, en casse normale et sans crochets :
+« Les bases · S1 ép. 3 », « Les grandes manœuvres · PagesJaunes 1/3 ».
+Étiquette d'époque ou de rubrique au-dessus du titre : « Francfort · octobre 2008 ». Carton final : logo centré, titre de l'épisode suivant, bouton bleu « aktior.com ».
 
 ## Zones (1080 × 1920)
 Haut 0-200 et bas > 1480 : réservés à l'interface des applications. Scène 560-1300. Sous-titres : bandeau encre 85 %,
@@ -36,10 +36,10 @@ Toute apparition est ancrée sur un mot prononcé. Pas d'écran vide plus d'une 
 
 ## Compositions de référence
 - Scène large (`personnage`, cadrage "large") : sol y 1310, protagoniste à gauche (échelle 1,3), décor à l'échelle à droite qui sort du cadre, second rôle dans l'embrasure, bulle dans la zone du titre une fois celui-ci sorti.
-- Portrait + données (`personnage`, cadrage "rapproche") : cartouche bleu doux 480 × 700 à gauche (plan taille), colonne de droite = étiquette mono, phrase en titre masqué, chiffre clé 210 px.
+- Portrait + données (`personnage`, cadrage "rapproche") : cartouche bleu doux 480 × 700 à gauche (plan taille), colonne de droite = étiquette, phrase en titre masqué, chiffre clé 210 px.
 - Bloc qui se découpe (`grille` avec "bloc") : l'entreprise entière en carré encre avec sa valeur, découpe en vague, une part agrandie en bleu avec son prix.
 - Calcul (`chiffre`) : carte ajustée au nombre de lignes, résultat 230 px souligné.
-- Phrase forte + illustration (`titre` avec "illustration") : "assemblee" (15 pictogrammes, cartons de vote, le protagoniste en bleu), "baisse" (repère pointillé, tracé encre puis rouge). Encadré « à retenir » avec filet bleu à gauche, calé en bas (y ≤ 1300).
+- Phrase forte + illustration (`titre` avec "illustration") : "assemblee" (15 pictogrammes, cartons de vote, le protagoniste en bleu), "baisse" (repère pointillé, tracé encre puis rouge). Encadré « à retenir » en bleu doux à cadre plein (jamais de barre sur un seul côté), calé en bas (y ≤ 1300).
 
 ## Objet récurrent
 La part = le carré bleu `jeton()` : case de la grille, objet dans la main du protagoniste, repère des graphiques. À reprendre dans toute la série « Les bases ».

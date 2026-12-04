@@ -46,7 +46,7 @@ def masque(x, y, texte, taille, couleur, t, t0, d=0.6, anchor="start", graisse=7
     k = ease_expo((t - t0) / d); _CLIP[0] += 1; i = _CLIP[0]
     ls = espacement if espacement is not None else -taille * .022
     return (f'<clipPath id="cl{i}"><rect x="0" y="{y - taille * 1.02:.0f}" width="{W}" height="{taille * 1.3:.0f}"/></clipPath>'
-            f'<g clip-path="url(#cl{i})"><text x="{x}" y="{y + taille * 1.05 * (1 - k):.1f}" text-anchor="{anchor}" font-family="Geist" font-weight="{graisse}" '
+            f'<g clip-path="url(#cl{i})"><text x="{x}" y="{y + taille * 1.05 * (1 - k):.1f}" text-anchor="{anchor}" font-family="Atkinson Hyperlegible Next" font-weight="{graisse}" '
             f'font-size="{taille}" fill="{couleur}" letter-spacing="{ls:.1f}">{texte}</text></g>')
 def trace(points, k):
     """Polyligne dessinée progressivement (k de 0 à 1), à vitesse constante le long du tracé."""
@@ -72,6 +72,32 @@ def colle(texte):
 # Noms propres : (graphie affichée, ce que la voix doit lire, forme canonique pour le contrôle par transcription)
 from prononciation import LEXIQUE
 NOMS_PROPRES = [(nom, dit, motif) for nom, (dit, motif) in sorted(LEXIQUE.items(), key=lambda x: -len(x[0]))]
+# ================================================================== casse à l'écran (retouche « encre, papier, un bleu », 04/12/2026)
+# Les storyboards écrivent les textes d'écran en capitales ; on les affiche en casse normale.
+# Restent en capitales : les sigles (sigles.LEXIQUE), les noms propres (prononciation.LEXIQUE),
+# les enseignes et les tampons (ce sont des objets du décor). Le texte lu par la voix n'est jamais touché.
+import sigles as _sigles
+_NOMS = sorted(list(LEXIQUE) + ["France Télécom", "France", "Léa", "Hugo"], key=len, reverse=True)
+_SIGLES = sorted(_sigles.LEXIQUE, key=len, reverse=True)
+_HORS = {"texte", "words", "enseigne", "tampon", "sigle", "id", "vue", "fond", "t", "au", "gabarit", "couleur", "couleur_accent", "couleur_tampon",
+         "moteur", "locuteur", "post", "genre", "lien", "accroche", "mots_cles", "serie", "collection", "format", "voix", "sources", "publication"}
+_L = r"A-Za-zÀ-ÖØ-öø-ÿŒœ"
+def casse(s):
+    """« ON T'EN PROPOSE 26 » -> « On t'en propose 26 » ; « VOLKSWAGEN, OCTOBRE 2008 » -> « Volkswagen, octobre 2008 »."""
+    if not isinstance(s, str) or re.search(r"[a-zà-öø-ÿœ]", s) or not re.search(r"[A-ZÀ-ÖØ-ÞŒ]{2}", s): return s
+    out = s.lower()
+    for forme in _NOMS + _SIGLES:
+        out = re.sub(rf"(?<![{_L}]){re.escape(forme.lower())}(?![{_L}])", forme, out)
+    # majuscule initiale si la phrase commence par un mot (« 1 % de la boulangerie » reste tel quel), ou après « 1. » dans une liste
+    return re.sub(rf"^((?:\d+\.\s+)?[^{_L}0-9]*)([{_L}])", lambda m: m.group(1) + m.group(2).upper(), out, count=1)
+def casse_ecran(o):
+    """Met en casse normale, sur place, les textes d'écran d'un storyboard (le Timeline et les gabarits partagent les mêmes plans)."""
+    items = o.items() if isinstance(o, dict) else enumerate(o) if isinstance(o, list) else ()
+    for k, v in list(items):
+        if isinstance(o, dict) and k in _HORS: continue
+        if isinstance(v, str): o[k] = casse(v)
+        else: casse_ecran(v)
+    return o
 def texte_pour_voix(t):
     from num2words import num2words
     for nom, dit, _ in NOMS_PROPRES: t = t.replace(nom, dit)
@@ -266,7 +292,7 @@ def _mots(s):
 # ================================================================== timeline
 class Timeline:
     def __init__(self, sb):
-        self.sb = sb; t = 0.3
+        self.sb = casse_ecran(sb); t = 0.3
         for p in sb["plans"]:
             p["t0"] = t
             p["duree_plan"] = p["dur"] + sb.get("respiration", GAP) if p["gabarit"] != "fin" else p.get("duree", 3.0)
@@ -334,17 +360,15 @@ _LOGO_F = ICI / "assets" / "logo-aktior.svg"
 _logo = re.sub(r"<metadata>.*?</metadata>", "", (_LOGO_F if _LOGO_F.exists() else pathlib.Path("/home/claude/10keuros-site/public/logo-aktior.svg")).read_text(), flags=re.S)
 LOGO = re.search(r"<svg[^>]*>(.*)</svg>", _logo, re.S).group(1)
 def logo(x, y, h): s = h / 780; return f'<g transform="translate({x} {y + 740 * s}) scale({s})">{LOGO}</g>'
-_f = [f'<rect width="{W}" height="{H}" fill="#FFFFFF"/>']
-for _x in range(0, W, 48): _f.append(f'<line x1="{_x}" y1="0" x2="{_x}" y2="{H}" stroke="{ENCRE}" stroke-opacity=".055"/>')
-for _y in range(0, H, 48): _f.append(f'<line x1="0" y1="{_y}" x2="{W}" y2="{_y}" stroke="{ENCRE}" stroke-opacity=".055"/>')
+_f = [f'<rect width="{W}" height="{H}" fill="#FFFFFF"/>']                     # papier blanc, sans quadrillage (retouche 04/12/2026)
 FOND = "".join(_f)
 DEFS = (f'<defs><linearGradient id="gv" gradientUnits="userSpaceOnUse" x1="0" y1="560" x2="0" y2="1300">'
         f'<stop offset="0" stop-color="#000"/><stop offset=".06" stop-color="#fff"/><stop offset=".95" stop-color="#fff"/>'
         f'<stop offset="1" stop-color="#000"/></linearGradient>'
         f'<mask id="mk"><rect x="0" y="560" width="{W}" height="740" fill="url(#gv)"/></mask></defs>')
 def etiquette(txt, y=366, x=64, taille=30, anchor="start"):
-    return (f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family="Geist Mono" font-weight="600" font-size="{taille}" fill="{ENCRE}">'
-            f'[ <tspan fill="{BLEU}">{esc(txt)}</tspan> ]</text>')
+    return (f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family="Atkinson Hyperlegible Next" font-weight="600" font-size="{taille}" fill="{ENCRE}">'
+            f'<tspan fill="{BLEU}">{esc(txt)}</tspan></text>')
 
 def sous_titre(tl, t, fin_t):
     if t >= fin_t - 0.05: return ""
@@ -358,7 +382,7 @@ def sous_titre(tl, t, fin_t):
         spans.append(f'<tspan fill="#FFFFFF" fill-opacity="{1 if dit else .42}">{esc(w)}</tspan>')
     return (f'<rect x="130" y="1340" width="820" height="112" rx="16" fill="{ENCRE}" fill-opacity=".85"/>'
             f'<circle cx="172" cy="1396" r="9" fill="{BLEU}"/>'
-            f'<text x="206" y="1415" font-family="Geist" font-weight="600" font-size="54">{" ".join(spans)}</text>')
+            f'<text x="206" y="1415" font-family="Atkinson Hyperlegible Next" font-weight="600" font-size="54">{" ".join(spans)}</text>')
 
 # ================================================================== gabarit SCÈNE
 VISAGE_LEA = SOL - 374 * 1.15
@@ -382,16 +406,16 @@ def _cartes(el, y=420):
     v = esc(el.get("valeur", ""))
     if el["type"] == "carte_cours":
         return (f'<rect x="64" y="{y}" width="300" height="104" rx="16" fill="#FFFFFF" stroke="{ENCRE}" stroke-opacity=".2" stroke-width="2"/>'
-                f'<text x="92" y="{y + 40}" font-family="Geist Mono" font-weight="600" font-size="30" fill="{GRIS}">COURS</text>'
-                f'<text x="92" y="{y + 90}" font-family="Geist" font-weight="700" font-size="48" fill="{ENCRE}">{v}</text>'), (214, y + 52)
+                f'<text x="92" y="{y + 40}" font-family="Atkinson Hyperlegible Next" font-weight="600" font-size="30" fill="{GRIS}">Cours</text>'
+                f'<text x="92" y="{y + 90}" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="48" fill="{ENCRE}">{v}</text>'), (214, y + 52)
     if el["type"] == "carte_offre":
         return (f'<path d="M382 {y + 52} h70" stroke="{ENCRE}" stroke-width="4" stroke-linecap="round"/>'
                 f'<path d="M440 {y + 38} l16 14 -16 14" fill="none" stroke="{ENCRE}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
                 f'<rect x="476" y="{y + 2}" width="296" height="100" rx="16" fill="#FFFFFF" stroke="{BLEU}" stroke-width="4"/>'
-                f'<text x="502" y="{y + 40}" font-family="Geist Mono" font-weight="600" font-size="30" fill="{BLEU}">OFFRE</text>'
-                f'<text x="502" y="{y + 90}" font-family="Geist" font-weight="700" font-size="48" fill="{BLEU}">{v}</text>'), (624, y + 52)
+                f'<text x="502" y="{y + 40}" font-family="Atkinson Hyperlegible Next" font-weight="600" font-size="30" fill="{BLEU}">Offre</text>'
+                f'<text x="502" y="{y + 90}" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="48" fill="{BLEU}">{v}</text>'), (624, y + 52)
     return (f'<rect x="794" y="{y + 24}" width="146" height="56" rx="8" fill="{BLEU_DOUX}"/>'
-            f'<text x="867" y="{y + 63}" text-anchor="middle" font-family="Geist" font-weight="700" font-size="32" fill="{BLEU}">{colle(v)}</text>'), (867, y + 52)
+            f'<text x="867" y="{y + 63}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="32" fill="{BLEU}">{colle(v)}</text>'), (867, y + 52)
 
 def scene(tl, p, t):
     tl_ = lambda a, d=0: tl.quand(p, a, d)
@@ -431,42 +455,42 @@ def scene(tl, p, t):
             k = clamp((t - t0) / .12) * clamp((t0 + 1.5 - t) / .3)
             if 0 < k:
                 monde += (f'<g opacity="{k:.2f}"><g stroke="{ENCRE}" stroke-width="3.5" stroke-linecap="round"><path d="M494 688 l16 -10 M498 710 h20 M494 732 l16 10"/></g>'
-                          f'<text x="404" y="640" font-family="Geist Mono" font-weight="700" font-size="28" fill="{ENCRE}" transform="rotate(-8 404 640)">TOC</text>'
-                          f'<text x="462" y="610" font-family="Geist Mono" font-weight="700" font-size="28" fill="{ENCRE}" transform="rotate(6 462 610)">TOC</text></g>')
+                          f'<text x="404" y="640" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="28" fill="{ENCRE}" transform="rotate(-8 404 640)">TOC</text>'
+                          f'<text x="462" y="610" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="28" fill="{ENCRE}" transform="rotate(6 462 610)">TOC</text></g>')
         elif typ == "accroche":
             fin = tl_(el["jusqu_a"]) - .1
             k = clamp((t - p["t0"] + .3) / .35) * clamp((fin - t) / .25)
             l1, l2 = el["lignes"]
-            hud += (f'<g opacity="{k:.2f}"><text x="64" y="468" font-family="Geist" font-weight="700" font-size="64" fill="{ENCRE}" letter-spacing="-1.3">{esc(l1)}</text>'
-                    f'<text x="64" y="540" font-family="Geist" font-weight="700" font-size="64" fill="{BLEU}" letter-spacing="-1.3">{esc(l2)}</text></g>')
+            hud += (f'<g opacity="{k:.2f}"><text x="64" y="468" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="64" fill="{ENCRE}" letter-spacing="-1.3">{esc(l1)}</text>'
+                    f'<text x="64" y="540" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="64" fill="{BLEU}" letter-spacing="-1.3">{esc(l2)}</text></g>')
         elif typ in ("carte_cours", "carte_offre", "prime"):
             svg, (cx, cy) = _cartes(el); hud += scale_at(svg, cx, cy, sc, op)
         elif typ == "bulle":
             l = el["lignes"]
             hud += scale_at(f'<path d="M356 566 h380 a16 16 0 0 1 16 16 v76 a16 16 0 0 1 -16 16 h-330 l-40 32 l6 -32 h-16 a16 16 0 0 1 -16 -16 v-76 a16 16 0 0 1 16 -16 z" '
                             f'fill="#FFFFFF" stroke="{ENCRE}" stroke-width="4" stroke-linejoin="round"/>'
-                            f'<text x="380" y="610" font-family="Geist" font-weight="600" font-size="38" fill="{ENCRE}">{esc(l[0])}</text>'
-                            f'<text x="380" y="656" font-family="Geist" font-weight="600" font-size="38" fill="{ENCRE}">{esc(l[1])}</text>', 400, 700, sc, op)
+                            f'<text x="380" y="610" font-family="Atkinson Hyperlegible Next" font-weight="600" font-size="38" fill="{ENCRE}">{esc(l[0])}</text>'
+                            f'<text x="380" y="656" font-family="Atkinson Hyperlegible Next" font-weight="600" font-size="38" fill="{ENCRE}">{esc(l[1])}</text>', 400, 700, sc, op)
         elif typ == "sigle":
             k = clamp((t - t0) / .6)
             hud += (f'<g opacity="{clamp(k * 3):.2f}" transform="translate(0 {lerp(-60, 0, ease_out(k)):.1f})">'
-                    f'<text x="540" y="520" text-anchor="middle" font-family="Geist Mono" font-weight="700" font-size="120" fill="{ENCRE}">'
-                    f'[ <tspan fill="{BLEU}">{esc(el["sigle"])}</tspan> ]</text></g>')
+                    f'<text x="540" y="520" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="120" fill="{ENCRE}">'
+                    f'<tspan fill="{BLEU}">{esc(el["sigle"])}</tspan></text></g>')
             mots = el["definition"].split(" ")
             ini = " ".join(f'<tspan fill="{BLEU}">{esc(m[0])}</tspan>{esc(m[1:])}' if m[0].isupper() else esc(m) for m in mots)
             sc2, op2 = pop(t, tl_("offre") if "offre" in p["texte"] else t0 + .8)
-            hud += scale_at(f'<text x="540" y="596" text-anchor="middle" font-family="Geist" font-weight="700" font-size="44" fill="{ENCRE}">{ini}</text>', 540, 580, sc2, op2)
+            hud += scale_at(f'<text x="540" y="596" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="44" fill="{ENCRE}">{ini}</text>', 540, 580, sc2, op2)
         elif typ == "choix":
             for x, lab, au in ((130, el["a"], el["au_a"]), (570, el["b"], el["au_b"])):
                 s2, o2 = pop(t, tl_(au))
                 hud += scale_at(f'<rect x="{x}" y="1170" width="380" height="110" rx="16" fill="#FFFFFF" stroke="{ENCRE}" stroke-width="4"/>'
-                                f'<text x="{x + 190}" y="1243" text-anchor="middle" font-family="Geist" font-weight="700" font-size="50" fill="{ENCRE}" letter-spacing="1">{esc(lab)}</text>',
+                                f'<text x="{x + 190}" y="1243" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="50" fill="{ENCRE}" letter-spacing="1">{esc(lab)}</text>',
                                 x + 190, 1225, s2, o2)
         elif typ == "question":
-            hud += scale_at(f'<text x="820" y="790" font-family="Geist" font-weight="700" font-size="140" fill="{BLEU}">?</text>', 860, 740, sc, op)
+            hud += scale_at(f'<text x="820" y="790" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="140" fill="{BLEU}">?</text>', 860, 740, sc, op)
         elif typ == "titre":
             l = el["lignes"]; acc = el.get("accent", 1)
-            hud += scale_at("".join(f'<text x="64" y="{468 + 72 * i}" font-family="Geist" font-weight="700" font-size="60" fill="{BLEU if i == acc else ENCRE}" letter-spacing="-1.2">{esc(x)}</text>'
+            hud += scale_at("".join(f'<text x="64" y="{468 + 72 * i}" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="60" fill="{BLEU if i == acc else ENCRE}" letter-spacing="-1.2">{esc(x)}</text>'
                                     for i, x in enumerate(l)), 300, 500, sc, op)
     return f'<g mask="url(#mk)"><g transform="{_camera(tl, p, t)}">{monde}</g></g>' + hud
 
@@ -491,16 +515,16 @@ def chiffre(tl, p, t):
         for i, l in enumerate(p["lignes"]):
             y = 724 + 84 * i; t0 = tl_(l["au"], l.get("delai", 0))
             acc = l.get("accent")
-            out += monte(f'<text x="108" y="{y}" font-family="Geist" font-weight="{600 if acc else 400}" font-size="44" fill="{ENCRE if acc else GRIS}">{esc(l["libelle"])}</text>', t, t0, dx=-30, dy=0)
-            out += monte(f'<text x="972" y="{y}" text-anchor="end" font-family="Geist" font-weight="700" font-size="{52 if acc else 46}" fill="{BLEU if acc else ENCRE}">{colle(esc(l["valeur"]))}</text>', t, t0 + .12, dx=30, dy=0)
+            out += monte(f'<text x="108" y="{y}" font-family="Atkinson Hyperlegible Next" font-weight="{600 if acc else 400}" font-size="44" fill="{ENCRE if acc else GRIS}">{esc(l["libelle"])}</text>', t, t0, dx=-30, dy=0)
+            out += monte(f'<text x="972" y="{y}" text-anchor="end" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="{52 if acc else 46}" fill="{BLEU if acc else ENCRE}">{colle(esc(l["valeur"]))}</text>', t, t0 + .12, dx=30, dy=0)
             if i:
                 kf = ease_expo((t - t0) / .5)
                 if t >= t0: out += f'<line x1="108" y1="{y - 54}" x2="{108 + 864 * kf:.0f}" y2="{y - 54}" stroke="{ENCRE}" stroke-opacity=".12" stroke-width="2"/>'
         if p.get("total"):
             tt = p["total"]; y = 724 + 84 * len(p["lignes"]); t0 = tl_(tt["au"])
             out += monte(f'<line x1="108" y1="{y - 54}" x2="972" y2="{y - 54}" stroke="{ENCRE}" stroke-width="2.5"/>'
-                         f'<text x="108" y="{y + 6}" font-family="Geist" font-weight="700" font-size="50" fill="{ENCRE}">{esc(tt["libelle"])}</text>'
-                         f'<text x="972" y="{y + 6}" text-anchor="end" font-family="Geist" font-weight="700" font-size="52" fill="{ENCRE}">{colle(esc(tt["valeur"]))}</text>', t, t0, dy=20)
+                         f'<text x="108" y="{y + 6}" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="50" fill="{ENCRE}">{esc(tt["libelle"])}</text>'
+                         f'<text x="972" y="{y + 6}" text-anchor="end" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="52" fill="{ENCRE}">{colle(esc(tt["valeur"]))}</text>', t, t0, dy=20)
         y_res = min(640 + hc + 290, 1180)
     else:
         y_res = 920
@@ -510,15 +534,15 @@ def chiffre(tl, p, t):
         val = colle(r.get("prefixe", "") + _compte(r["valeur"], k))
         taille = min(230 if p.get("lignes") else 250, int(1500 / max(1, len(r.get("prefixe", "") + r["valeur"]))))
         out += (f'<g opacity="{clamp(k * 5):.2f}" transform="translate(540 {y_res - 80}) scale({lerp(.9, 1, ke):.4f}) translate(-540 {-(y_res - 80)})">'
-                f'<text x="540" y="{y_res}" text-anchor="middle" font-family="Geist" font-weight="700" font-size="{taille}" fill="{BLEU}" letter-spacing="-7">{esc(val)}</text></g>')
+                f'<text x="540" y="{y_res}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="{taille}" fill="{BLEU}" letter-spacing="-7">{esc(val)}</text></g>')
         ku = ease_expo((t - t0 - .45) / .6)
         if ku > 0: out += f'<line x1="{540 - 150 * ku:.0f}" y1="{y_res + 34}" x2="{540 + 150 * ku:.0f}" y2="{y_res + 34}" stroke="{ENCRE}" stroke-width="5" stroke-linecap="round"/>'
         for i, lg in enumerate(r.get("legende", [])):
-            out += monte(f'<text x="540" y="{y_res + 104 + 50 * i}" text-anchor="middle" font-family="Geist" font-weight="500" font-size="40" fill="{GRIS}">{esc(lg)}</text>', t, t0 + .6 + .15 * i, dy=18)
+            out += monte(f'<text x="540" y="{y_res + 104 + 50 * i}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="500" font-size="40" fill="{GRIS}">{esc(lg)}</text>', t, t0 + .6 + .15 * i, dy=18)
     if p.get("note"):
         nt = p["note"] if isinstance(p["note"], dict) else {"texte": str(p["note"]), "au": "debut"}; sc, op = pop(t, tl_(nt.get("au", "debut")))
         out += scale_at(f'<rect x="190" y="1150" width="700" height="96" rx="16" fill="{BLEU_DOUX}"/>'
-                        f'<text x="540" y="1212" text-anchor="middle" font-family="Geist" font-weight="700" font-size="42" fill="{BLEU}">{esc(nt["texte"])}</text>', 540, 1198, sc, op)
+                        f'<text x="540" y="1212" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="42" fill="{BLEU}">{esc(nt["texte"])}</text>', 540, 1198, sc, op)
     return out
 
 # ================================================================== gabarit FRISE
@@ -526,7 +550,7 @@ def frise(tl, p, t):
     tl_ = lambda a, d=0: tl.quand(p, a, d)
     et = p["etapes"]; n = len(et); y0 = 650; pas = min(150, 560 // max(1, n - 1))
     out = etiquette(p["etiquette"], y=470, taille=28)
-    out += f'<text x="64" y="556" font-family="Geist" font-weight="700" font-size="64" fill="{ENCRE}" letter-spacing="-1.3">{esc(p["titre"])}</text>'
+    out += f'<text x="64" y="556" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="64" fill="{ENCRE}" letter-spacing="-1.3">{esc(p["titre"])}</text>'
     temps = [tl_(e["au"]) for e in et]
     actif = max([i for i, s in enumerate(temps) if t >= s], default=-1)
     if actif >= 1:  # trait de progression
@@ -537,9 +561,9 @@ def frise(tl, p, t):
     for i, e in enumerate(et):
         sc, op = pop(t, temps[i]); y = y0 + i * pas; a = i == actif
         out += scale_at(f'<circle cx="124" cy="{y}" r="36" fill="{BLEU if a else "#FFFFFF"}" stroke="{BLEU if a else ENCRE}" stroke-width="4"/>'
-                        f'<text x="124" y="{y + 14}" text-anchor="middle" font-family="Geist" font-weight="700" font-size="38" fill="{"#FFFFFF" if a else ENCRE}">{i + 1}</text>'
-                        f'<text x="196" y="{y + 2}" font-family="Geist" font-weight="700" font-size="46" fill="{BLEU if a else ENCRE}">{esc(e["titre"])}</text>'
-                        f'<text x="196" y="{y + 50}" font-family="Geist" font-weight="400" font-size="32" fill="{GRIS}">{esc(e["desc"])}</text>', 300, y, sc, op)
+                        f'<text x="124" y="{y + 14}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="38" fill="{"#FFFFFF" if a else ENCRE}">{i + 1}</text>'
+                        f'<text x="196" y="{y + 2}" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="46" fill="{BLEU if a else ENCRE}">{esc(e["titre"])}</text>'
+                        f'<text x="196" y="{y + 50}" font-family="Atkinson Hyperlegible Next" font-weight="400" font-size="32" fill="{GRIS}">{esc(e["desc"])}</text>', 300, y, sc, op)
     return out
 
 # ================================================================== gabarit FIN
@@ -561,9 +585,9 @@ def fin(tl, p, t):
     return (f'<g opacity="{clamp(u / .3):.2f}" transform="translate(540 655) scale({lerp(.9, 1, k):.4f}) translate(-540 -655)">{logo(320, 600, 110)}</g>'
             + monte(etiquette(serie, y=820, x=540, anchor="middle"), t, t0 + .2, dy=14)
             + "".join(masque(540, 960 + 70 * i - (35 if len(_deux_lignes(p["titre"])) > 1 else 0), esc(l), 58, ENCRE, t, t0 + .35 + .12 * i, anchor="middle") for i, l in enumerate(_deux_lignes(p["titre"])))
-            + monte(f'<text x="540" y="{1032 + (35 if len(_deux_lignes(p["titre"])) > 1 else 0)}" text-anchor="middle" font-family="Geist" font-weight="400" font-size="40" fill="{GRIS}">{esc(p["sous_titre"])}</text>', t, t0 + .55, dy=14)
+            + monte(f'<text x="540" y="{1032 + (35 if len(_deux_lignes(p["titre"])) > 1 else 0)}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="400" font-size="40" fill="{GRIS}">{esc(p["sous_titre"])}</text>', t, t0 + .55, dy=14)
             + scale_at(f'<rect x="290" y="1120" width="500" height="110" rx="16" fill="{BLEU}"/>'
-                       f'<text x="540" y="1192" text-anchor="middle" font-family="Geist" font-weight="700" font-size="48" fill="#FFFFFF">{esc(p["cta"])}</text>', 540, 1175, sc, op))
+                       f'<text x="540" y="1192" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="48" fill="#FFFFFF">{esc(p["cta"])}</text>', 540, 1175, sc, op))
 
 
 # ================================================================== gabarit TITRE (une phrase forte, sans personnage)
@@ -594,7 +618,7 @@ def _illu_baisse(tl, p, il, t):
     k0 = ease_io((t - t0) / .9)
     out = f'<g opacity="{clamp((t - t0) / .3):.2f}"><path d="M{X0} {Y} H{X1}" stroke="{ENCRE}" stroke-opacity=".3" stroke-width="2.5" stroke-dasharray="4 12" stroke-linecap="round"/></g>'
     out += monte(f'<g transform="translate({X0 + 30} {Y - 96})">{jeton(60)}</g>'
-                 f'<text x="{X0 + 80}" y="{Y - 78}" font-family="Geist" font-weight="700" font-size="44" fill="{ENCRE}">{colle(esc(il.get("depart", "")))}</text>', t, t0 + .1, dy=16)
+                 f'<text x="{X0 + 80}" y="{Y - 78}" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="44" fill="{ENCRE}">{colle(esc(il.get("depart", "")))}</text>', t, t0 + .1, dy=16)
     def chemin(pts, coul):
         return f'<path d="M{" L".join(f"{x:.1f} {y:.1f}" for x, y in pts)}" fill="none" stroke="{coul}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>' if len(pts) > 1 else ""
     out += chemin(trace(plat, k0), ENCRE)
@@ -603,7 +627,7 @@ def _illu_baisse(tl, p, il, t):
         if pts:
             x, y = pts[-1]; out += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="13" fill="{ROUGE}" stroke="#FFFFFF" stroke-width="4"/>'
         if il.get("arrivee"):
-            out += monte(f'<text x="{X1 - 20}" y="{Y + 60 if h else Y - 40}" text-anchor="end" font-family="Geist Mono" font-weight="600" font-size="30" fill="{ROUGE}">{esc(il["arrivee"])}</text>', t, t1 + .9, dy=12)
+            out += monte(f'<text x="{X1 - 20}" y="{Y + 60 if h else Y - 40}" text-anchor="end" font-family="Atkinson Hyperlegible Next" font-weight="600" font-size="30" fill="{ROUGE}">{esc(il["arrivee"])}</text>', t, t1 + .9, dy=12)
     return out
 
 def _illu_echange(tl, p, il, t):
@@ -611,7 +635,7 @@ def _illu_echange(tl, p, il, t):
     t0 = tl.quand(p, il["au"], il.get("delai", 0)); t1 = tl.quand(p, il["echange_au"], il.get("echange_delai", 0)) if il.get("echange_au") else None
     Y = 900 + il.get("dy", 0); xg, xd = 230, 850; out = ""
     for i, (x, lab, acc) in enumerate(((xg, il.get("gauche", "VENDEUR"), False), (xd, il.get("droite", "ACHETEUR"), True))):
-        out += monte(participant(x, Y, accent=acc) + f'<text x="{x}" y="{Y + 116}" text-anchor="middle" font-family="Geist Mono" font-weight="600" font-size="30" fill="{BLEU if acc else ENCRE}">{esc(lab)}</text>', t, t0 + .15 * i, dy=20)
+        out += monte(participant(x, Y, accent=acc) + f'<text x="{x}" y="{Y + 116}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="600" font-size="30" fill="{BLEU if acc else ENCRE}">{esc(lab)}</text>', t, t0 + .15 * i, dy=20)
     if t >= t0 + .3:
         out += f'<g opacity="{clamp((t - t0 - .3) / .3):.2f}"><path d="M{xg + 90} {Y + 6} H{xd - 90}" stroke="{ENCRE}" stroke-opacity=".3" stroke-width="2.5" stroke-dasharray="4 12" stroke-linecap="round"/></g>'
     k = ease_io((t - t1) / .9) if t1 is not None and t >= t1 else 0
@@ -620,7 +644,7 @@ def _illu_echange(tl, p, il, t):
     if il.get("prix") and t1 is not None and t >= t1:
         xp = lerp(xd - 150, xg + 150, k)
         out += (f'<g opacity="{clamp((t - t1) / .25):.2f}"><rect x="{xp - 92:.1f}" y="{Y + 30}" width="184" height="60" rx="30" fill="#FFFFFF" stroke="{ENCRE}" stroke-width="4"/>'
-                f'<text x="{xp:.1f}" y="{Y + 72}" text-anchor="middle" font-family="Geist" font-weight="700" font-size="36" fill="{ENCRE}">{colle(esc(il["prix"]))}</text></g>')
+                f'<text x="{xp:.1f}" y="{Y + 72}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="36" fill="{ENCRE}">{colle(esc(il["prix"]))}</text></g>')
     return out
 
 def _illu_ordres(tl, p, il, t):
@@ -628,7 +652,7 @@ def _illu_ordres(tl, p, il, t):
     t0 = tl.quand(p, il["au"], il.get("delai", 0)); t1 = tl.quand(p, il["prix_au"], il.get("prix_delai", 0))
     Y = 910 + il.get("dy", 0); out = ""
     for g, (cx, lab, n) in enumerate(((270, "ACHETEURS", il.get("acheteurs", 6)), (810, "VENDEURS", il.get("vendeurs", 2)))):
-        out += monte(f'<text x="{cx}" y="{Y - 90}" text-anchor="middle" font-family="Geist Mono" font-weight="600" font-size="30" fill="{ENCRE}">[ <tspan fill="{BLEU}">{lab}</tspan> ]</text>', t, t0 + .1 * g, dy=12)
+        out += monte(f'<text x="{cx}" y="{Y - 90}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="600" font-size="30" fill="{ENCRE}"><tspan fill="{BLEU}">{lab}</tspan></text>', t, t0 + .1 * g, dy=12)
         for i in range(n):
             cols = min(n, 3); x = cx + ((i % 3) - (cols - 1) / 2) * 110; y = Y + (i // 3) * 130
             out += monte(participant(x, y, accent=(g == 0)), t, t0 + .2 + .1 * g + .06 * i, d=.5, dy=20)
@@ -637,7 +661,7 @@ def _illu_ordres(tl, p, il, t):
         L = 150 * k; yb, yh = (Y + 130, Y + 130 - L) if hausse else (Y - 20, Y - 20 + L); d = -1 if hausse else 1
         out += (f'<g opacity="{clamp((t - t1) / .2):.2f}"><path d="M540 {yb} V{yh:.1f}" stroke="{coul}" stroke-width="12" stroke-linecap="round"/>'
                 f'<path d="M{540 - 30} {yh - 30 * d:.1f} L540 {yh:.1f} L{540 + 30} {yh - 30 * d:.1f}" fill="none" stroke="{coul}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>')
-        out += monte(f'<text x="540" y="{Y + 268}" text-anchor="middle" font-family="Geist Mono" font-weight="600" font-size="30" fill="{coul}">{"LE PRIX MONTE" if hausse else "LE PRIX BAISSE"}</text>', t, t1 + .3, dy=10)
+        out += monte(f'<text x="540" y="{Y + 268}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="600" font-size="30" fill="{coul}">{"Le prix monte" if hausse else "Le prix baisse"}</text>', t, t1 + .3, dy=10)
     return out
 
 ILLUSTRATIONS = {"assemblee": _illu_assemblee, "baisse": _illu_baisse, "echange": _illu_echange, "ordres": _illu_ordres}
@@ -657,18 +681,17 @@ def titre(tl, p, t):
         e = p["encadre"]; t0 = tl_(e["au"], e.get("delai", 0)); sc, op = pop(t, t0)
         lig = e["lignes"]; h = 76 + 56 * len(lig)
         y = e.get("y", (1300 - h) if il else y0 + n * taille * 1.14 + 60)
-        corps = "".join(f'<text x="118" y="{y + 104 + 56 * j:.0f}" font-family="Geist" font-weight="{700 if j == 0 else 400}" font-size="40" fill="{ENCRE}">{esc(x)}</text>' for j, x in enumerate(lig))
+        corps = "".join(f'<text x="118" y="{y + 104 + 56 * j:.0f}" font-family="Atkinson Hyperlegible Next" font-weight="{700 if j == 0 else 400}" font-size="40" fill="{ENCRE}">{esc(x)}</text>' for j, x in enumerate(lig))
         kb = ease_expo((t - t0 - .1) / .5)
-        out += scale_at(f'<rect x="64" y="{y:.0f}" width="952" height="{h}" rx="16" fill="{BLEU_DOUX}"/>'
-                        f'<rect x="64" y="{y + h * (1 - kb) / 2:.0f}" width="8" height="{h * kb:.0f}" rx="4" fill="{BLEU}"/>'
-                        f'<text x="118" y="{y + 50:.0f}" font-family="Geist Mono" font-weight="600" font-size="30" fill="{BLEU}">[ {esc(e["etiquette"])} ]</text>{corps}', 540, y + h / 2, sc, op)
+        out += scale_at(f'<rect x="64" y="{y:.0f}" width="952" height="{h}" rx="16" fill="{BLEU_DOUX}" stroke="{BLEU}" stroke-opacity="{.35 * kb:.2f}" stroke-width="3"/>'
+                        f'<text x="118" y="{y + 50:.0f}" font-family="Atkinson Hyperlegible Next" font-weight="600" font-size="30" fill="{BLEU}">{esc(e["etiquette"])}</text>{corps}', 540, y + h / 2, sc, op)
     return out
 
 # ================================================================== gabarit COURBE (cours qui se dessine)
 def courbe(tl, p, t):
     tl_ = lambda a, d=0: tl.quand(p, a, d)
     out = etiquette(p["etiquette"], y=470, taille=28)
-    out += f'<text x="64" y="556" font-family="Geist" font-weight="700" font-size="64" fill="{ENCRE}" letter-spacing="-1.3">{esc(p["titre"])}</text>'
+    out += f'<text x="64" y="556" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="64" fill="{ENCRE}" letter-spacing="-1.3">{esc(p["titre"])}</text>'
     pts = p["points"]; vmax = max(q["valeur"] for q in pts) * 1.12; X0, X1, Y0, Y1 = 190, 890, 1190, 690
     xs = [X0 + (X1 - X0) * i / (len(pts) - 1) for i in range(len(pts))]
     ys = [Y0 - (Y0 - Y1) * q["valeur"] / vmax for q in pts]
@@ -689,9 +712,9 @@ def courbe(tl, p, t):
         acc = q.get("accent")
         lab = colle(esc(q["libelle_valeur"]))
         out += scale_at(f'<circle cx="{xs[i]:.0f}" cy="{ys[i]:.0f}" r="{16 if acc else 12}" fill="{BLEU if acc else "#FFFFFF"}" stroke="{BLEU}" stroke-width="6"/>'
-                        f'<text x="{xs[i]:.0f}" y="{ys[i] - 36:.0f}" text-anchor="middle" font-family="Geist" font-weight="700" font-size="{50 if acc else 42}" fill="{BLEU if acc else ENCRE}">{lab}</text>'
-                        f'<text x="{xs[i]:.0f}" y="{Y0 + 54}" text-anchor="middle" font-family="Geist" font-weight="400" font-size="32" fill="{GRIS}">{esc(q["x"])}</text>'
-                        + (f'<text x="{xs[i]:.0f}" y="{ys[i] - 92:.0f}" text-anchor="middle" font-family="Geist Mono" font-weight="600" font-size="30" fill="{BLEU}">{esc(q["note"])}</text>' if q.get("note") else ""),
+                        f'<text x="{xs[i]:.0f}" y="{ys[i] - 36:.0f}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="{50 if acc else 42}" fill="{BLEU if acc else ENCRE}">{lab}</text>'
+                        f'<text x="{xs[i]:.0f}" y="{Y0 + 54}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="400" font-size="32" fill="{GRIS}">{esc(q["x"])}</text>'
+                        + (f'<text x="{xs[i]:.0f}" y="{ys[i] - 92:.0f}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="600" font-size="30" fill="{BLEU}">{esc(q["note"])}</text>' if q.get("note") else ""),
                         xs[i], ys[i], sc, op)
     return out
 
@@ -700,7 +723,7 @@ TEINTES = {"bleu": BLEU, "encre": ENCRE, "gris": GRIS3, "clair": "#D5DAE2"}
 def repartition(tl, p, t):
     tl_ = lambda a, d=0: tl.quand(p, a, d)
     out = etiquette(p["etiquette"], y=470, taille=28)
-    out += f'<text x="64" y="556" font-family="Geist" font-weight="700" font-size="64" fill="{ENCRE}" letter-spacing="-1.3">{esc(p["titre"])}</text>'
+    out += f'<text x="64" y="556" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="64" fill="{ENCRE}" letter-spacing="-1.3">{esc(p["titre"])}</text>'
     segs = p["segments"]; tot = sum(s_["part"] for s_ in segs); X0, LW, Y = 64, 952, 640
     out += f'<rect x="{X0}" y="{Y}" width="{LW}" height="130" rx="16" fill="#FFFFFF" stroke="{ENCRE}" stroke-opacity=".2" stroke-width="2"/>'
     x = X0; clip = f'<clipPath id="cb"><rect x="{X0}" y="{Y}" width="{LW}" height="130" rx="16"/></clipPath>'
@@ -712,14 +735,14 @@ def repartition(tl, p, t):
         sc, op = pop(t, t0 + .2)
         yl = 880 + 84 * i
         out += scale_at(f'<rect x="{X0}" y="{yl - 34}" width="40" height="40" rx="8" fill="{TEINTES[sg.get("teinte", "gris")]}"/>'
-                        f'<text x="{X0 + 64}" y="{yl}" font-family="Geist" font-weight="600" font-size="42" fill="{ENCRE}">{esc(sg["libelle"])}</text>'
-                        f'<text x="{X0 + LW}" y="{yl}" text-anchor="end" font-family="Geist" font-weight="700" font-size="44" fill="{BLEU if sg.get("teinte") == "bleu" else ENCRE}">{colle(esc(sg["valeur"]))}</text>', 540, yl - 14, sc, op)
+                        f'<text x="{X0 + 64}" y="{yl}" font-family="Atkinson Hyperlegible Next" font-weight="600" font-size="42" fill="{ENCRE}">{esc(sg["libelle"])}</text>'
+                        f'<text x="{X0 + LW}" y="{yl}" text-anchor="end" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="44" fill="{BLEU if sg.get("teinte") == "bleu" else ENCRE}">{colle(esc(sg["valeur"]))}</text>', 540, yl - 14, sc, op)
         x += w
     out += f'<defs>{clip}</defs><g clip-path="url(#cb)">{barres}</g>'
     if p.get("note"):
         n = p["note"] if isinstance(p["note"], dict) else {"texte": str(p["note"]), "au": "debut"}; sc, op = pop(t, tl_(n.get("au", "debut"), n.get("delai", 0)))
         out += scale_at(f'<rect x="64" y="1170" width="952" height="96" rx="16" fill="{BLEU_DOUX}"/>'
-                        f'<text x="540" y="1232" text-anchor="middle" font-family="Geist" font-weight="700" font-size="40" fill="{BLEU}">{colle(esc(n["texte"]))}</text>', 540, 1218, sc, op)
+                        f'<text x="540" y="1232" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="40" fill="{BLEU}">{colle(esc(n["texte"]))}</text>', 540, 1218, sc, op)
     return out
 
 # ================================================================== gabarit PERSONNAGE (Léa ou Hugo dans un décor, sans l'acheteur)
@@ -732,7 +755,7 @@ def _cle(tl, p, liste, defaut, t):
 
 def _bulle(x, y, l, lignes, queue_x, taille=40):
     h = 40 + 50 * len(lignes)
-    corps = "".join(f'<text x="{x + 32}" y="{y + 54 + 50 * j}" font-family="Geist" font-weight="600" font-size="{taille}" fill="{ENCRE}">{colle(esc(v))}</text>' for j, v in enumerate(lignes))
+    corps = "".join(f'<text x="{x + 32}" y="{y + 54 + 50 * j}" font-family="Atkinson Hyperlegible Next" font-weight="600" font-size="{taille}" fill="{ENCRE}">{colle(esc(v))}</text>' for j, v in enumerate(lignes))
     return (f'<path d="M{x + 18} {y} H{x + l - 18} a18 18 0 0 1 18 18 V{y + h - 18} a18 18 0 0 1 -18 18 H{queue_x + 30} L{queue_x + 6} {y + h + 34} L{queue_x - 14} {y + h} H{x + 18} a18 18 0 0 1 -18 -18 V{y + 18} a18 18 0 0 1 18 -18 Z" '
             f'fill="#FFFFFF" stroke="{ENCRE}" stroke-width="4" stroke-linejoin="round"/>{corps}')
 
@@ -792,7 +815,7 @@ def personnage(tl, p, t):
     xd = X + L + 44; cartes = p.get("cartes", [])
     if cartes:
         c = cartes[0]
-        out += monte(f'<text x="{xd}" y="{Y + 44}" font-family="Geist Mono" font-weight="600" font-size="30" fill="{ENCRE}">[ <tspan fill="{BLEU}">{colle(esc(c["texte"].upper()))}</tspan> ]</text>', t, tl_(c["au"], c.get("delai", 0)), dx=24, dy=0)
+        out += monte(f'<text x="{xd}" y="{Y + 44}" font-family="Atkinson Hyperlegible Next" font-weight="600" font-size="30" fill="{ENCRE}"><tspan fill="{BLEU}">{colle(esc(casse(c["texte"])))}</tspan></text>', t, tl_(c["au"], c.get("delai", 0)), dx=24, dy=0)
     for i, ph in enumerate(p.get("phrase", {}).get("lignes", [])):
         ph0 = p["phrase"]; tph = min(62, int(425 / (.53 * max(len(x) for x in ph0["lignes"])))); out += masque(xd, Y + 190 + 76 * i, colle(esc(ph)), tph, BLEU if i == ph0.get("accent", -1) else ENCRE, t, tl_(ph0["au"], ph0.get("delai", 0)) + .12 * i)
     if p.get("chiffre_cote"):
@@ -800,9 +823,9 @@ def personnage(tl, p, t):
         if t >= t0:
             k = clamp((t - t0) / .7)
             out += (f'<g opacity="{clamp(k * 5):.2f}"><line x1="{xd}" y1="{Y + 360}" x2="{xd + 472 * ease_expo(k):.0f}" y2="{Y + 360}" stroke="{ENCRE}" stroke-opacity=".15" stroke-width="2"/>'
-                    f'<text x="{xd - 8}" y="{Y + 570}" font-family="Geist" font-weight="700" font-size="{min(210, int(690 / max(1, len(cc["valeur"]))))}" fill="{BLEU}" letter-spacing="-5">{colle(esc(_compte(cc["valeur"], k)))}</text></g>')
+                    f'<text x="{xd - 8}" y="{Y + 570}" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="{min(210, int(690 / max(1, len(cc["valeur"]))))}" fill="{BLEU}" letter-spacing="-5">{colle(esc(_compte(cc["valeur"], k)))}</text></g>')
             for i, lg in enumerate(cc.get("legende", [])):
-                out += monte(f'<text x="{xd}" y="{Y + 640 + 50 * i}" font-family="Geist" font-weight="500" font-size="40" fill="{GRIS}">{esc(lg)}</text>', t, t0 + .5 + .12 * i, dy=16)
+                out += monte(f'<text x="{xd}" y="{Y + 640 + 50 * i}" font-family="Atkinson Hyperlegible Next" font-weight="500" font-size="40" fill="{GRIS}">{esc(lg)}</text>', t, t0 + .5 + .12 * i, dy=16)
     return out
 
 def _personnage_v1(tl, p, t):
@@ -811,7 +834,7 @@ def _personnage_v1(tl, p, t):
     if p.get("titre"):
         ti = p["titre"]; sc, op = pop(t, tl_(ti.get("au", "debut"), ti.get("delai", 0)))
         for i, l in enumerate(ti["lignes"]):
-            out += scale_at(f'<text x="64" y="{462 + 62 * i}" font-family="Geist" font-weight="700" font-size="54" fill="{BLEU if i == ti.get("accent", -1) else ENCRE}" letter-spacing="-1">{colle(esc(l))}</text>', 300, 480, sc, op)
+            out += scale_at(f'<text x="64" y="{462 + 62 * i}" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="54" fill="{BLEU if i == ti.get("accent", -1) else ENCRE}" letter-spacing="-1">{colle(esc(l))}</text>', 300, 480, sc, op)
     k0 = clamp((t - p["t0"]) / .35)
     zoom = 1 + .04 * ease_io(clamp((t - p["t0"]) / max(p["dur"], 1)))
     scene_svg = boutique(p.get("enseigne", "BOULANGERIE")) if p.get("decor") == "boutique" else f'<path d="M-600 {SOL} H1680" stroke="{ENCRE}" stroke-width="3.2"/>'
@@ -826,7 +849,7 @@ def _personnage_v1(tl, p, t):
         b = p["bulle"]; sc, op = pop(t, tl_(b["au"], b.get("delai", 0)))
         if t < tl_(b.get("jusqu_a", "__fin__"), 0) if b.get("jusqu_a") else True:
             lig = b["lignes"]; h = 34 + 52 * len(lig)
-            corps = "".join(f'<text x="470" y="{604 + 52 * j}" font-family="Geist" font-weight="600" font-size="42" fill="{ENCRE}">{colle(esc(x))}</text>' for j, x in enumerate(lig))
+            corps = "".join(f'<text x="470" y="{604 + 52 * j}" font-family="Atkinson Hyperlegible Next" font-weight="600" font-size="42" fill="{ENCRE}">{colle(esc(x))}</text>' for j, x in enumerate(lig))
             out += scale_at(f'<rect x="440" y="560" width="560" height="{h}" rx="16" fill="#FFFFFF" stroke="{ENCRE}" stroke-width="3"/>'
                             f'<path d="M470 {560 + h} l-40 26 l70 -26" fill="#FFFFFF" stroke="{ENCRE}" stroke-width="3" stroke-linejoin="round"/>'
                             f'<path d="M472 {558 + h} h66" stroke="#FFFFFF" stroke-width="6"/>{corps}', 460, 600, sc, op)
@@ -834,7 +857,7 @@ def _personnage_v1(tl, p, t):
         sc, op = pop(t, tl_(c["au"], c.get("delai", 0)))
         y = 1124 + 96 * i
         out += scale_at(f'<rect x="64" y="{y}" width="952" height="84" rx="16" fill="{BLEU if c.get("accent") else BLEU_DOUX}"/>'
-                        f'<text x="540" y="{y + 56}" text-anchor="middle" font-family="Geist" font-weight="700" font-size="44" fill="{"#FFFFFF" if c.get("accent") else BLEU}">{colle(esc(c["texte"]))}</text>', 540, y + 42, sc, op)
+                        f'<text x="540" y="{y + 56}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="44" fill="{"#FFFFFF" if c.get("accent") else BLEU}">{colle(esc(c["texte"]))}</text>', 540, y + 42, sc, op)
     return out
 
 # ================================================================== gabarit GRILLE (une entreprise découpée en parts)
@@ -869,16 +892,16 @@ def grille(tl, p, t):
                 if i in marques and t >= marques[i][0]: cc_ = TEINTES[marques[i][1]]
                 out += f'<rect x="{x + e / 2:.1f}" y="{y + e / 2 + 30 * (1 - ka):.1f}" width="{c - e + (.6 if ki < .02 else 0):.1f}" height="{c - e + (.6 if ki < .02 else 0):.1f}" rx="{7 * ki:.1f}" fill="{cc_}" opacity="{clamp((t - t_rempl) / .25):.2f}"/>'
             if kd < 1:
-                out += (f'<g opacity="{(1 - kd) * clamp((t - t_rempl - .2) / .3):.2f}"><text x="{X0 + L / 2}" y="{Y0 + L / 2 - 6}" text-anchor="middle" font-family="Geist" font-weight="700" font-size="104" fill="#FFFFFF" letter-spacing="-3">{colle(esc(bloc["valeur"]))}</text>'
-                        f'<text x="{X0 + L / 2}" y="{Y0 + L / 2 + 62}" text-anchor="middle" font-family="Geist Mono" font-weight="600" font-size="30" fill="#FFFFFF" fill-opacity=".7">{esc(bloc.get("legende", ""))}</text></g>')
+                out += (f'<g opacity="{(1 - kd) * clamp((t - t_rempl - .2) / .3):.2f}"><text x="{X0 + L / 2}" y="{Y0 + L / 2 - 6}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="104" fill="#FFFFFF" letter-spacing="-3">{colle(esc(bloc["valeur"]))}</text>'
+                        f'<text x="{X0 + L / 2}" y="{Y0 + L / 2 + 62}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="600" font-size="30" fill="#FFFFFF" fill-opacity=".7">{esc(bloc.get("legende", ""))}</text></g>')
         for idx, (t1, teinte, m) in marques.items():
             if m.get("zoom") and t >= t1:
                 kz = ease_expo((t - t1) / .6); d = lerp(c - g, c * 3.4, kz)
                 x, y = X0 + (idx % cols) * c + g / 2, Y0 + (idx // cols) * c + g / 2
                 out += (f'<rect x="{x - 6 * kz:.1f}" y="{y - 6 * kz:.1f}" width="{d + 12 * kz:.1f}" height="{d + 12 * kz:.1f}" rx="{8 + 14 * kz:.1f}" fill="#FFFFFF"/>'
                         f'<rect x="{x:.1f}" y="{y:.1f}" width="{d:.1f}" height="{d:.1f}" rx="{6 + 12 * kz:.1f}" fill="{TEINTES[teinte]}" stroke="{ENCRE}" stroke-width="{4 * kz:.1f}"/>')
-                out += monte(f'<text x="{x + c * 1.7:.0f}" y="{y + c * 1.55:.0f}" text-anchor="middle" font-family="Geist Mono" font-weight="600" font-size="30" fill="#FFFFFF" fill-opacity=".8">1 PART</text>'
-                             f'<text x="{x + c * 1.7:.0f}" y="{y + c * 2.45:.0f}" text-anchor="middle" font-family="Geist" font-weight="700" font-size="50" fill="#FFFFFF" letter-spacing="-1">{colle(esc(m["zoom"]))}</text>', t, t1 + .25, dy=14)
+                out += monte(f'<text x="{x + c * 1.7:.0f}" y="{y + c * 1.55:.0f}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="600" font-size="30" fill="#FFFFFF" fill-opacity=".8">1 part</text>'
+                             f'<text x="{x + c * 1.7:.0f}" y="{y + c * 2.45:.0f}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="50" fill="#FFFFFF" letter-spacing="-1">{colle(esc(m["zoom"]))}</text>', t, t1 + .25, dy=14)
         if p.get("pied"):
             pd = p["pied"]; out += monte(etiquette(pd["texte"], y=Y0 + L + 44, x=X0 + L, taille=30, anchor="end"), t, tl_(pd["au"], pd.get("delai", 0)), dy=12)
         return out
@@ -894,7 +917,7 @@ def grille(tl, p, t):
         out += f'<rect x="{x + g / 2 + (1 - k) * c / 2:.1f}" y="{y + g / 2 + (1 - k) * c / 2:.1f}" width="{(c - g) * k:.1f}" height="{(c - g) * k:.1f}" rx="6" fill="{coul}"/>'
     for i, l in enumerate(p.get("legendes", [])):
         y = Y0 + L + 76 + 66 * i
-        out += monte(f'<text x="540" y="{y}" text-anchor="middle" font-family="Geist" font-weight="{700 if l.get("accent") else 500}" font-size="{46 if l.get("accent") else 40}" fill="{BLEU if l.get("accent") else ENCRE}">{colle(esc(l["texte"]))}</text>', t, tl_(l["au"], l.get("delai", 0)), dy=16)
+        out += monte(f'<text x="540" y="{y}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="{700 if l.get("accent") else 500}" font-size="{46 if l.get("accent") else 40}" fill="{BLEU if l.get("accent") else ENCRE}">{colle(esc(l["texte"]))}</text>', t, tl_(l["au"], l.get("delai", 0)), dy=16)
     return out
 
 # ================================================================== format RÉCIT (30/11/2026)
@@ -908,20 +931,20 @@ def _larg(txt, taille, k=.6): return len(txt) * taille * k
 def _pilule(x, y, txt, t, t0, fond=ENCRE, coul="#FFFFFF", taille=34):
     s, op = pop(t, t0, .4)
     if op <= 0: return ""
-    l = _larg(txt, taille, .62) + 56; h = taille * 1.9
+    l = _larg(txt, taille, .55) + 64; h = taille * 1.9
     return scale_at(f'<rect x="{x - l / 2:.0f}" y="{y - h / 2:.0f}" width="{l:.0f}" height="{h:.0f}" rx="{h / 2:.0f}" fill="{fond}"/>'
-                    f'<text x="{x}" y="{y + taille * .35:.0f}" text-anchor="middle" font-family="Geist Mono" font-weight="700" font-size="{taille}" fill="{coul}">{esc(txt)}</text>', x, y, s, op)
+                    f'<text x="{x}" y="{y + taille * .35:.0f}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="{taille}" fill="{coul}">{esc(txt)}</text>', x, y, s, op)
 def _pin(x, y, t, t0):
     s, op = pop(t, t0, .35)
     if op <= 0: return ""
     b = 1 + .05 * math.sin((t - t0) * 5)
     return scale_at(f'<circle cx="{x}" cy="{y}" r="44" fill="{BLEU}" stroke="#FFFFFF" stroke-width="6"/>'
-                    f'<text x="{x}" y="{y + 20}" text-anchor="middle" font-family="Geist" font-weight="800" font-size="56" fill="#FFFFFF">?</text>', x, y, s * b, op)
+                    f'<text x="{x}" y="{y + 20}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="800" font-size="56" fill="#FFFFFF">?</text>', x, y, s * b, op)
 def _ombre(cx, cy, rx, op=.14): return f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{rx * .11:.0f}" fill="{ENCRE}" fill-opacity="{op}"/>'
 def _billet(x, y, rot=0, ech=1.0, valeur="50"):
     return (f'<g transform="translate({x:.1f} {y:.1f}) rotate({rot:.1f}) scale({ech:.3f})"><rect x="-120" y="-66" width="240" height="132" rx="14" fill="#FFFFFF" {TR}/>'
             f'<rect x="-100" y="-46" width="200" height="92" rx="8" fill="{BLEU_DOUX}"/><circle cx="-62" cy="0" r="22" fill="none" stroke="{BLEU}" stroke-width="5"/>'
-            f'<text x="26" y="{24 if len(valeur) <= 2 else 18}" text-anchor="middle" font-family="Geist" font-weight="800" font-size="{62 if len(valeur) <= 2 else 46 if len(valeur) == 3 else 30}" fill="{BLEU}">{valeur}{NN}€</text></g>')
+            f'<text x="26" y="{24 if len(valeur) <= 2 else 18}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="800" font-size="{62 if len(valeur) <= 2 else 46 if len(valeur) == 3 else 30}" fill="{BLEU}">{valeur}{NN}€</text></g>')
 def _jet(x, y, taille=120, rot=0, texte="1"):
     return f'<g transform="translate({x:.1f} {y:.1f}) rotate({rot:.1f})">{jeton(taille, texte)}</g>'
 def _vol(a, b, k, arc=140):
@@ -933,9 +956,9 @@ def _immeuble(cx, sol, ech=1.0, enseigne="L'ENTREPRISE", terne=False):
     return (f'<g transform="translate({cx} {sol}) scale({ech})">{_ombre(0, 0, 300)}<rect x="-240" y="-580" width="480" height="580" rx="10" fill="{mur}" {TR}/>{f}'
             f'<rect x="-52" y="-170" width="104" height="170" rx="6" fill="{ENCRE}"/>'
             f'<rect x="{-le / 2:.0f}" y="-676" width="{le:.0f}" height="78" rx="10" fill="{GRIS3 if terne else BLEU}" {TR}/>'
-            f'<text x="0" y="-624" text-anchor="middle" font-family="Geist Mono" font-weight="700" font-size="38" fill="#FFFFFF">{esc(enseigne)}</text></g>')
+            f'<text x="0" y="-624" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="38" fill="#FFFFFF">{esc(enseigne)}</text></g>')
 def _silhouette(cx, sol, ech=1.0, couleur="#FFFFFF", inconnu=False, mallette=False):
-    q = f'<text x="0" y="-262" text-anchor="middle" font-family="Geist" font-weight="800" font-size="92" fill="{ENCRE}">?</text>' if inconnu else ""
+    q = f'<text x="0" y="-262" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="800" font-size="92" fill="{ENCRE}">?</text>' if inconnu else ""
     m = (f'<rect x="96" y="-150" width="120" height="92" rx="10" fill="{ENCRE}"/><path d="M130 -150 v-22 h52 v22" fill="none" {TR}/>' if mallette else "")
     return (f'<g transform="translate({cx} {sol}) scale({ech})">{_ombre(0, 0, 170)}'
             f'<path d="M-130 0 C-130 -150 -70 -196 0 -196 C70 -196 130 -150 130 0 Z" fill="{couleur}" {TR}/>'
@@ -955,7 +978,7 @@ def _gros(x, y, txt, taille, coul, t, t0, anchor="middle", graisse=800):
     """Texte qui claque : échelle 1,25 → 1 en 0,3 s."""
     if t0 is None or t < t0: return ""
     k = ease_expo((t - t0) / .3)
-    return scale_at(f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family="Geist" font-weight="{graisse}" font-size="{taille}" fill="{coul}" letter-spacing="{-taille * .025:.1f}">{esc(txt)}</text>', x, y - taille * .3, lerp(1.25, 1, k), clamp((t - t0) / .12))
+    return scale_at(f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family="Atkinson Hyperlegible Next" font-weight="{graisse}" font-size="{taille}" fill="{coul}" letter-spacing="{-taille * .025:.1f}">{esc(txt)}</text>', x, y - taille * .3, lerp(1.25, 1, k), clamp((t - t0) / .12))
 def _carte(x, y, l, h, t, t0, fond="#FFFFFF", contenu="", bord=True):
     s, op = pop(t, t0, .4)
     if op <= 0: return ""
@@ -969,11 +992,11 @@ def v_achat(tl, p, v, t, t0, q):
     if ta <= t < ta + .6:
         k = (t - ta) / .6; onde = f'<circle cx="540" cy="1330" r="{60 + 150 * k:.0f}" fill="none" stroke="{BLEU}" stroke-width="10" stroke-opacity="{1 - k:.2f}"/>'
     bouton = (f'<rect x="370" y="1284" width="340" height="96" rx="48" fill="{ENCRE if fait else BLEU}"/>'
-              f'<text x="540" y="1346" text-anchor="middle" font-family="Geist" font-weight="700" font-size="44" fill="#FFFFFF">{"ACHETÉ" if fait else "ACHETER"}</text>')
+              f'<text x="540" y="1346" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="44" fill="#FFFFFF">{"ACHETÉ" if fait else "ACHETER"}</text>')
     fl = math.sin((t - t0) * 2.2) * 8
     return (_ombre(540, 1500, 280, .35) + f'<rect x="300" y="600" width="480" height="880" rx="64" fill="#FFFFFF" {TR}/><rect x="328" y="640" width="424" height="800" rx="40" fill="{BLEU_DOUX}"/>'
             f'<rect x="470" y="614" width="140" height="14" rx="7" fill="{ENCRE}"/>'
-            f'<text x="540" y="740" text-anchor="middle" font-family="Geist Mono" font-weight="700" font-size="36" fill="{GRIS}">1 ACTION</text>'
+            f'<text x="540" y="740" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="36" fill="{GRIS}">1 action</text>'
             + _jet(540, 930 + fl, 230) + _gros(540, 1210, f"50{NN}€", 110, ENCRE, t, t0 + .15) + bouton + onde)
 def v_combien(tl, p, v, t, t0, q):
     tz = q(v["zero_au"]); z = t >= tz
@@ -982,7 +1005,7 @@ def v_combien(tl, p, v, t, t0, q):
     if z:
         k = ease_expo((t - tz) / .3)
         out += scale_at(f'<rect x="170" y="930" width="740" height="330" rx="40" fill="{BLEU}"/>'
-                        f'<text x="540" y="1196" text-anchor="middle" font-family="Geist" font-weight="800" font-size="300" fill="#FFFFFF" letter-spacing="-8">0{NN}€</text>', 540, 1095, lerp(1.5, 1, k), clamp((t - tz) / .1))
+                        f'<text x="540" y="1196" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="800" font-size="300" fill="#FFFFFF" letter-spacing="-8">0{NN}€</text>', 540, 1095, lerp(1.5, 1, k), clamp((t - tz) / .1))
     return out
 def v_inconnu(tl, p, v, t, t0, q):
     tb = t0 + .35; tr = q(v["revele_au"]); rev = t >= tr; tj = tr + .25
@@ -997,10 +1020,10 @@ def v_inconnu(tl, p, v, t, t0, q):
     return out
 def v_occasion(tl, p, v, t, t0, q):
     t1, t2 = q(v["oui_au"]), q(v["non_au"])
-    r1 = (f'<text x="150" y="1226" font-family="Geist Mono" font-weight="700" font-size="32" fill="{GRIS}">TU PAIES</text>'
-          f'<text x="150" y="1292" font-family="Geist" font-weight="700" font-size="56" fill="{ENCRE}">l’ancien propriétaire</text>')
-    r2 = (f'<text x="150" y="1446" font-family="Geist Mono" font-weight="700" font-size="32" fill="{GRIS}">PAS</text>'
-          f'<text x="150" y="1512" font-family="Geist" font-weight="700" font-size="56" fill="{ENCRE}">le constructeur</text>')
+    r1 = (f'<text x="150" y="1226" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="32" fill="{GRIS}">Tu paies</text>'
+          f'<text x="150" y="1292" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="56" fill="{ENCRE}">l’ancien propriétaire</text>')
+    r2 = (f'<text x="150" y="1446" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="32" fill="{GRIS}">Pas</text>'
+          f'<text x="150" y="1512" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="56" fill="{ENCRE}">le constructeur</text>')
     kb = clamp((t - t1) / .7)
     return (_voiture(540, 1040, 1.15 + .0 * t) + _pilule(540, 640, "VOITURE D’OCCASION", t, t0 + .15, ENCRE)
             + _carte(100, 1160, 880, 180, t, t1 - .15, contenu=r1) + _coche(900, 1250, True, t, t1 + .35)
@@ -1032,13 +1055,13 @@ def _courbe_pts(baisse=False):
     return [(190 + i * 78, 1010 + y) for i, y in enumerate(ys)]
 def v_cours(tl, p, v, t, t0, q):
     pts = trace(_courbe_pts(), clamp((t - t0 - .2) / 1.6)); bout = pts[-1] if pts else (190, 1010)
-    c = (f'<text x="150" y="760" font-family="Geist Mono" font-weight="700" font-size="34" fill="{GRIS}">COURS DE L’ACTION</text>'
+    c = (f'<text x="150" y="760" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="34" fill="{GRIS}">Cours de l’action</text>'
          + (f'<polyline points="{" ".join(f"{x:.0f},{y:.0f}" for x, y in pts)}" fill="none" stroke="{BLEU}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>'
             f'<circle cx="{bout[0]:.0f}" cy="{bout[1]:.0f}" r="16" fill="{BLEU}"/>' if len(pts) > 1 else ""))
     return (_carte(100, 680, 880, 480, t, t0, contenu=c, bord=False) + _pin(905, 800, t, t0 + 1.7)
             + _pilule(540, 1290, "POURQUOI LE SURVEILLER ?", t, q(v.get("question_au", "debut"), .2), "#FFFFFF", ENCRE, 38))
 def v_raison(tl, p, v, t, t0, q):
-    out = scale_at(f'<circle cx="540" cy="690" r="78" fill="{BLEU}"/><text x="540" y="724" text-anchor="middle" font-family="Geist" font-weight="800" font-size="96" fill="#FFFFFF">{v["numero"]}</text>', 540, 690, *pop(t, t0, .35))
+    out = scale_at(f'<circle cx="540" cy="690" r="78" fill="{BLEU}"/><text x="540" y="724" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="800" font-size="96" fill="#FFFFFF">{v["numero"]}</text>', 540, 690, *pop(t, t0, .35))
     if v["icone"] == "jetons":
         for i in range(3):
             ti = t0 + .35 + i * .28
@@ -1048,16 +1071,16 @@ def v_raison(tl, p, v, t, t0, q):
         if t >= ta + .2: out += scale_at(_billet(880, 960, -8, .62, "60") + _billet(900, 1010, 6, .62, "60"), 890, 985, *pop(t, ta + .2, .3))
     else:
         tp = t0 + .35
-        out += _carte(330, 830, 420, 300, t, tp, contenu=f'<text x="370" y="892" font-family="Geist Mono" font-weight="700" font-size="30" fill="{GRIS}">FICHE DE PAIE</text>'
+        out += _carte(330, 830, 420, 300, t, tp, contenu=f'<text x="370" y="892" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="30" fill="{GRIS}">Fiche de paie</text>'
                       f'<rect x="370" y="924" width="200" height="16" rx="8" fill="{BLEU_DOUX}"/><rect x="370" y="964" width="150" height="16" rx="8" fill="{BLEU_DOUX}"/>'
-                      f'<text x="370" y="1076" font-family="Geist" font-weight="800" font-size="60" fill="{ENCRE}">+</text>' + _jet(480, 1056, 84) + _jet(580, 1056, 84) + _jet(680, 1056, 84))
+                      f'<text x="370" y="1076" font-family="Atkinson Hyperlegible Next" font-weight="800" font-size="60" fill="{ENCRE}">+</text>' + _jet(480, 1056, 84) + _jet(580, 1056, 84) + _jet(680, 1056, 84))
     for i, l in enumerate(v["lignes"]):
         out += masque(540, 1290 + i * 96, esc(l), 78, BLEU if i == v.get("accent", 1) else ENCRE, t, q(v.get("texte_au", "debut"), .3 + i * .18), anchor="middle", graisse=800)
     return out
 def v_predateur(tl, p, v, t, t0, q):
     ta, te = q(v["acheteur_au"]), q(v["entier_au"])
     pts = trace([(x * .62 + 200, (y - 1010) * .8 + 760) for x, y in _courbe_pts(True)], clamp((t - t0 - .1) / 1.3))
-    c = (f'<text x="250" y="650" font-family="Geist Mono" font-weight="700" font-size="30" fill="{GRIS3}">COURS</text>'
+    c = (f'<text x="250" y="650" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="30" fill="{GRIS3}">Cours</text>'
          + (f'<polyline points="{" ".join(f"{x:.0f},{y:.0f}" for x, y in pts)}" fill="none" stroke="{ROUGE}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>' if len(pts) > 1 else ""))
     out = c + _immeuble(430, 1500, .8)
     if t >= ta:
@@ -1075,19 +1098,19 @@ def v_envoie(tl, p, v, t, t0, q):
     te = q(v["envoi_au"]); k = ease_io(clamp((t - te) / .5))
     _fv = min(70, 170 / max(1, len(v.get("vignette", "0 €")) * .6))
     mini = (f'<rect x="230" y="760" width="250" height="440" rx="24" fill="{ENCRE}"/><rect x="262" y="930" width="186" height="100" rx="16" fill="{BLEU}"/>'
-            f'<text x="355" y="{1002 - (70 - _fv) * .3:.0f}" text-anchor="middle" font-family="Geist" font-weight="800" font-size="{_fv:.0f}" fill="#FFFFFF">{esc(v.get("vignette", "0" + NN + "€"))}</text>'
+            f'<text x="355" y="{1002 - (70 - _fv) * .3:.0f}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="800" font-size="{_fv:.0f}" fill="#FFFFFF">{esc(v.get("vignette", "0" + NN + "€"))}</text>'
             f'<path d="M335 1090 l46 28 l-46 28 Z" fill="#FFFFFF"/>')
-    txt = "".join(f'<text x="520" y="{860 + i * 64}" font-family="Geist" font-weight="700" font-size="50" fill="#FFFFFF">{esc(l)}</text>' for i, l in enumerate(v["lignes"]))
+    txt = "".join(f'<text x="520" y="{860 + i * 64}" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="50" fill="#FFFFFF">{esc(l)}</text>' for i, l in enumerate(v["lignes"]))
     bulle = f'<g transform="translate(0 {-560 * k:.0f})" opacity="{1 - k:.2f}"><rect x="190" y="720" width="760" height="520" rx="44" fill="{BLEU}"/>{mini}{txt}</g>'
     envoye = _pilule(540, 1000, "ENVOYÉ", t, te + .45, VERT, "#FFFFFF", 56) + _coche(540, 1150, True, t, te + .6, 60) if t >= te + .45 else ""
-    bouton = (f'<rect x="330" y="1330" width="420" height="110" rx="55" fill="{ENCRE}"/><text x="500" y="1402" text-anchor="middle" font-family="Geist" font-weight="700" font-size="48" fill="#FFFFFF">Envoyer</text>'
+    bouton = (f'<rect x="330" y="1330" width="420" height="110" rx="55" fill="{ENCRE}"/><text x="500" y="1402" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="48" fill="#FFFFFF">Envoyer</text>'
               f'<path d="M620 1385 h60 M660 1362 l24 23 l-24 23" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>')
     return scale_at(bulle, 540, 980, *pop(t, t0, .4)) + envoye + scale_at(bouton, 540, 1385, 1 - .06 * (1 if te <= t < te + .15 else 0), 1)
 def v_abonne(tl, p, v, t, t0, q):
     tb = t0 + v.get("bascule", 1.0); ok = t >= tb
     b = (f'<rect x="300" y="1150" width="480" height="116" rx="58" fill="{"#FFFFFF" if ok else BLEU}" stroke="{BLEU}" stroke-width="6"/>'
-         f'<text x="540" y="1226" text-anchor="middle" font-family="Geist" font-weight="700" font-size="52" fill="{BLEU if ok else "#FFFFFF"}">{"Abonné ✓" if ok else "S’abonner"}</text>')
-    c = logo(310, 830, 104) + f'<text x="540" y="1090" text-anchor="middle" font-family="Geist Mono" font-weight="700" font-size="34" fill="{GRIS}">LA FINANCE, RACONTÉE</text>' + b
+         f'<text x="540" y="1226" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="52" fill="{BLEU if ok else "#FFFFFF"}">{"Abonné ✓" if ok else "S’abonner"}</text>')
+    c = logo(310, 830, 104) + f'<text x="540" y="1090" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="34" fill="{GRIS}">La finance, racontée</text>' + b
     return _carte(170, 740, 740, 590, t, t0, contenu=c, bord=False) + _pilule(540, 1440, v.get("suite", "PARTIE 2"), t, t0 + .5, BLEU, "#FFFFFF", 40)
 VUES = {"achat": v_achat, "combien": v_combien, "inconnu": v_inconnu, "occasion": v_occasion, "neuve": v_neuve, "mains": v_mains, "cours": v_cours,
         "raison": v_raison, "predateur": v_predateur, "opa": v_opa, "envoie": v_envoie, "abonne": v_abonne}
@@ -1096,26 +1119,26 @@ VUES = {"achat": v_achat, "combien": v_combien, "inconnu": v_inconnu, "occasion"
 COUL = {"encre": ENCRE, "bleu": BLEU, "blanc": "#FFFFFF", "doux": BLEU_DOUX, "gris": "#C3C9D6", "vert": VERT, "rouge": ROUGE, "gris3": GRIS3, "pale": "#C9D3FB"}
 def _c(n, d="encre"): return COUL.get(n or d, n or COUL[d])
 def _telephone(cx, cy, ech=1.0, lignes=(), bouton=None, jet=True):
-    tx = "".join(f'<text x="0" y="{-40 + i * 96 + (0 if jet else -170)}" text-anchor="middle" font-family="Geist" font-weight="800" font-size="{90 if i == 0 else 54}" fill="{ENCRE if i == 0 else GRIS}">{esc(l)}</text>' for i, l in enumerate(lignes))
-    b = (f'<rect x="-170" y="250" width="340" height="96" rx="48" fill="{BLEU}"/><text x="0" y="312" text-anchor="middle" font-family="Geist" font-weight="700" font-size="44" fill="#FFFFFF">{esc(bouton)}</text>' if bouton else "")
+    tx = "".join(f'<text x="0" y="{-40 + i * 96 + (0 if jet else -170)}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="800" font-size="{90 if i == 0 else 54}" fill="{ENCRE if i == 0 else GRIS}">{esc(l)}</text>' for i, l in enumerate(lignes))
+    b = (f'<rect x="-170" y="250" width="340" height="96" rx="48" fill="{BLEU}"/><text x="0" y="312" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="44" fill="#FFFFFF">{esc(bouton)}</text>' if bouton else "")
     return (f'<g transform="translate({cx} {cy}) scale({ech})">{_ombre(0, 460, 280, .3)}<rect x="-240" y="-440" width="480" height="880" rx="64" fill="#FFFFFF" {TR}/><rect x="-212" y="-400" width="424" height="800" rx="40" fill="{BLEU_DOUX}"/>'
             f'<rect x="-70" y="-426" width="140" height="14" rx="7" fill="{ENCRE}"/>{("<g transform=\"translate(0 -210)\">" + jeton(190, "1") + "</g>") if jet else ""}{tx}{b}</g>')
 def _boutique_r(cx, sol, ech=1.0, enseigne="BOULANGERIE"):
     ray = "".join(f'<path d="M{-300 + i * 100} -330 h100 l10 70 h-120 Z" fill="{BLEU if i % 2 == 0 else "#FFFFFF"}" {TR}/>' for i in range(6))
     return (f'<g transform="translate({cx} {sol}) scale({ech})">{_ombre(0, 0, 340)}<rect x="-290" y="-330" width="580" height="330" fill="#FFFFFF" {TR}/>'
-            f'<rect x="-320" y="-430" width="640" height="100" rx="10" fill="{ENCRE}"/><text x="0" y="-362" text-anchor="middle" font-family="Geist Mono" font-weight="700" font-size="50" fill="#FFFFFF">{esc(enseigne)}</text>{ray}'
+            f'<rect x="-320" y="-430" width="640" height="100" rx="10" fill="{ENCRE}"/><text x="0" y="-362" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="50" fill="#FFFFFF">{esc(enseigne)}</text>{ray}'
             f'<rect x="-250" y="-220" width="290" height="160" rx="8" fill="{BLEU_DOUX}" {TR}/><ellipse cx="-170" cy="-100" rx="50" ry="26" fill="#E9C99A" {TR}/><ellipse cx="-50" cy="-100" rx="50" ry="26" fill="#E9C99A" {TR}/>'
             f'<rect x="100" y="-230" width="130" height="230" rx="6" fill="{BLEU_DOUX}" {TR}/><circle cx="122" cy="-110" r="7" fill="{ENCRE}"/></g>')
 def _document(x, y, l, h, titre, lignes=(), tampon=None, coul_tampon=BLEU):
     out = (f'<rect x="{x + 10}" y="{y + 12}" width="{l}" height="{h}" rx="16" fill="{ENCRE}" fill-opacity=".14"/><rect x="{x}" y="{y}" width="{l}" height="{h}" rx="16" fill="#FFFFFF" {TR}/>'
            f'<rect x="{x}" y="{y}" width="{l}" height="16" rx="6" fill="{BLEU}"/>'
-           f'<text x="{x + 44}" y="{y + 92}" font-family="Geist Mono" font-weight="700" font-size="38" fill="{ENCRE}">{esc(titre)}</text>')
+           f'<text x="{x + 44}" y="{y + 92}" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="38" fill="{ENCRE}">{esc(titre)}</text>')
     for i, li in enumerate(lignes):
-        out += f'<text x="{x + 44}" y="{y + 180 + i * 72}" font-family="Geist" font-weight="{700 if li.startswith("*") else 400}" font-size="48" fill="{BLEU if li.startswith("*") else ENCRE}">{esc(li.lstrip("*"))}</text>'
+        out += f'<text x="{x + 44}" y="{y + 180 + i * 72}" font-family="Atkinson Hyperlegible Next" font-weight="{700 if li.startswith("*") else 400}" font-size="48" fill="{BLEU if li.startswith("*") else ENCRE}">{esc(li.lstrip("*"))}</text>'
     if tampon:
         tw = _larg(tampon, 44, .62) + 50
         out += (f'<g transform="translate({x + l - tw / 2 - 30} {y + h - 70}) rotate(-8)"><rect x="{-tw / 2:.0f}" y="-44" width="{tw:.0f}" height="88" rx="12" fill="none" stroke="{coul_tampon}" stroke-width="8"/>'
-                f'<text x="0" y="16" text-anchor="middle" font-family="Geist Mono" font-weight="800" font-size="44" fill="{coul_tampon}">{esc(tampon)}</text></g>')
+                f'<text x="0" y="16" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="800" font-size="44" fill="{coul_tampon}">{esc(tampon)}</text></g>')
     return out
 def _grille100(x, y, cote, surligne=0, k=1.0):
     pas = cote / 10; out = ""
@@ -1129,14 +1152,14 @@ def _annuaire(cx, cy, ech=1.0):
             f'<rect x="-210" y="-250" width="46" height="480" rx="10" fill="{ENCRE}"/><rect x="-120" y="-150" width="250" height="20" rx="10" fill="{ENCRE}"/><rect x="-120" y="-100" width="170" height="20" rx="10" fill="{ENCRE}"/>'
             f'<circle cx="0" cy="70" r="76" fill="#FFFFFF" {TR}/><path d="M-30 50 c0 -20 16 -34 30 -20 l10 12 c6 8 0 18 -8 20 c6 16 20 30 36 36 c2 -8 12 -14 20 -8 l12 10 c14 14 0 30 -20 30 c-44 0 -80 -36 -80 -80 Z" fill="{ENCRE}" transform="translate(-6 -22) scale(.8)"/></g>')
 def _pieces(cx, cy, n=4, ech=1.0):
-    return f'<g transform="translate({cx} {cy}) scale({ech})">' + "".join(f'<ellipse cx="0" cy="{-i * 26}" rx="90" ry="30" fill="#F4C430" {TR}/>' for i in range(n)) + f'<text x="0" y="{-(n - 1) * 26 + 14}" text-anchor="middle" font-family="Geist" font-weight="800" font-size="40" fill="{ENCRE}">€</text></g>'
+    return f'<g transform="translate({cx} {cy}) scale({ech})">' + "".join(f'<ellipse cx="0" cy="{-i * 26}" rx="90" ry="30" fill="#F4C430" {TR}/>' for i in range(n)) + f'<text x="0" y="{-(n - 1) * 26 + 14}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="800" font-size="40" fill="{ENCRE}">€</text></g>'
 def _courbe_el(el, t, ta):
     x, y, l, h = el["x"], el["y"], el.get("l", 880), el.get("h", 480)
     ys = el.get("pts") or {"hausse": [.8, .7, .78, .55, .62, .4, .5, .3, .36, .15], "baisse": [.15, .22, .12, .4, .32, .58, .5, .78, .7, .9],
                            "zigzag": [.5, .3, .62, .25, .7, .4, .55, .2, .66, .45], "pic": [.85, .84, .82, .8, .6, .05, .5, .52, .5, .5]}[el.get("sens", "hausse")]
     pts = [(x + 60 + i * (l - 120) / (len(ys) - 1), y + 110 + v * (h - 170)) for i, v in enumerate(ys)]
     tr = trace(pts, clamp((t - ta - .25) / el.get("duree", 1.5))); coul = _c(el.get("couleur"), "bleu")
-    c = (f'<text x="{x + 50}" y="{y + 76}" font-family="Geist Mono" font-weight="700" font-size="34" fill="{GRIS}">{esc(el.get("titre", "COURS DE L’ACTION"))}</text>'
+    c = (f'<text x="{x + 50}" y="{y + 76}" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="34" fill="{GRIS}">{esc(el.get("titre", "Cours de l’action"))}</text>'
          + (f'<polyline points="{" ".join(f"{a:.0f},{b:.0f}" for a, b in tr)}" fill="none" stroke="{coul}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>'
             f'<circle cx="{tr[-1][0]:.0f}" cy="{tr[-1][1]:.0f}" r="16" fill="{coul}"/>' if len(tr) > 1 else ""))
     return _carte(x, y, l, h, t, ta, contenu=c, bord=False)
@@ -1163,8 +1186,8 @@ def _el(el, t, t0, q):
         return "".join(masque(x, y + i * tt * 1.22, esc(l), tt, _c(el.get("couleur_accent"), "bleu") if i == el.get("accent", -1) else _c(el.get("couleur"), "encre"), t, ta + i * .16, anchor="middle", graisse=800) for i, l in enumerate(el["lignes"]))
     if k == "carte":
         l, h = el.get("l", 880), el.get("h", 180)
-        c = (f'<text x="{x + 50}" y="{y + 66}" font-family="Geist Mono" font-weight="700" font-size="32" fill="{GRIS}">{esc(el.get("etiquette", ""))}</text>'
-             f'<text x="{x + 50}" y="{y + 132}" font-family="Geist" font-weight="700" font-size="{el.get("taille", 56)}" fill="{_c(el.get("couleur"), "encre")}">{esc(el["texte"])}</text>')
+        c = (f'<text x="{x + 50}" y="{y + 66}" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="32" fill="{GRIS}">{esc(el.get("etiquette", ""))}</text>'
+             f'<text x="{x + 50}" y="{y + 132}" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="{el.get("taille", 56)}" fill="{_c(el.get("couleur"), "encre")}">{esc(el["texte"])}</text>')
         out = _carte(x, y, l, h, t, ta, contenu=c)
         if "coche" in el: out += _coche(x + l - 80, y + h / 2, el["coche"], t, ta + .35)
         return out
@@ -1172,7 +1195,7 @@ def _el(el, t, t0, q):
     if k == "barre":
         l, h = el.get("l", 800), el.get("h", 90); kk = ease_expo((t - ta) / .8); part = el["part"] * kk
         return (f'<rect x="{x}" y="{y}" width="{l}" height="{h}" rx="{h / 2}" fill="#FFFFFF" {TR}/><rect x="{x}" y="{y}" width="{max(h, l * part):.0f}" height="{h}" rx="{h / 2}" fill="{_c(el.get("couleur"), "bleu")}" {TR}/>'
-                + (f'<text x="{x + l * el["part"] / 2:.0f}" y="{y + h * .68:.0f}" text-anchor="middle" font-family="Geist" font-weight="800" font-size="{min(h * .56, l * el["part"] * .88 / max(1, len(el.get("txt", "")) * .6)):.0f}" fill="#FFFFFF" opacity="{clamp(kk * 2 - 1):.2f}">{esc(el.get("txt", ""))}</text>' if el.get("txt") else ""))
+                + (f'<text x="{x + l * el["part"] / 2:.0f}" y="{y + h * .68:.0f}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="800" font-size="{min(h * .56, l * el["part"] * .88 / max(1, len(el.get("txt", "")) * .6)):.0f}" fill="#FFFFFF" opacity="{clamp(kk * 2 - 1):.2f}">{esc(el.get("txt", ""))}</text>' if el.get("txt") else ""))
     if k == "fleche":
         (x1, y1), (x2, y2) = el["de"], el["a"]; kk = ease_expo((t - ta) / .5); xe, ye = lerp(x1, x2, kk), lerp(y1, y2, kk); a = math.degrees(math.atan2(y2 - y1, x2 - x1))
         return (f'<path d="M{x1} {y1} L{xe:.0f} {ye:.0f}" stroke="{_c(el.get("couleur"), "encre")}" stroke-width="10" stroke-linecap="round"/>'
@@ -1212,13 +1235,13 @@ def _paliers(tl, el, t):
     return v, td, sens
 def _piece(x, y, r=30):
     return (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{JAUNE}" stroke="{ENCRE}" stroke-width="{max(2.5, r * .14):.1f}"/>'
-            f'<text x="{x:.1f}" y="{y + r * .36:.1f}" text-anchor="middle" font-family="Geist" font-weight="800" font-size="{r * 1.05:.0f}" fill="{ENCRE}">€</text>')
+            f'<text x="{x:.1f}" y="{y + r * .36:.1f}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="800" font-size="{r * 1.05:.0f}" fill="{ENCRE}">€</text>')
 def _caisse(cx, sol, ech, txt, coul="#FFFFFF"):
     return (f'<g transform="translate({cx} {sol}) scale({ech})">{_ombre(0, 0, 200)}<rect x="-170" y="-96" width="340" height="96" rx="12" fill="#FFFFFF" {TR}/>'
             f'<rect x="-60" y="-58" width="120" height="20" rx="10" fill="{ENCRE}"/><path d="M-150 -96 L-118 -196 H118 L150 -96 Z" fill="{BLEU_DOUX}" {TR}/>'
             + "".join(f'<rect x="{-96 + c * 52}" y="{-176 + r * 34}" width="36" height="22" rx="6" fill="#FFFFFF" stroke="{ENCRE}" stroke-width="3"/>' for r in range(2) for c in range(4))
             + f'<rect x="-150" y="-300" width="300" height="92" rx="14" fill="{ENCRE}"/><rect x="-14" y="-212" width="28" height="20" fill="{ENCRE}"/>'
-            f'<text x="0" y="-236" text-anchor="middle" font-family="Geist Mono" font-weight="700" font-size="50" fill="{coul}">{esc(txt)}</text></g>')
+            f'<text x="0" y="-236" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="50" fill="{coul}">{esc(txt)}</text></g>')
 def _four(cx, sol, ech):
     return (f'<g transform="translate({cx} {sol}) scale({ech})">{_ombre(0, 0, 180)}<rect x="-150" y="-250" width="300" height="250" rx="16" fill="#FFFFFF" {TR}/>'
             f'<circle cx="-96" cy="-212" r="13" fill="{ENCRE}"/><circle cx="-52" cy="-212" r="13" fill="{ENCRE}"/><rect x="20" y="-222" width="100" height="20" rx="10" fill="{BLEU}"/>'
@@ -1230,13 +1253,13 @@ def _portefeuille(cx, cy, ech):
             f'<rect x="60" y="-30" width="150" height="86" rx="43" fill="#FFFFFF" {TR}/><circle cx="108" cy="13" r="17" fill="{BLEU}"/></g>')
 def _certificat(cx, cy, ech):
     return (f'<g transform="translate({cx} {cy}) scale({ech})">{_ombre(0, 250, 200)}<rect x="-170" y="-230" width="340" height="460" rx="20" fill="#FFFFFF" {TR}/><rect x="-170" y="-230" width="340" height="18" rx="8" fill="{BLEU}"/>'
-            f'<g transform="translate(0 -40)">{jeton(190, "1")}</g><text x="0" y="150" text-anchor="middle" font-family="Geist Mono" font-weight="700" font-size="40" fill="{ENCRE}">1 ACTION</text>'
+            f'<g transform="translate(0 -40)">{jeton(190, "1")}</g><text x="0" y="150" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="40" fill="{ENCRE}">1 action</text>'
             f'<rect x="-90" y="176" width="180" height="12" rx="6" fill="{BLEU_DOUX}"/></g>')
 def _prix(x, y, txt, taille, fond, coul):
     l = _larg(txt, taille, .6) + taille * 1.5; h = taille * 1.75
     return (f'<path d="M{x - l / 2 + h * .45:.0f} {y - h / 2:.0f} H{x + l / 2 - 14:.0f} a14 14 0 0 1 14 14 V{y + h / 2 - 14:.0f} a14 14 0 0 1 -14 14 H{x - l / 2 + h * .45:.0f} L{x - l / 2:.0f} {y:.0f} Z" fill="{fond}" {TR}/>'
             f'<circle cx="{x - l / 2 + h * .42:.0f}" cy="{y:.0f}" r="{h * .1:.0f}" fill="{ENCRE}"/>'
-            f'<text x="{x + h * .16:.0f}" y="{y + taille * .35:.0f}" text-anchor="middle" font-family="Geist" font-weight="800" font-size="{taille}" fill="{coul}">{esc(txt)}</text>')
+            f'<text x="{x + h * .16:.0f}" y="{y + taille * .35:.0f}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="800" font-size="{taille}" fill="{coul}">{esc(txt)}</text>')
 def _cellule(g, i):
     pas = g["cote"] / 10; r, c = divmod(i, 10); return g["x"] + c * pas + pas / 2, g["y"] + r * pas + pas / 2
 def _el_monde(tl, el, t):
@@ -1329,7 +1352,7 @@ def sous_titre_recit(tl, t, fin_t):
     courant = max((i for i, (_, s0) in enumerate(actif) if t >= s0 - .03), default=0)
     for i, ((w, s0), l) in enumerate(zip(actif, ls)):
         if i == courant: out += f'<rect x="{x - 12:.0f}" y="{y - 58}" width="{l + 24:.0f}" height="80" rx="14" fill="{BLEU}"/>'
-        out += f'<text x="{x + l / 2:.0f}" y="{y}" text-anchor="middle" font-family="Geist" font-weight="700" font-size="{T_}" fill="#FFFFFF" fill-opacity="{1 if t >= s0 - .03 else .5}">{esc(w)}</text>'
+        out += f'<text x="{x + l / 2:.0f}" y="{y}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="{T_}" fill="#FFFFFF" fill-opacity="{1 if t >= s0 - .03 else .5}">{esc(w)}</text>'
         x += l + esp
     return out
 def _marque():
@@ -1342,16 +1365,16 @@ def image_recit(tl, t, sous_titres=True):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{corps}{_marque()}'
             f'{sous_titre_recit(tl, t, fin_t) if sous_titres else ""}</svg>')
 def couverture(tl, sortie):
-    """Image de couverture : question en capitales, deuxième ligne dans un bloc bleu, promesse en bas."""
+    """Image de couverture : question en casse normale, deuxième ligne dans un bloc bleu, promesse en bas."""
     c = tl.sb["couverture"]; p = tl.sb["plans"][0]
     corps = recit(tl, p, tl.quand(p, c.get("au", "debut"), c.get("delai", .9)))
-    l1, l2 = c["titre"]; t1 = min(86, 960 / (len(l1) * .6)); t2 = min(86, 900 / (len(l2) * .6)); lb = len(l2) * t2 * .6 + 60
+    l1, l2 = c["titre"]; t1 = min(86, 960 / (len(l1) * .6)); t2 = min(86, 900 / (len(l2) * .6)); lb = len(l2) * t2 * .55 + 80
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{corps}'
            f'<rect width="{W}" height="560" fill="{ENCRE}"/><rect y="1540" width="{W}" height="380" fill="{ENCRE}"/>'
-           f'<text x="540" y="330" text-anchor="middle" font-family="Geist" font-weight="800" font-size="{t1:.0f}" fill="#FFFFFF">{esc(l1)}</text>'
+           f'<text x="540" y="330" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="800" font-size="{t1:.0f}" fill="#FFFFFF">{esc(l1)}</text>'
            f'<rect x="{540 - lb / 2:.0f}" y="372" width="{lb:.0f}" height="{t2 * 1.5:.0f}" rx="18" fill="{BLEU}"/>'
-           f'<text x="540" y="{372 + t2 * 1.08:.0f}" text-anchor="middle" font-family="Geist" font-weight="800" font-size="{t2:.0f}" fill="#FFFFFF">{esc(l2)}</text>'
-           f'<text x="540" y="1640" text-anchor="middle" font-family="Geist" font-weight="800" font-size="{min(64, 960 / (len(c["promesse"]) * .6)):.0f}" fill="#FFFFFF">{esc(c["promesse"])}</text>'
+           f'<text x="540" y="{372 + t2 * 1.08:.0f}" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="800" font-size="{t2:.0f}" fill="#FFFFFF">{esc(l2)}</text>'
+           f'<text x="540" y="1640" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="800" font-size="{min(64, 960 / (len(c["promesse"]) * .6)):.0f}" fill="#FFFFFF">{esc(c["promesse"])}</text>'
            f'<rect x="395" y="150" width="290" height="76" rx="38" fill="#FFFFFF"/>{logo(432, 164, 48)}</svg>')
     pathlib.Path("/tmp/couv.svg").write_text(svg); subprocess.run(["rsvg-convert", "/tmp/couv.svg", "-o", str(sortie)], check=True)
 
