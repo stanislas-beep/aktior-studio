@@ -134,7 +134,7 @@ def executer(at, pil, maintenant, dossier):
         if prevue and prevue - avance > maintenant: continue
         if prochain and prochain > maintenant: continue
         sb = lire_sb(vf); meta = metadonnees.generer(sb, vf["Slug"])
-        meta.update({"slug": vf["Slug"], "couverture_t": sb.get("publication", {}).get("couverture_t", 2.0),
+        meta.update({"slug": vf["Slug"], "video_url": vf["Fichier vidéo"], "couverture_t": sb.get("publication", {}).get("couverture_t", 2.0),
                      "alt": f"Vidéo Aktior : {sb['titre']}"})
         video = telecharger(vf["Fichier vidéo"], dossier); cov, meta["cover_url"] = couverture(video, meta["couverture_t"], dossier, vf["Slug"])
         quand = iso(prevue) if prevue and prevue > maintenant + dt.timedelta(minutes=3) else None
