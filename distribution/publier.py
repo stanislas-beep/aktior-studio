@@ -109,7 +109,7 @@ class Simule:
 def executer(at, pil, maintenant, dossier):
     besoin_humain = []
     publis = at.lister(T_PUBLIS, "OR({Statut}='Planifiée',{Statut}='Erreur — relance prévue',"
-                                 "AND({Confirmée}=0,OR({Statut}='Programmée',{Statut}='Brouillon dans l''app',{Statut}='Publiée')))")
+                                 "AND({Confirmée}=0,OR({Statut}='Programmée',{Statut}=\"Brouillon dans l'app\",{Statut}='Publiée')))")
     videos = {v["id"]: v for v in at.lister(T_VIDEOS, "OR({Statut}='Programmée',{Statut}='Publiée')")}
     for pb in publis:
         f = pb["fields"]; p = f["Plateforme"]; vid = (f.get("Vidéo") or [None])[0]; v = videos.get(vid)
