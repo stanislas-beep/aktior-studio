@@ -25,6 +25,16 @@ DELAIS = [10, 30, 90, 240, 720]      # minutes avant le prochain essai
 def iso(d): return d.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 def lire_date(s): return dt.datetime.fromisoformat(s.replace("Z", "+00:00")) if s else None
 
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+
+def lire_sb(f):
+    """Storyboard de la vidéo : celui d'Airtable, sauf version allégée ou incomplète, auquel cas celui du dépôt."""
+    sb = json.loads(f["Storyboard JSON"])
+    if "titre" not in sb or "allégée" in f["Storyboard JSON"]:
+        d = RACINE / "studio" / "storyboards" / f"{f['Slug']}.json"
+        if d.exists(): sb = json.loads(d.read_text())
+    return sb
+
 def telecharger(url, dossier):
     f = pathlib.Path(dossier) / url.rsplit("/", 1)[-1].split("?")[0]
     if not f.exists():
@@ -70,7 +80,7 @@ def preparer(at, pil, maintenant, dossier, seule=None):
         if not f.get("Fichier vidéo") or not f.get("Storyboard JSON"): print(f"· {slug} : fichier ou storyboard manquant"); continue
         ok, motif = autorisee(f, pil["mode"])
         if not ok: print(f"· {slug} : {motif}"); continue
-        sb = json.loads(f["Storyboard JSON"]); rapport = json.loads(f.get("Rapport technique") or "{}")
+        sb = lire_sb(f); rapport = json.loads(f.get("Rapport technique") or "{}")
         video = telecharger(f["Fichier vidéo"], dossier)
         plats = [p for p in pil["plateformes"] if p in ADAPTATEURS]
         bon, erreurs, fiche = qc.controler(video, plats, rapport)
@@ -123,7 +133,7 @@ def executer(at, pil, maintenant, dossier):
         avance = dt.timedelta(hours=24) if p == "x" else dt.timedelta(0)
         if prevue and prevue - avance > maintenant: continue
         if prochain and prochain > maintenant: continue
-        sb = json.loads(vf["Storyboard JSON"]); meta = metadonnees.generer(sb, vf["Slug"])
+        sb = lire_sb(vf); meta = metadonnees.generer(sb, vf["Slug"])
         meta.update({"slug": vf["Slug"], "couverture_t": sb.get("publication", {}).get("couverture_t", 2.0),
                      "alt": f"Vidéo Aktior : {sb['titre']}"})
         video = telecharger(vf["Fichier vidéo"], dossier); cov, meta["cover_url"] = couverture(video, meta["couverture_t"], dossier, vf["Slug"])
