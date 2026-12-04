@@ -1,0 +1,14 @@
+name: Studio — test accès Instagram
+# Lecture seule : vérifie que le jeton Meta Business lit bien le compte (aucune publication).
+on: {workflow_dispatch: {}}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lire le compte
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          curl -s -H "Authorization: Bearer $IG_ACCESS_TOKEN" "https://graph.facebook.com/v25.0/$IG_USER_ID?fields=username,media_count" | python3 -c "import sys,json; d=json.load(sys.stdin); print({k: d.get(k) for k in ('username','media_count','error')}); sys.exit(0 if d.get('username') else 1)"
+          curl -s -H "Authorization: Bearer $IG_ACCESS_TOKEN" "https://graph.facebook.com/v25.0/$IG_USER_ID/content_publishing_limit?fields=quota_usage,config" | python3 -c "import sys,json; d=json.load(sys.stdin); print('limite de publication :', d.get('data') or d.get('error'))"
